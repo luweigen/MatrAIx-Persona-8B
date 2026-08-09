@@ -1,0 +1,13 @@
+===== 2026-08-09 17:23:27 session=6cfeac43-89da-4bd2-880e-ead88fd00352 source=git_create_and_checkout =====
+$ git checkout -b agent/6cfeac43-89da-4bd2-880e-ead88fd00352
+fatal: detected dubious ownership in repository at 'E:/work/AI/Simulation/data/MatrAIx-Persona-8B'
+'E:/work/AI/Simulation/data/MatrAIx-Persona-8B' is on a file system that does not record ownership
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory E:/work/AI/Simulation/data/MatrAIx-Persona-8B
+===== 2026-08-09 17:23:27 session=6cfeac43-89da-4bd2-880e-ead88fd00352 source=ensure_on_branch =====
+$ ensure_on_branch -> agent/6cfeac43-89da-4bd2-880e-ead88fd00352
+failed to checkout or create branch
+===== 2026-08-09 18:30:31 session=6cfeac43-89da-4bd2-880e-ead88fd00352 source=git_create_and_checkout =====
+$ git checkout -b agent/6cfeac43-89da-4bd2-880e-ead88fd00352
+Command '['git', 'checkout', '-b', 'agent/6cfeac43-89da-4bd2-880e-ead88fd00352']' timed out after 10 seconds

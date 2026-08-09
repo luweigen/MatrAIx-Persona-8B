@@ -56,6 +56,8 @@ nav:
   - Packages: packages.md
   - Contributing:
       - Simulation internals: contrib/sim-internal.md
+      - 短视频选题与剧情仿真评价: contrib/short-video-concept-simulation-zh.md
+      - 用 Claude Code 驱动仿真：分析与计划: contrib/claude-code-runtime-plan-zh.md
   - 中文文档 (Chinese):
       - 手册首页: contrib/zh/README.md
       - 快速上手: contrib/zh/quickstart.md
