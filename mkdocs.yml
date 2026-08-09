@@ -54,3 +54,5 @@ nav:
       - Runtime: environment/runtime.md
       - Large-scale runs: environment/large-scale-runs.md
   - Packages: packages.md
+  - Contributing:
+      - Simulation internals: contrib/sim-internal.md
