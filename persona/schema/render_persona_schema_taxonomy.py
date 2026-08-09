@@ -16,18 +16,27 @@ groups, ``Interests: Culture`` into 2, ``State: Emotional`` into 2); their
 Layer-3 counts are taken verbatim from the validated taxonomy. Totals sum to
 1290 attributes across 43 schema categories.
 
+``--depth 4`` adds a fourth level, expanding every category into a grid of its
+own **attributes** (all 1290 of them). That variant is driven by
+``persona/schema/persona_taxonomy_mapping.csv``, which carries the full Layer
+1/2/3 path per attribute; its per-category counts agree with the DAG for all 55
+Layer-3 groups, so no ``full_dag.json`` read is needed.
+
 Run from the repository root:
 
     uv run --extra viz python persona/schema/render_persona_schema_taxonomy.py
+    uv run --extra viz python persona/schema/render_persona_schema_taxonomy.py --depth 4
 
-Writes ``persona_schema_taxonomy.{png,pdf,svg}`` into ``persona/schema/``. Pick
-a subset with ``--formats svg`` when only one of them is needed.
+Writes ``persona_schema_taxonomy.{png,pdf,svg}`` (depth 3) or
+``persona_schema_attributes.{png,pdf,svg}`` (depth 4) into ``persona/schema/``.
+Pick a subset with ``--formats svg`` when only one of them is needed.
 """
 
 from __future__ import annotations
 
 import argparse
 import collections
+import csv
 import json
 from pathlib import Path
 
@@ -44,7 +53,14 @@ from matplotlib.path import Path as MplPath
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_GRAPH_PATH = REPO_ROOT / "persona" / "synthesis" / "graph" / "full_dag.json"
 DEFAULT_OUT_DIR = REPO_ROOT / "persona" / "schema"
+DEFAULT_MAPPING_PATH = REPO_ROOT / "persona" / "schema" / "persona_taxonomy_mapping.csv"
 DEFAULT_FORMATS = ("png", "pdf", "svg")
+
+# Layer-4 (attribute) grid: how many attributes per row inside a category block,
+# and the wrap width of a single attribute label. 38 keeps ~99% of the 1290
+# labels on one line (p99 = 37 characters, longest = 46).
+ATTR_COLS = 8
+ATTR_WRAP = 38
 
 # OFFICIAL three-layer taxonomy (Layer 1 -> Layer 2 -> Layer 3), aligned to
 # persona/schema/matraix_persona_taxonomy_3layer_1290.md (PR #221, count
@@ -205,15 +221,8 @@ def _wrap_with_count(name: str, count: int, width: int) -> str:
     return "\n".join(lines)
 
 
-def render(
-    graph_path: Path,
-    out_dir: Path,
-    formats: tuple[str, ...] = DEFAULT_FORMATS,
-) -> None:
-    graph = json.loads(graph_path.read_text(encoding="utf-8"))
-    counts = collections.Counter(n.get("category") for n in graph["nodes"])
-
-    # Register the bundled Inter font (falls back gracefully if unavailable).
+def _setup_fonts() -> None:
+    """Register the bundled Inter font (falls back gracefully if unavailable)."""
     font_family = "DejaVu Sans"
     inter_path = Path(__file__).resolve().parent / "_fonts" / "Inter-Variable.ttf"
     if inter_path.exists():
@@ -233,6 +242,28 @@ def render(
         # installed on the viewer's machine.
         "svg.fonttype": "path",
     })
+
+
+def _save(fig, out_dir: Path, stem: str, formats: tuple[str, ...]) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    for ext in formats:
+        path = out_dir / f"{stem}.{ext}"
+        fig.savefig(path, dpi=300, facecolor="white")
+        written.append(path)
+    plt.close(fig)
+    return written
+
+
+def render(
+    graph_path: Path,
+    out_dir: Path,
+    formats: tuple[str, ...] = DEFAULT_FORMATS,
+) -> None:
+    graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    counts = collections.Counter(n.get("category") for n in graph["nodes"])
+
+    _setup_fonts()
 
     # Vertical layout: leaves top-to-bottom, spacing adapts to label lines and
     # a small gap between groups.
@@ -336,13 +367,7 @@ def render(
     ax.set_xlim(-0.4, x_leaf + w_leaf + 0.4)
     ax.set_ylim(-1.0, top + 1.0)
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    written: list[Path] = []
-    for ext in formats:
-        path = out_dir / f"persona_schema_taxonomy.{ext}"
-        fig.savefig(path, dpi=300, facecolor="white")
-        written.append(path)
-    plt.close(fig)
+    written = _save(fig, out_dir, "persona_schema_taxonomy", formats)
     grand_total = sum(total for _n, _c, total, _a in group_spans)
     print(
         f"wrote {', '.join(_display_path(p) for p in written)} | "
@@ -351,10 +376,199 @@ def render(
     )
 
 
+def _load_layer3_attributes(mapping_path: Path) -> dict[str, list[str]]:
+    """Layer-3 name -> its attribute labels, in schema (``attribute_index``) order.
+
+    The mapping CSV carries one row per attribute with its full Layer 1/2/3 path,
+    so it — not the DAG — is what the Layer-4 figure needs. Its per-category
+    counts agree with the DAG for all 55 Layer-3 groups.
+    """
+    rows = list(csv.DictReader(mapping_path.read_text(encoding="utf-8").splitlines()))
+    rows.sort(key=lambda r: int(r["attribute_index"]))
+    by_layer3: dict[str, list[str]] = collections.defaultdict(list)
+    for row in rows:
+        by_layer3[row["layer_3"]].append(row["attribute_label"])
+    return by_layer3
+
+
+def render_attributes(
+    mapping_path: Path,
+    out_dir: Path,
+    formats: tuple[str, ...] = DEFAULT_FORMATS,
+) -> None:
+    """Four-level variant: Group -> Subgroup -> Category -> the 1290 attributes.
+
+    Same bracket-tree language as :func:`render`, with a fourth column where each
+    category expands into a grid of its own attributes.
+    """
+    attrs_by_layer3 = _load_layer3_attributes(mapping_path)
+    expected = {l3 for _g, _c, asps in GROUPS for _a, cats in asps for l3, _s in cats}
+    missing = sorted(expected - set(attrs_by_layer3))
+    extra = sorted(set(attrs_by_layer3) - expected)
+    if missing or extra:
+        raise SystemExit(
+            f"taxonomy/mapping mismatch: missing={missing} unexpected={extra}"
+        )
+
+    _setup_fonts()
+
+    line_h = 0.46          # one line of attribute text
+    cell_pad = 0.11        # padding above+below the text inside an attribute cell
+    row_gap = 0.10
+    block_pad = 0.34       # breathing room around a category's attribute grid
+    leaf_gap = 0.26
+    group_gap = 1.1
+
+    x_group, w_group = 0.0, 5.2
+    x_aspect, w_aspect = 5.7, 4.6
+    x_leaf, w_leaf = 10.7, 7.4
+    x_attr, w_cell, cell_gap = 18.7, 4.75, 0.14
+
+    # Inches per data unit. The axes fills the figure (see add_axes below), so
+    # these are exact: a cell is w_cell * scale_x * 72 = 171 pt wide, leaving
+    # ~11 pt of clearance around the widest wrapped label (141 pt at 7.5 pt),
+    # and a text line gets line_h * scale_y * 72 = 10.9 pt of leading.
+    scale_x, scale_y = 0.50, 0.33
+
+    # --- Layout pass: every category owns a block as tall as its attribute grid.
+    leaves: list[dict] = []
+    aspect_spans: list[tuple[str, str, list[int]]] = []
+    group_spans: list[tuple[str, str, int, list[int]]] = []
+
+    cursor = 0.0
+    for group_name, color, aspects in GROUPS:
+        group_total = 0
+        aspect_idxs: list[int] = []
+        for aspect_name, cats in aspects:
+            idxs: list[int] = []
+            for disp, _source in cats:
+                labels = attrs_by_layer3[disp]
+                group_total += len(labels)
+                ncols = min(ATTR_COLS, len(labels))
+                grid = [labels[i:i + ncols] for i in range(0, len(labels), ncols)]
+                row_h = [
+                    max(_wrap(lbl, ATTR_WRAP).count("\n") + 1 for lbl in row)
+                    * line_h + 2 * cell_pad
+                    for row in grid
+                ]
+                block_h = sum(row_h) + row_gap * (len(grid) - 1)
+                cat_lines = _wrap_with_count(disp, len(labels), 30).count("\n") + 1
+                slot = max(block_h, cat_lines * 0.55 + 0.44) + block_pad
+                cursor -= slot / 2.0
+                leaves.append({
+                    "name": disp, "color": color, "y": cursor, "grid": grid,
+                    "row_h": row_h, "block_h": block_h, "count": len(labels),
+                })
+                cursor -= slot / 2.0 + leaf_gap
+                idxs.append(len(leaves) - 1)
+            aspect_idxs.append(len(aspect_spans))
+            aspect_spans.append((aspect_name, color, idxs))
+        group_spans.append((group_name, color, group_total, aspect_idxs))
+        cursor -= group_gap
+
+    shift = min(leaf["y"] for leaf in leaves)
+    for leaf in leaves:
+        leaf["y"] -= shift
+    span = max(leaf["y"] + leaf["block_h"] / 2 for leaf in leaves)
+
+    x_max = x_attr + ATTR_COLS * (w_cell + cell_gap)
+    x_lo, x_hi = -0.4, x_max + 0.4
+    y_lo, y_hi = -1.0, span + 2.6
+    fig = plt.figure(figsize=(scale_x * (x_hi - x_lo), scale_y * (y_hi - y_lo)))
+    ax = fig.add_axes((0.0, 0.0, 1.0, 1.0))  # no margins: 1 data unit == scale in
+    ax.axis("off")
+
+    def draw_box(x, y, w, h, text, face, edge, size, weight="normal", lw=1.0):
+        ax.add_patch(FancyBboxPatch(
+            (x, y - h / 2), w, h,
+            boxstyle="round,pad=0.02,rounding_size=0.12",
+            linewidth=lw, edgecolor=edge, facecolor=face, zorder=3))
+        ax.text(x + w / 2, y, text, ha="center", va="center", fontsize=size,
+                color=TEXT_COLOR, fontweight=weight, zorder=4)
+
+    def connect(x0, y0, x1, y1, color):
+        xm = (x0 + x1) / 2
+        ax.add_patch(mpatches.PathPatch(MplPath(
+            [(x0, y0), (xm, y0), (xm, y1), (x1, y1)],
+            [MplPath.MOVETO, MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4]),
+            fill=False, edgecolor=color, lw=1.0, alpha=0.55, zorder=1))
+
+    # Attribute cells (Layer 4), laid out row-major under their category.
+    for leaf in leaves:
+        color = leaf["color"]
+        top = leaf["y"] + leaf["block_h"] / 2.0
+        for row, height in zip(leaf["grid"], leaf["row_h"]):
+            y_row = top - height / 2.0
+            for j, label in enumerate(row):
+                draw_box(x_attr + j * (w_cell + cell_gap), y_row, w_cell, height,
+                         _wrap(label, ATTR_WRAP), _lighten(color, 0.90),
+                         _lighten(color, 0.42), size=7.5, lw=0.6)
+            top -= height + row_gap
+
+        # Category box (Layer 3), plus a spine spanning the block it owns.
+        label = _wrap_with_count(leaf["name"], leaf["count"], 30)
+        draw_box(x_leaf, leaf["y"], w_leaf,
+                 max(0.94, (label.count("\n") + 1) * 0.55 + 0.44), label,
+                 _lighten(color, 0.80), color, size=11.0)
+        ax.plot([x_attr - 0.30, x_attr - 0.30],
+                [leaf["y"] - leaf["block_h"] / 2, leaf["y"] + leaf["block_h"] / 2],
+                color=color, lw=1.0, alpha=0.55, zorder=1)
+        connect(x_leaf + w_leaf, leaf["y"], x_attr - 0.30, leaf["y"], color)
+
+    # Subgroup boxes (Layer 2) at the mean y of their categories.
+    aspect_y: list[float] = []
+    for aspect_name, color, idxs in aspect_spans:
+        y_mid = float(np.mean([leaves[i]["y"] for i in idxs]))
+        aspect_y.append(y_mid)
+        draw_box(x_aspect, y_mid, w_aspect, 1.12, _wrap(aspect_name, 18),
+                 _lighten(color, 0.58), color, size=13.0)
+        for i in idxs:
+            connect(x_aspect + w_aspect, y_mid, x_leaf, leaves[i]["y"], color)
+
+    # Group boxes (Layer 1) at the mean y of their subgroups.
+    for group_name, color, total, aspect_idxs in group_spans:
+        y_mid = float(np.mean([aspect_y[a] for a in aspect_idxs]))
+        draw_box(x_group, y_mid, w_group, 1.30,
+                 _wrap_with_count(group_name, total, 16),
+                 _lighten(color, 0.52), color, size=15.0)
+        for a in aspect_idxs:
+            connect(x_group + w_group, y_mid, x_aspect, aspect_y[a], color)
+
+    grand_total = sum(total for _n, _c, total, _a in group_spans)
+    top = span + 1.5
+    headers = [
+        (x_group + w_group / 2, "Group  (# attributes)"),
+        (x_aspect + w_aspect / 2, "Subgroup"),
+        (x_leaf + w_leaf / 2, "Category  (# attributes)"),
+        (x_attr + (x_max - x_attr) / 2, f"Attribute  ({grand_total:,} total)"),
+    ]
+    for x, text in headers:
+        ax.text(x, top, text, ha="center", va="center", fontsize=14.0,
+                color=TEXT_COLOR)
+
+    ax.set_xlim(x_lo, x_hi)
+    ax.set_ylim(y_lo, y_hi)
+
+    written = _save(fig, out_dir, "persona_schema_attributes", formats)
+    print(
+        f"wrote {', '.join(_display_path(p) for p in written)} | "
+        f"groups={len(GROUPS)} subgroups={len(aspect_spans)} "
+        f"categories={len(leaves)} attributes={grand_total} (expect 1290)"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--graph", type=Path, default=DEFAULT_GRAPH_PATH)
+    parser.add_argument("--mapping", type=Path, default=DEFAULT_MAPPING_PATH)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument(
+        "--depth",
+        type=int,
+        choices=(3, 4),
+        default=3,
+        help="3 = stop at Category (default); 4 = expand every attribute",
+    )
     parser.add_argument(
         "--formats",
         default=",".join(DEFAULT_FORMATS),
@@ -364,7 +578,10 @@ def main() -> None:
     formats = tuple(f.strip().lstrip(".") for f in args.formats.split(",") if f.strip())
     if not formats:
         parser.error("--formats needs at least one format")
-    render(args.graph, args.out_dir, formats)
+    if args.depth == 4:
+        render_attributes(args.mapping, args.out_dir, formats)
+    else:
+        render(args.graph, args.out_dir, formats)
 
 
 if __name__ == "__main__":
