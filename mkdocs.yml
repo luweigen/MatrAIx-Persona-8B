@@ -56,3 +56,23 @@ nav:
   - Packages: packages.md
   - Contributing:
       - Simulation internals: contrib/sim-internal.md
+  - 中文文档 (Chinese):
+      - 手册首页: contrib/zh/README.md
+      - 快速上手: contrib/zh/quickstart.md
+      - 配置: contrib/zh/configuration.md
+      - Persona:
+          - 概览: contrib/zh/persona/README.md
+          - 流水线: contrib/zh/persona/pipeline.md
+          - 验证: contrib/zh/persona/validation.md
+      - Application:
+          - 概览: contrib/zh/application/README.md
+          - 任务指南: contrib/zh/application/task-guide.md
+          - Playground API: contrib/zh/application/playground-api.md
+      - Environment:
+          - 概览: contrib/zh/environment/README.md
+          - Agents: contrib/zh/environment/agents.md
+          - Web 交互: contrib/zh/environment/web-interaction.md
+          - 运行时: contrib/zh/environment/runtime.md
+          - 大规模运行: contrib/zh/environment/large-scale-runs.md
+      - 扩展包: contrib/zh/packages.md
+      - 仿真内部机制: contrib/zh/contrib/sim-internal.md
