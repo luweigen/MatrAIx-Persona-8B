@@ -20,8 +20,8 @@ Run from the repository root:
 
     uv run --extra viz python persona/schema/render_persona_schema_taxonomy.py
 
-Writes ``persona_schema_taxonomy.png`` and ``persona_schema_taxonomy.pdf`` into
-``persona/schema/``.
+Writes ``persona_schema_taxonomy.{png,pdf,svg}`` into ``persona/schema/``. Pick
+a subset with ``--formats svg`` when only one of them is needed.
 """
 
 from __future__ import annotations
@@ -44,6 +44,7 @@ from matplotlib.path import Path as MplPath
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_GRAPH_PATH = REPO_ROOT / "persona" / "synthesis" / "graph" / "full_dag.json"
 DEFAULT_OUT_DIR = REPO_ROOT / "persona" / "schema"
+DEFAULT_FORMATS = ("png", "pdf", "svg")
 
 # OFFICIAL three-layer taxonomy (Layer 1 -> Layer 2 -> Layer 3), aligned to
 # persona/schema/matraix_persona_taxonomy_3layer_1290.md (PR #221, count
@@ -204,7 +205,11 @@ def _wrap_with_count(name: str, count: int, width: int) -> str:
     return "\n".join(lines)
 
 
-def render(graph_path: Path, out_dir: Path) -> None:
+def render(
+    graph_path: Path,
+    out_dir: Path,
+    formats: tuple[str, ...] = DEFAULT_FORMATS,
+) -> None:
     graph = json.loads(graph_path.read_text(encoding="utf-8"))
     counts = collections.Counter(n.get("category") for n in graph["nodes"])
 
@@ -224,6 +229,9 @@ def render(graph_path: Path, out_dir: Path) -> None:
         "savefig.bbox": "tight",
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
+        # Embed glyph outlines so the SVG renders identically without Inter
+        # installed on the viewer's machine.
+        "svg.fonttype": "path",
     })
 
     # Vertical layout: leaves top-to-bottom, spacing adapts to label lines and
@@ -329,14 +337,15 @@ def render(graph_path: Path, out_dir: Path) -> None:
     ax.set_ylim(-1.0, top + 1.0)
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    png_path = out_dir / "persona_schema_taxonomy.png"
-    pdf_path = out_dir / "persona_schema_taxonomy.pdf"
-    fig.savefig(png_path, dpi=300, facecolor="white")
-    fig.savefig(pdf_path, facecolor="white")
+    written: list[Path] = []
+    for ext in formats:
+        path = out_dir / f"persona_schema_taxonomy.{ext}"
+        fig.savefig(path, dpi=300, facecolor="white")
+        written.append(path)
     plt.close(fig)
     grand_total = sum(total for _n, _c, total, _a in group_spans)
     print(
-        f"wrote {_display_path(png_path)} and {_display_path(pdf_path)} | "
+        f"wrote {', '.join(_display_path(p) for p in written)} | "
         f"groups={len(GROUPS)} subgroups={len(aspect_spans)} "
         f"categories={len(leaf_meta)} attributes={grand_total} (expect 1290)"
     )
@@ -346,8 +355,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--graph", type=Path, default=DEFAULT_GRAPH_PATH)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument(
+        "--formats",
+        default=",".join(DEFAULT_FORMATS),
+        help="comma-separated output formats (default: %(default)s)",
+    )
     args = parser.parse_args()
-    render(args.graph, args.out_dir)
+    formats = tuple(f.strip().lstrip(".") for f in args.formats.split(",") if f.strip())
+    if not formats:
+        parser.error("--formats needs at least one format")
+    render(args.graph, args.out_dir, formats)
 
 
 if __name__ == "__main__":
