@@ -54,3 +54,6 @@ nav:
       - Runtime: environment/runtime.md
       - Large-scale runs: environment/large-scale-runs.md
   - Packages: packages.md
+  - Contrib:
+      - 短视频选题与剧情仿真评价: contrib/short-video-concept-simulation-zh.md
+      - 用 Claude Code 驱动仿真：分析与计划: contrib/claude-code-runtime-plan-zh.md
