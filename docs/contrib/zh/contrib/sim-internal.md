@@ -531,6 +531,35 @@ GSS（63,532，仅美国）、PRISM（1,487）和一份 508 行的问卷 ——
 `SOURCE_COUNTS` 里的 508 行（`manifest.json` 记录 `rows: 999847`），也就是说现行的
 `build_coreset.py`（对该不匹配会直接报错）并不是产出已发布构建的那个确切版本。
 
+到国家粒度，发布数据本身什么都没有 —— 打包属性里最细的地理就是 `region`。但 wiki 行
+在 `metadata_json` 里保留了 Wikidata QID，管线当年抓取后丢弃的国籍（P27，
+`fetch_wikipedia_persona_seeds.py:441`）可以重新关联回来：
+`persona/curation/existing_data/scripts/recover_wiki_citizenship.py` 通过 Wikidata SPARQL
+在线回连，产出 `release/derived/wiki_country.jsonl.gz`。结果：**323,438 条 wiki 行中
+253,019 条（78.2%）解析出至少一个国籍**；其中 22,351 条（8.8%）持多重国籍，下表按第一条
+truthy 声明计为主国籍。共出现 1,189 个取值，是因为 Wikidata 区分历史政体
+（"United Kingdom of Great Britain and Ireland" 不等于 "United Kingdom"）；
+≥1,000 行的国家有 52 个，≥100 行的有 176 个。
+
+| 主国籍 | 行数 | 占已解析比例 |
+|---|---:|---:|
+| 美国 | 46,280 | 18.3% |
+| 印度 | 14,406 | 5.7% |
+| 英国 | 13,144 | 5.2% |
+| 日本 | 9,855 | 3.9% |
+| 加拿大 | 7,131 | 2.8% |
+| 法国 | 7,078 | 2.8% |
+| 德国 | 5,771 | 2.3% |
+| 中华人民共和国 | 5,055 | 2.0% |
+| 意大利 | 4,731 | 1.9% |
+| 巴西 | 4,520 | 1.8% |
+
+仅英语圈（美、英含历史联合王国、加、澳、新西兰、爱尔兰）就占已解析行的约 30.4% ——
+上文 region 偏斜的国家级印证。语义务必分清：这是**名人的国籍**，不是某国居民的抽样；
+release 里唯一的"居住国"信号是 GSS 块（63,532 行，按构成全部为美国居民）。如何用
+这两者构造国家定向 cohort、以及让 `country` 成为一等维度需要改哪些代码，见
+`docs/contrib/zh/contrib/country-targeted-simulation.md`。
+
 DAG 自身的生成先验还加了一个教育锚点
 （`metadata.persona8b_alignment.new_highest_education_prior`）：无正规教育 16.5% +
 小学 24.5% = **41% 的人类最高学历不超过小学**。这个群体在 Stack Overflow 和维基百科里
@@ -639,3 +668,4 @@ infeasibility，但最终的 100 万在这些格子上仍然偏高。校准能�
 | coreset 构建、残差目标 | `persona/post_process/coreset_1m/build_coreset.py` |
 | 全局边缘分布锚点 | `persona/post_process/coreset_1m/targets.json` |
 | 合成图与边的证据等级 | `persona/synthesis/graph/full_dag.json` |
+| wiki 国籍恢复 | `persona/curation/existing_data/scripts/recover_wiki_citizenship.py` → `release/derived/wiki_country.jsonl.gz` |

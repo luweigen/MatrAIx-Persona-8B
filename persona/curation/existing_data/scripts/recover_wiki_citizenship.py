@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -174,6 +175,12 @@ def main() -> int:
     log(f"{len(rows)} wiki rows, {len(unique_qids)} unique QIDs")
 
     pairs = fetch_p27(unique_qids, args.out_dir / "p27_pairs.jsonl", sleep_seconds=args.sleep_seconds)
+    # P27 "unknown value" statements come back as blank-node genid URIs, not Q-ids.
+    qid_re = re.compile(r"^Q\d+$")
+    pairs = {
+        qid: [value for value in values if qid_re.match(value)]
+        for qid, values in pairs.items()
+    }
     country_qids = sorted({qid for values in pairs.values() for qid in values}, key=lambda q: int(q[1:]))
     labels = fetch_labels(country_qids, args.out_dir / "country_labels.json")
 

@@ -557,6 +557,38 @@ block that does; and the shipped release actually has 599,847 human rows, not 60
 (`manifest.json` records `rows: 999847`), so the current `build_coreset.py`, which hard-fails
 on that mismatch, is not the exact script that produced the published build.
 
+At country granularity the release itself has nothing — `region` is the finest packed
+geography. But wiki rows keep their Wikidata QID in `metadata_json`, and the citizenship
+(P27) the pipeline fetched and then discarded (`fetch_wikipedia_persona_seeds.py:441`) can
+be re-joined: `persona/curation/existing_data/scripts/recover_wiki_citizenship.py` does
+that against the live Wikidata SPARQL endpoint and writes
+`release/derived/wiki_country.jsonl.gz`. **253,019 of the 323,438 wiki rows (78.2%)
+resolve to at least one citizenship**; 22,351 of those (8.8%) hold more than one, and the
+counts below take the first truthy statement as primary. 1,189 distinct values come back
+because Wikidata keeps historical polities separate ("United Kingdom of Great Britain and
+Ireland" is not "United Kingdom"); 52 countries have ≥1,000 rows, 176 have ≥100.
+
+| Primary citizenship | Rows | Share of resolved |
+|---|---:|---:|
+| United States | 46,280 | 18.3% |
+| India | 14,406 | 5.7% |
+| United Kingdom | 13,144 | 5.2% |
+| Japan | 9,855 | 3.9% |
+| Canada | 7,131 | 2.8% |
+| France | 7,078 | 2.8% |
+| Germany | 5,771 | 2.3% |
+| People's Republic of China | 5,055 | 2.0% |
+| Italy | 4,731 | 1.9% |
+| Brazil | 4,520 | 1.8% |
+
+The Anglosphere (US, UK including the historical union, Canada, Australia, New Zealand,
+Ireland) alone is ~30.4% of resolved rows — country-level confirmation of the region skew
+above. Keep the semantics straight: this is **citizenship of notable people**, not
+residence of a population; the GSS block (63,532 rows, US residents by construction) is
+the only country-of-residence signal in the release. How to build country-targeted
+cohorts from either — and what it would take to make `country` a first-class dimension —
+is analyzed in `docs/contrib/zh/contrib/country-targeted-simulation.md`.
+
 The DAG's own generation prior adds an education anchor
 (`metadata.persona8b_alignment.new_highest_education_prior`): 16.5% no formal schooling +
 24.5% primary = **41% of humanity at or below primary education**. That group is absent
@@ -674,4 +706,5 @@ string.
 | Reporting CLI | `application/scripts/report_job.py` |
 | Coreset build, residual targets | `persona/post_process/coreset_1m/build_coreset.py` |
 | Global marginal anchors | `persona/post_process/coreset_1m/targets.json` |
+| Wiki citizenship recovery | `persona/curation/existing_data/scripts/recover_wiki_citizenship.py` → `release/derived/wiki_country.jsonl.gz` |
 | Synthesis graph and edge evidence | `persona/synthesis/graph/full_dag.json` |
