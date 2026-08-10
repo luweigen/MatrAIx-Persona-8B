@@ -537,14 +537,25 @@ Stack Overflow respondents (113,120), GSS (63,532, US-only), PRISM (1,487), and 
 508-row survey — adult, online, Anglophone- and Global-North-skewed throughout. Against
 the global anchors in `coreset_1m/targets.json`:
 
-| Target dimension | Global share | Human-source coverage |
-|---|---|---|
-| South Asia | 25.2% | very low |
-| East Asia | 19.4% | very low |
-| Sub-Saharan Africa | 16.9% | very low |
-| North America | 4.8% | heavily over-represented |
-| Under 18 (8.3 + 13.0 + 8.3) | 29.6% | ~none |
-| Rural + nomadic | 36.0% | very low |
+| Target dimension | Global share | Human-source share | Coverage vs target |
+|---|---:|---:|---:|
+| South Asia | 25.2% | 8.1% | 0.32× |
+| East Asia | 19.4% | 5.8% | 0.30× |
+| Sub-Saharan Africa | 16.9% | 4.7% | 0.28× |
+| North America | 4.8% | 34.7% | 7.22× |
+| Under 18 (8.3 + 13.0 + 8.3) | 29.6% | 0.66% | 0.02× |
+| Rural + nomadic | 36.0% | 6.9% | 0.19× |
+
+Human-source shares are measured on the shipped release
+(`persona/datasets/matraix-persona-1m/release/data`), decoding the packed attributes the
+same way `build_coreset.py` does and taking each dimension's share over the human rows
+where it is non-null: region is known on 474,507 of the 599,847 human rows, age_bracket
+on 304,488, urbanicity on 182,174. Two caveats fall out of that: the majority of human
+rows carry no urbanicity at all, so the 6.9% rural figure describes the third of the
+block that does; and the shipped release actually has 599,847 human rows, not 600,000 —
+`real_human_survey` materialized 355 rows rather than the 508 in `SOURCE_COUNTS`
+(`manifest.json` records `rows: 999847`), so the current `build_coreset.py`, which hard-fails
+on that mismatch, is not the exact script that produced the published build.
 
 The DAG's own generation prior adds an education anchor
 (`metadata.persona8b_alignment.new_highest_education_prior`): 16.5% no formal schooling +
