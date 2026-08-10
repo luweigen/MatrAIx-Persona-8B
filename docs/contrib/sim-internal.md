@@ -532,27 +532,74 @@ works a case where the global target is 60/40 but the synthetic target comes out
 precisely because the human component already overshot `A`.
 
 So "what does the synthetic block represent" reduces to "who do the human sources miss".
-The human sources are Wikipedia notable people (323,438), Amazon reviewers (97,915),
-Stack Overflow respondents (113,120), GSS (63,532, US-only), PRISM (1,487), and a
-508-row survey — adult, online, Anglophone- and Global-North-skewed throughout. Against
-the global anchors in `coreset_1m/targets.json`:
+Two of the three quantities involved are exact and in this repo; the third is not.
 
-| Target dimension | Global share | Human-source coverage |
-|---|---|---|
-| South Asia | 25.2% | very low |
-| East Asia | 19.4% | very low |
-| Sub-Saharan Africa | 16.9% | very low |
-| North America | 4.8% | heavily over-represented |
-| Under 18 (8.3 + 13.0 + 8.3) | 29.6% | ~none |
-| Rural + nomadic | 36.0% | very low |
+**Exact — the human component** (`build_coreset.py:28`, `SOURCE_COUNTS`):
+
+| Source | Rows | Share of the 600k | Population scope, by the source's own definition |
+|---|---:|---:|---|
+| Wikipedia extraction | 323,438 | 53.9% | people notable enough for an article |
+| Stack Overflow survey | 113,120 | 18.9% | self-selected developer respondents |
+| Amazon Reviews 2023 | 97,915 | 16.3% | account holders who posted reviews |
+| GSS | 63,532 | 10.6% | survey respondents (see the caveat below) |
+| PRISM Alignment | 1,487 | 0.2% | participants in the PRISM study |
+| Real Human Survey | 508 | 0.1% | directly recruited respondents |
+
+**Exact — the global targets** (`coreset_1m/targets.json`, `scope: global_population_2024`).
+Row counts are the target share × 1,000,000; the residual formula's actual denominator is
+`H_d + 400,000`, so these are the ceiling, reached only when `d` is known for all 600,000
+human rows:
+
+| Region | Share | Target rows | Age | Share | Target rows |
+|---|---:|---:|---|---:|---:|
+| South Asia | 25.230% | 252,298 | Under 5 | 8.3% | 83,000 |
+| East Asia | 19.408% | 194,076 | 5–12 | 13.0% | 130,000 |
+| Sub-Saharan Africa | 16.854% | 168,539 | 13–17 | 8.3% | 83,000 |
+| Southeast Asia | 8.784% | 87,845 | 18–24 | 10.6% | 106,000 |
+| Latin America | 8.274% | 82,737 | 25–34 | 14.5% | 145,000 |
+| MENA | 6.946% | 69,459 | 35–44 | 13.3% | 133,000 |
+| Western Europe | 5.005% | 50,051 | 45–54 | 11.5% | 115,000 |
+| **North America** | **4.801%** | **48,008** | 55–64 | 10.5% | 105,000 |
+| Eastern Europe | 4.086% | 40,858 | 65–74 | 6.1% | 61,000 |
+| Oceania | 0.613% | 6,129 | 75–84 | 2.8% | 28,000 |
+| | | | 85+ | 1.1% | 11,000 |
+
+Urbanicity: Rural 34.5% + Nomadic/remote 1.5% = **36.0%**, i.e. 360,000 rows.
+Under-18 (8.3 + 13.0 + 8.3) = **29.6%**, i.e. 296,000 rows.
+
+**Not in this repo — the human component's achieved distribution on those dimensions.**
+Per-dimension target-vs-achieved shares, absolute error, known/missing counts, and clipped
+residual mass are written by `finalize.py` into `audit.json` and `RESULTS.md` at build time
+on the cluster; `profile_datasets.py` writes the same kind of breakdown into
+`results/dimension_summary.csv`. Both output trees are generated and git-ignored, and the
+published Parquet lives on Hugging Face. **Do not fill this gap with an estimate** — quote
+`audit.json`, or regenerate it:
+
+```bash
+# per-source marginals over the six persona products (expensive; source data required)
+python persona/post_process/dataset_statistics/profile_datasets.py
+# → results/dimension_summary.csv
+```
+
+What can be said without that artifact is a bound, not a measurement: the synthetic block
+is 400,000 rows, so whatever the human component fails to supply for a category has to come
+out of that fixed budget. If the human rows contribute essentially no under-18 personas —
+plausible given the six scopes above, but **unverified here** — then the synthetic block
+must supply on the order of 296,000 of them, i.e. **~74% of every synthetic row would be a
+minor**. Whether that is what actually happened is exactly the question `audit.json` answers.
 
 The DAG's own generation prior adds an education anchor
 (`metadata.persona8b_alignment.new_highest_education_prior`): 16.5% no formal schooling +
-24.5% primary = **41% of humanity at or below primary education**. That group is absent
-from Stack Overflow and Wikipedia by construction.
+24.5% primary = **41% of humanity at or below primary education**. Education is a
+generation-side prior only — it is not one of the four hard-calibrated dimensions, so
+nothing enforces it at selection time.
 
-The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,
-low-formal-education majority of the world — exactly the part no web-derived corpus reaches.
+> **Source caveat.** The 63,532-row survey source is labelled `GSS` in
+> `build_coreset.py` and in the dataset card's source table, but
+> `docs/persona/README.md:98` calls it "GSS / World Values Survey". GSS is US-only; WVS is
+> international. The two readings imply very different regional coverage for 10.6% of the
+> human component, and the repo does not settle which is right. Resolve this before
+> characterising the human component's regional distribution.
 
 ### The representation is 4-dimensional and marginal only
 
