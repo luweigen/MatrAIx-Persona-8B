@@ -106,18 +106,79 @@ schema 里该有哪 1,290 个维度、每个维度该有哪些取值**
   "过滤虚构人物",但神话人物有漏网,这就是 §7"模型抽取有错误率"的活例。
 - **Stack Overflow**(19%):问卷直答,证据就是题目原文——
   `age_bracket=25-34`(证据:"Age - What is your age?: 25-34 years old",
-  置信度 1.0)、`region=North America`("Where do you live?: United States"),
-  再加几十个 `fam_*`/`tool_*` 技术熟悉度维度。**没有性别、没有城乡**
-  (实测 known 各约 100 行),没有文字描述。
-- **Amazon**(16%):从评论史推断**语言风格与态度**——`register=Colloquial`、
-  `tone_expected=Concise`、`device_context=Mobile, on-the-go` 和一串
-  `att_*` 态度维度,平均只有 25 个属性;年龄/地区大多缺失。抽取噪声的
-  活例:某行 `lang_hungarian` 的证据竟是 "Easy to pair with Alexa"
-  (置信度 0.6)——评论文本里根本没有匈牙利语信号。
-- **GSS**(11%):社会学问卷结构化映射,平均仅 14.6 个属性,但都是硬核
-  人口学:年龄/性别/收入档/学历/宗教/族裔/婚姻/子女/就业/信任度/健康。
-  没有证据原文(结构化对照,置信度 1.0),`region` 全部是 North America,
-  **完全没有城乡字段**。
+  置信度 1.0)。全部 113,120 行的字段覆盖率实测(≥50% 的 52 个全列,
+  括号内为覆盖率):
+
+  > **人口学/职业**:age_bracket(100)、highest_education(100)、domain(100)、
+  > years_experience(98)、region(97)、role_function(95)、
+  > demo_employment_status(95)、demo_generation(81)、company_size(52)、
+  > ind_technology(51)、life_stage(51);
+  > **开发者身份**:dev_professional_status(100)、dev_role_archetype(97)、
+  > dev_ic_manager_orientation(93)、dev_contribution_context(82)、
+  > stackoverflow_usage_pattern(98)、stackoverflow_participation_style(76);
+  > **技术栈**:fam_databases(94)、fam_cloud_infrastructure(86)、
+  > fam_operating_systems(85)、fam_devops(82)、skill_coding(66)、
+  > tool_chatgpt(69)、tool_vs_code(57);
+  > **AI 使用**:att_ai(97)、coding_ai_usage_frequency(88)、
+  > coding_ai_sentiment(76)、coding_ai_output_trust(65)、
+  > coding_agent_usage_frequency(52)、ai_task_debugging_fixing(68)、
+  > ai_task_documentation(68)、ai_task_codebase_learning(66)、
+  > ai_task_testing(66)、ai_task_project_planning(66)、
+  > ai_task_code_generation(65)、ai_task_deployment_monitoring(65)、
+  > ai_task_code_review(64)、ai_task_search_answers(57)、
+  > ai_task_learning_concepts(55)、ai_task_data_generation_analytics(53);
+  > **性格/偏好**:trait_adaptability(82)、trait_love_of_learning(82)、
+  > lifex_education_journey(87)、lifex_career_path_shape(84)、
+  > domain_characteristics(63)、debugging_strategy(60)、
+  > codebase_onboarding_style(59)、att_open_source(58)、
+  > lstyle_device_ecosystem(55)、pref_team_vs_solo(54)、
+  > cog_reading_vs_watching(53)、att_new_technology(52)
+
+  此外还有 39 个字段覆盖 30–50%、81 个 10–30%、342 个 <10%(合计出现过
+  784 个字段)。**没有性别、没有城乡**(实测各约 100 行),没有文字描述。
+- **Amazon**(16%):从评论史推断,**没有任何一个稳定字段**——覆盖率
+  最高的字段也只有 37%,每行填哪些维度完全取决于该用户评论里恰好流露了
+  什么。≥10% 覆盖的 54 个字段全列:
+
+  > **消费/信任**:att_online_reviews(37)、trust_level(23)、
+  > att_brand_loyalty(20)、att_new_technology(15)、lstyle_frugality(15)、
+  > economic_motivation(14)、att_consumerism(10)、lstyle_fashion_sense(12)、
+  > lstyle_hobby_intensity(12)、lstyle_device_ecosystem(10)、
+  > device_context(10);
+  > **能力/状态**:tech_savviness(30)、expertise_gap(25)、
+  > emotional_state(20)、decision_style(19)、time_pressure(18)、
+  > query_complexity(18)、need_for_closure(16)、risk_tolerance(15)、
+  > register(11)、cog_feedback_receptiveness(12)、cog_open_mindedness(10)、
+  > dev_professional_status(14);
+  > **性格 trait_\***(全部 13% 上下):perspective、social_intelligence、
+  > humility、love_of_learning、perseverance、kindness、self_regulation、
+  > forgiveness、creativity、open_mindedness、empathy、fairness、
+  > resilience、generosity、discipline、curiosity、hope_optimism、
+  > adaptability、ambition;
+  > **兴趣话题**:topic_cooking(15)、topic_coffee(14)、topic_technology(12)、
+  > topic_fashion(11)、topic_pets(11)、topic_fitness(11)、
+  > topic_home_improvement(10)、val_family(11);
+  > **人口学(稀薄)**:region(12)、demo_parental_status(12)、
+  > domain_characteristics(11)、life_stage(11)
+
+  长尾另有 891 个字段覆盖 <10%(合计出现过 1,240 个)。年龄仅 5% 行可知。
+  抽取噪声的活例:某行 `lang_hungarian` 的证据竟是 "Easy to pair with
+  Alexa"(置信度 0.6)——评论文本里根本没有匈牙利语信号。
+- **GSS**(11%):社会学问卷结构化映射,窄而硬核。**出现过的字段一共只有
+  18 个**,全列:
+
+  > region(100,恒为 North America)、demo_marital_status(99.9)、
+  > gender_identity(99.8)、highest_education(99.7)、
+  > demo_children_count(99.6)、age_bracket(98.7)、
+  > demo_employment_status(97.3)、demo_religion_affiliation(96.9)、
+  > demo_ethnicity_broad(95.4)、socioeconomic_band(95.1)、
+  > political_lean(87.3)、religiosity(86.4)、
+  > demo_citizenship_status(77.7)、health_general_health(77.0)、
+  > trust_level(56.8)、att_traditional_gender_roles(50.3)、
+  > seniority(18.9)、life_stage(18.9)
+
+  没有证据原文(结构化对照,置信度 1.0),**完全没有城乡字段**,
+  其余 1,272 维全部缺失。
 - **PRISM**(0.2%):对齐访谈自述,178 个属性,人口学 + AI 态度,
   `metadata_json` 里保留了原始 observed 字典。
 - **Real Human Survey**(0.06%):唯一全谱问卷——1,290 维全部有值
@@ -128,6 +189,37 @@ schema 里该有哪 1,290 个维度、每个维度该有哪些取值**
 全谱推断",三成是问卷/评论的"窄谱直答"(15~77 个属性),真正全谱的真人
 问卷只有 355 行。各源的属性面互补:GSS 供社会学硬变量,SO 供技术栈,
 Amazon 供语言风格,Wiki 供其余一切(含推断)。
+
+### 1.4 抽中的行缺任务相关属性时,推理靠什么?
+
+答案:**靠 LLM 的条件先验发挥,且提示词里不会有任何标记**。这是渲染
+代码的明确行为,不是猜测:
+
+- 叙事构建器(`src/matraix/persona_dimension_catalog.py`)注释写明
+  "skip null / empty / placeholder values"——缺失维度直接不出现在
+  persona 叙事里,连"该属性未知"的占位都没有;上下文超预算时,已填充的
+  属性也会被截断("…and N more attributes omitted");
+- 提示词模板(`environment/agents/matraix/agents/persona/templates/`)
+  刻意以直接身份呈现("You are …",注释:"never mention simulation,
+  persona IDs, or schema versions")——LLM 收到的只是一段不完整的人物
+  介绍,它**分不清**"数据里没有"和"这个人没有";
+- 没有任何指令要求"未列出的属性视为未知,请勿假设"。
+
+所以给一个 GSS 行(18 个社会学字段)派一个"选流媒体套餐"的任务,决策
+里的消费偏好全部来自 LLM 补白。但这不是无条件的胡编:补白被已渲染的
+属性**锚定**——"南亚农村低收入"和"北美城市工程师"的骨架会引出系统性
+不同的假设。准确的说法是:**缺失属性处的行为 = LLM 的世界知识先验,
+以已知属性为条件**——有统计上的合理性,无个体数据依据,且模型自带的
+刻板印象会原样进入仿真结果。
+
+系统留了两道非强制的缓解:选人时,任务的 `persona_strategy.json` /
+`grounding.toml` 可按"任务相关维度已填充"过滤 cohort(结合本节的
+覆盖率表即可判断哪个源适合哪类任务);事后,
+`persona/reporting/eval_grounding_job.py` 的 `counterfactual_rate`
+专门量化"答案泄漏无据偏见的比例"——但它测的是"扮演是否忠于卡片",
+卡片上没写的部分,对错无从测起。实操建议:**把"任务相关维度已填充"
+当作选 cohort 的硬条件**;否则得到的是"LLM 对这类人的想象",而且
+输出里不会有任何提示。
 
 ## 2. 10B 合成数据是怎么造出来的（高中数学版）
 
