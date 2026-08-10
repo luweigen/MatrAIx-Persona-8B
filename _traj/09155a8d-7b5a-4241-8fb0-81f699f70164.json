@@ -12566,19 +12566,1309 @@
         "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 165,
+      "timestamp": "2026-08-10T19:55:56.910Z",
+      "source": "user",
+      "message": "写进 numbers.md",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 166,
+      "timestamp": "2026-08-10T19:56:24.479Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 166984,
+        "completion_tokens": 1923,
+        "cached_tokens": 166982,
+        "extra": {
+          "cache_creation_input_tokens": 10,
+          "cache_read_input_tokens": 166982,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 10,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1923,
+              "cache_read_input_tokens": 166982,
+              "cache_creation_input_tokens": 10,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 10
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 167,
+      "timestamp": "2026-08-10T19:56:29.154Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_012oLkcJ3eEE7Cxfmo9Az7Bc",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_012oLkcJ3eEE7Cxfmo9Az7Bc",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "old_string": "所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\n涉及概率统计的专业术语,首次出现时都会用白话解释。",
+            "new_string": "所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\n唯一例外是 §5 末尾的实测小节:那里的数字是对**公开发布件本体**(按 README\n下载到本地的 1M Parquet 及其随附 `audit.json`)逐行扫描算出来的。\n涉及概率统计的专业术语,首次出现时都会用白话解释。"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_012oLkcJ3eEE7Cxfmo9Az7Bc",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"oldString\": \"所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\\n涉及概率统计的专业术语,首次出现时都会用白话解释。\", \"newString\": \"所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\\n唯一例外是 §5 末尾的实测小节:那里的数字是对**公开发布件本体**(按 README\\n下载到本地的 1M Parquet 及其随附 `audit.json`)逐行扫描算出来的。\\n涉及概率统计的专业术语,首次出现时都会用白话解释。\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 10, \"oldLines\": 6, \"newStart\": 10, \"newLines\": 8, \"lines\": [\" \", \" 所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\", \" `docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\", \"+唯一例外是 §5 末尾的实测小节:那里的数字是对**公开发布件本体**(按 README\", \"+下载到本地的 1M Parquet 及其随附 `audit.json`)逐行扫描算出来的。\", \" 涉及概率统计的专业术语,首次出现时都会用白话解释。\", \" \", \" ## 0. 结论速览\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 166984,
+        "completion_tokens": 1923,
+        "cached_tokens": 166982,
+        "extra": {
+          "cache_creation_input_tokens": 10,
+          "cache_read_input_tokens": 166982,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 10,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1923,
+              "cache_read_input_tokens": 166982,
+              "cache_creation_input_tokens": 10,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 10
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\n涉及概率统计的专业术语,首次出现时都会用白话解释。",
+            "newString": "所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\n唯一例外是 §5 末尾的实测小节:那里的数字是对**公开发布件本体**(按 README\n下载到本地的 1M Parquet 及其随附 `audit.json`)逐行扫描算出来的。\n涉及概率统计的专业术语,首次出现时都会用白话解释。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 10,
+                "oldLines": 6,
+                "newStart": 10,
+                "newLines": 8,
+                "lines": [
+                  " ",
+                  " 所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、",
+                  " `docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。",
+                  "+唯一例外是 §5 末尾的实测小节:那里的数字是对**公开发布件本体**(按 README",
+                  "+下载到本地的 1M Parquet 及其随附 `audit.json`)逐行扫描算出来的。",
+                  " 涉及概率统计的专业术语,首次出现时都会用白话解释。",
+                  " ",
+                  " ## 0. 结论速览"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_012oLkcJ3eEE7Cxfmo9Az7Bc",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\n涉及概率统计的专业术语,首次出现时都会用白话解释。",
+            "newString": "所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\n唯一例外是 §5 末尾的实测小节:那里的数字是对**公开发布件本体**(按 README\n下载到本地的 1M Parquet 及其随附 `audit.json`)逐行扫描算出来的。\n涉及概率统计的专业术语,首次出现时都会用白话解释。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 10,
+                "oldLines": 6,
+                "newStart": 10,
+                "newLines": 8,
+                "lines": [
+                  " ",
+                  " 所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、",
+                  " `docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。",
+                  "+唯一例外是 §5 末尾的实测小节:那里的数字是对**公开发布件本体**(按 README",
+                  "+下载到本地的 1M Parquet 及其随附 `audit.json`)逐行扫描算出来的。",
+                  " 涉及概率统计的专业术语,首次出现时都会用白话解释。",
+                  " ",
+                  " ## 0. 结论速览"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_012oLkcJ3eEE7Cxfmo9Az7Bc",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "old_string": "所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\n涉及概率统计的专业术语,首次出现时都会用白话解释。",
+          "new_string": "所有事实只取自 main 分支的代码与文档（`README.md`、`docs/persona/README.md`、\n`docs/persona/pipeline.md`、`persona/` 各目录的清单、脚本与已提交产物）。\n唯一例外是 §5 末尾的实测小节:那里的数字是对**公开发布件本体**(按 README\n下载到本地的 1M Parquet 及其随附 `audit.json`)逐行扫描算出来的。\n涉及概率统计的专业术语,首次出现时都会用白话解释。"
+        }
+      }
+    },
+    {
+      "step_id": 168,
+      "timestamp": "2026-08-10T19:57:04.475Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_01AXxrCZTSPC7TYZewt2hbop",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01AXxrCZTSPC7TYZewt2hbop",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "old_string": "- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。",
+            "new_string": "- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。\n\n### 60/40 实测:配平了哪些,配不平哪些\n\n上面是设计意图,下面是实测结果。方法:逐行扫描公开发布的 1M Parquet\n全部 10 个分片(解码 `attributes` + `null_bitmap` + `attribute_overrides`),\n按来源统计四个校准维度的分布;各维度的人类已知行数与发布件随附的官方\n`audit.json` 完全一致,可交叉验证。\n\n结论一句话:**三个维度配平了,region 配不平——而且是数学上不可能配平,\n不是校准算法不够好**。\n\n| 维度 | 目标(全球 2024) | 人类 600K 实际 | 合成 400K 实际 | 1M 达成 |\n|---|---|---|---|---|\n| age_bracket | 18 岁以下 29.6% | 18 岁以下 **0.7%** | 18 岁以下 **51.6%** | 全部 11 档误差 ≤0.07pp ✅ |\n| gender_identity | 女 49.5% | 女 **35.7%**(Wiki 名人 70% 男) | 女 **62.5%** | 误差 ≤0.04pp ✅ |\n| urbanicity | 农村 34.5% | 农村 **6.7%**(Wiki 偏城市) | 农村 **47.1%** | 误差 ≤0.05pp ✅ |\n| region | 北美 4.8% | 北美 **34.7%** | 北美 **0.0%** | 北美 **18.8%**,误差 14.0pp ❌ |\n\nregion 的完整对照(误差以百分点计):\n\n| 地区 | 目标 | 人类合计 | 合成 | 达成 | 误差 |\n|---|--:|--:|--:|--:|--:|\n| North America | 4.8% | 34.7% | 0.0% | 18.8% | +14.0 |\n| Western Europe | 5.0% | 21.6% | 0.0% | 11.7% | +6.7 |\n| South Asia | 25.2% | 8.1% | 30.6% | 18.4% | −6.9 |\n| East Asia | 19.4% | 5.8% | 23.9% | 14.1% | −5.4 |\n| Sub-Saharan Africa | 16.9% | 4.7% | 21.1% | 12.2% | −4.7 |\n| 其余 5 区 | 28.7% | 25.1% | 24.4% | 24.8% | ≤2.4 |\n\n**为什么三个能配平、region 不能?** 配平能力取决于一道除法:人类行在\n该维度的**已知量** H 有多大、**偏得**有多狠,40 万合成预算够不够稀释。\n\n- **能配平的三个**:年龄的人类已知量只有 30.5 万(Wiki 有 20 万行年龄\n  缺失/遗留值,Amazon 9.3 万缺失),城乡 18.2 万,性别 37.5 万——都和\n  40 万合成预算同一量级。所以哪怕人类侧偏得离谱(儿童 0.7%、农村 6.7%、\n  女性 35.7%),合成侧把自己扭成\"51.6% 未成年、47.1% 农村、62.5% 女性\"\n  就能把总量拉回目标。这也顺带说明:那 40 万合成行**完全不是全球人口的\n  缩影**,而是一剂针对人类侧偏差的定向解毒剂。\n- **region 配不平**:它是人类已知量最大(47.5 万——Amazon/GSS 的行虽缺\n  年龄城乡,地区却都有)且偏得最狠的维度:Amazon 98.2%、GSS 100% 是北美,\n  人类合计北美 34.7%,超配目标 7.2 倍。算术:人类已提供 16.5 万北美行,\n  而 4.8% 的目标意味着总盘子要 344 万已知行才稀释得动,即需要约 **296 万**\n  合成行——是 40 万预算的 7.4 倍。合成侧已经做到极限(北美/西欧/东欧/\n  大洋洲全部 0.0%),仍无济于事。\n\n审计文件如实记录了这一点:region 的 `negative_residual_mass = 195,365` 行\n(北美超 12.3 万 + 西欧超 5.9 万 + 东欧/大洋洲超 1.4 万),而其他三个维度\n的负残差都是 0。region 达成分布的 TVD ≈ 0.22——**约 22% 的地区质量放错了\n格子**。\n\n**使用推论**:凡按地区做人群代表性分析,1M 里北美/西欧被高估约 3~4 倍,\n南亚/东亚/非洲被低估约 1/3,需自己加权或过滤;按年龄/性别/城乡切分则可\n直接用。要真正配平 region,要么合成预算加到 ~300 万(1M 变 3.4M,或人类\n占比降到 ~14%),要么砍掉十几万北美人类行(等于删掉整个 Amazon 和 GSS)\n——设计者选择了保留人类行、接受 region 失准并公开负残差。"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01AXxrCZTSPC7TYZewt2hbop",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"oldString\": \"- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\\n  校准会出现更多\\\"负残差/不可行量\\\"(人类行超配了某些格子又不能删);\\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\\n  折中下仍然配不平的残余误差。\", \"newString\": \"- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\\n  校准会出现更多\\\"负残差/不可行量\\\"(人类行超配了某些格子又不能删);\\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\\n  折中下仍然配不平的残余误差。\\n\\n### 60/40 实测:配平了哪些,配不平哪些\\n\\n上面是设计意图,下面是实测结果。方法:逐行扫描公开发布的 1M Parquet\\n全部 10 个分片(解码 `attributes` + `null_bitmap` + `attribute_overrides`),\\n按来源统计四个校准维度的分布;各维度的人类已知行数与发布件随附的官方\\n`audit.json` 完全一致,可交叉验证。\\n\\n结论一句话:**三个维度配平了,region 配不平——而且是数学上不可能配平,\\n不是校准算法不够好**。\\n\\n| 维度 | 目标(全球 2024) | 人类 600K 实际 | 合成 400K 实际 | 1M 达成 |\\n|---|---|---|---|---|\\n| age_bracket | 18 岁以下 29.6% | 18 岁以下 **0.7%** | 18 岁以下 **51.6%** | 全部 11 档误差 ≤0.07pp ✅ |\\n| gender_identity | 女 49.5% | 女 **35.7%**(Wiki 名人 70% 男) | 女 **62.5%** | 误差 ≤0.04pp ✅ |\\n| urbanicity | 农村 34.5% | 农村 **6.7%**(Wiki 偏城市) | 农村 **47.1%** | 误差 ≤0.05pp ✅ |\\n| region | 北美 4.8% | 北美 **34.7%** | 北美 **0.0%** | 北美 **18.8%**,误差 14.0pp ❌ |\\n\\nregion 的完整对照(误差以百分点计):\\n\\n| 地区 | 目标 | 人类合计 | 合成 | 达成 | 误差 |\\n|---|--:|--:|--:|--:|--:|\\n| North America | 4.8% | 34.7% | 0.0% | 18.8% | +14.0 |\\n| Western Europe | 5.0% | 21.6% | 0.0% | 11.7% | +6.7 |\\n| South Asia | 25.2% | 8.1% | 30.6% | 18.4% | −6.9 |\\n| East Asia | 19.4% | 5.8% | 23.9% | 14.1% | −5.4 |\\n| Sub-Saharan Africa | 16.9% | 4.7% | 21.1% | 12.2% | −4.7 |\\n| 其余 5 区 | 28.7% | 25.1% | 24.4% | 24.8% | ≤2.4 |\\n\\n**为什么三个能配平、region 不能?** 配平能力取决于一道除法:人类行在\\n该维度的**已知量** H 有多大、**偏得**有多狠,40 万合成预算够不够稀释。\\n\\n- **能配平的三个**:年龄的人类已知量只有 30.5 万(Wiki 有 20 万行年龄\\n  缺失/遗留值,Amazon 9.3 万缺失),城乡 18.2 万,性别 37.5 万——都和\\n  40 万合成预算同一量级。所以哪怕人类侧偏得离谱(儿童 0.7%、农村 6.7%、\\n  女性 35.7%),合成侧把自己扭成\\\"51.6% 未成年、47.1% 农村、62.5% 女性\\\"\\n  就能把总量拉回目标。这也顺带说明:那 40 万合成行**完全不是全球人口的\\n  缩影**,而是一剂针对人类侧偏差的定向解毒剂。\\n- **region 配不平**:它是人类已知量最大(47.5 万——Amazon/GSS 的行虽缺\\n  年龄城乡,地区却都有)且偏得最狠的维度:Amazon 98.2%、GSS 100% 是北美,\\n  人类合计北美 34.7%,超配目标 7.2 倍。算术:人类已提供 16.5 万北美行,\\n  而 4.8% 的目标意味着总盘子要 344 万已知行才稀释得动,即需要约 **296 万**\\n  合成行——是 40 万预算的 7.4 倍。合成侧已经做到极限(北美/西欧/东欧/\\n  大洋洲全部 0.0%),仍无济于事。\\n\\n审计文件如实记录了这一点:region 的 `negative_residual_mass = 195,365` 行\\n(北美超 12.3 万 + 西欧超 5.9 万 + 东欧/大洋洲超 1.4 万),而其他三个维度\\n的负残差都是 0。region 达成分布的 TVD ≈ 0.22——**约 22% 的地区质量放错了\\n格子**。\\n\\n**使用推论**:凡按地区做人群代表性分析,1M 里北美/西欧被高估约 3~4 倍,\\n南亚/东亚/非洲被低估约 1/3,需自己加权或过滤;按年龄/性别/城乡切分则可\\n直接用。要真正配平 region,要么合成预算加到 ~300 万(1M 变 3.4M,或人类\\n占比降到 ~14%),要么砍掉十几万北美人类行(等于删掉整个 Amazon 和 GSS)\\n——设计者选择了保留人类行、接受 region 失准并公开负残差。\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 461, \"oldLines\": 6, \"newStart\": 461, \"newLines\": 61, \"lines\": [\"   的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\", \"   折中下仍然配不平的残余误差。\", \" \", \"+### 60/40 实测:配平了哪些,配不平哪些\", \"+\", \"+上面是设计意图,下面是实测结果。方法:逐行扫描公开发布的 1M Parquet\", \"+全部 10 个分片(解码 `attributes` + `null_bitmap` + `attribute_overrides`),\", \"+按来源统计四个校准维度的分布;各维度的人类已知行数与发布件随附的官方\", \"+`audit.json` 完全一致,可交叉验证。\", \"+\", \"+结论一句话:**三个维度配平了,region 配不平——而且是数学上不可能配平,\", \"+不是校准算法不够好**。\", \"+\", \"+| 维度 | 目标(全球 2024) | 人类 600K 实际 | 合成 400K 实际 | 1M 达成 |\", \"+|---|---|---|---|---|\", \"+| age_bracket | 18 岁以下 29.6% | 18 岁以下 **0.7%** | 18 岁以下 **51.6%** | 全部 11 档误差 ≤0.07pp ✅ |\", \"+| gender_identity | 女 49.5% | 女 **35.7%**(Wiki 名人 70% 男) | 女 **62.5%** | 误差 ≤0.04pp ✅ |\", \"+| urbanicity | 农村 34.5% | 农村 **6.7%**(Wiki 偏城市) | 农村 **47.1%** | 误差 ≤0.05pp ✅ |\", \"+| region | 北美 4.8% | 北美 **34.7%** | 北美 **0.0%** | 北美 **18.8%**,误差 14.0pp ❌ |\", \"+\", \"+region 的完整对照(误差以百分点计):\", \"+\", \"+| 地区 | 目标 | 人类合计 | 合成 | 达成 | 误差 |\", \"+|---|--:|--:|--:|--:|--:|\", \"+| North America | 4.8% | 34.7% | 0.0% | 18.8% | +14.0 |\", \"+| Western Europe | 5.0% | 21.6% | 0.0% | 11.7% | +6.7 |\", \"+| South Asia | 25.2% | 8.1% | 30.6% | 18.4% | −6.9 |\", \"+| East Asia | 19.4% | 5.8% | 23.9% | 14.1% | −5.4 |\", \"+| Sub-Saharan Africa | 16.9% | 4.7% | 21.1% | 12.2% | −4.7 |\", \"+| 其余 5 区 | 28.7% | 25.1% | 24.4% | 24.8% | ≤2.4 |\", \"+\", \"+**为什么三个能配平、region 不能?** 配平能力取决于一道除法:人类行在\", \"+该维度的**已知量** H 有多大、**偏得**有多狠,40 万合成预算够不够稀释。\", \"+\", \"+- **能配平的三个**:年龄的人类已知量只有 30.5 万(Wiki 有 20 万行年龄\", \"+  缺失/遗留值,Amazon 9.3 万缺失),城乡 18.2 万,性别 37.5 万——都和\", \"+  40 万合成预算同一量级。所以哪怕人类侧偏得离谱(儿童 0.7%、农村 6.7%、\", \"+  女性 35.7%),合成侧把自己扭成\\\"51.6% 未成年、47.1% 农村、62.5% 女性\\\"\", \"+  就能把总量拉回目标。这也顺带说明:那 40 万合成行**完全不是全球人口的\", \"+  缩影**,而是一剂针对人类侧偏差的定向解毒剂。\", \"+- **region 配不平**:它是人类已知量最大(47.5 万——Amazon/GSS 的行虽缺\", \"+  年龄城乡,地区却都有)且偏得最狠的维度:Amazon 98.2%、GSS 100% 是北美,\", \"+  人类合计北美 34.7%,超配目标 7.2 倍。算术:人类已提供 16.5 万北美行,\", \"+  而 4.8% 的目标意味着总盘子要 344 万已知行才稀释得动,即需要约 **296 万**\", \"+  合成行——是 40 万预算的 7.4 倍。合成侧已经做到极限(北美/西欧/东欧/\", \"+  大洋洲全部 0.0%),仍无济于事。\", \"+\", \"+审计文件如实记录了这一点:region 的 `negative_residual_mass = 195,365` 行\", \"+(北美超 12.3 万 + 西欧超 5.9 万 + 东欧/大洋洲超 1.4 万),而其他三个维度\", \"+的负残差都是 0。region 达成分布的 TVD ≈ 0.22——**约 22% 的地区质量放错了\", \"+格子**。\", \"+\", \"+**使用推论**:凡按地区做人群代表性分析,1M 里北美/西欧被高估约 3~4 倍,\", \"+南亚/东亚/非洲被低估约 1/3,需自己加权或过滤;按年龄/性别/城乡切分则可\", \"+直接用。要真正配平 region,要么合成预算加到 ~300 万(1M 变 3.4M,或人类\", \"+占比降到 ~14%),要么砍掉十几万北美人类行(等于删掉整个 Amazon 和 GSS)\", \"+——设计者选择了保留人类行、接受 region 失准并公开负残差。\", \"+\", \" ## 6. 到底有多少真实数据？凭什么说\\\"代表\\\"80 亿人？\", \" \", \" **真实数据的准确账目**:\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 166994,
+        "completion_tokens": 2232,
+        "cached_tokens": 166992,
+        "extra": {
+          "cache_creation_input_tokens": 2003,
+          "cache_read_input_tokens": 166992,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2003,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2232,
+              "cache_read_input_tokens": 166992,
+              "cache_creation_input_tokens": 2003,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2003
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。",
+            "newString": "- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。\n\n### 60/40 实测:配平了哪些,配不平哪些\n\n上面是设计意图,下面是实测结果。方法:逐行扫描公开发布的 1M Parquet\n全部 10 个分片(解码 `attributes` + `null_bitmap` + `attribute_overrides`),\n按来源统计四个校准维度的分布;各维度的人类已知行数与发布件随附的官方\n`audit.json` 完全一致,可交叉验证。\n\n结论一句话:**三个维度配平了,region 配不平——而且是数学上不可能配平,\n不是校准算法不够好**。\n\n| 维度 | 目标(全球 2024) | 人类 600K 实际 | 合成 400K 实际 | 1M 达成 |\n|---|---|---|---|---|\n| age_bracket | 18 岁以下 29.6% | 18 岁以下 **0.7%** | 18 岁以下 **51.6%** | 全部 11 档误差 ≤0.07pp ✅ |\n| gender_identity | 女 49.5% | 女 **35.7%**(Wiki 名人 70% 男) | 女 **62.5%** | 误差 ≤0.04pp ✅ |\n| urbanicity | 农村 34.5% | 农村 **6.7%**(Wiki 偏城市) | 农村 **47.1%** | 误差 ≤0.05pp ✅ |\n| region | 北美 4.8% | 北美 **34.7%** | 北美 **0.0%** | 北美 **18.8%**,误差 14.0pp ❌ |\n\nregion 的完整对照(误差以百分点计):\n\n| 地区 | 目标 | 人类合计 | 合成 | 达成 | 误差 |\n|---|--:|--:|--:|--:|--:|\n| North America | 4.8% | 34.7% | 0.0% | 18.8% | +14.0 |\n| Western Europe | 5.0% | 21.6% | 0.0% | 11.7% | +6.7 |\n| South Asia | 25.2% | 8.1% | 30.6% | 18.4% | −6.9 |\n| East Asia | 19.4% | 5.8% | 23.9% | 14.1% | −5.4 |\n| Sub-Saharan Africa | 16.9% | 4.7% | 21.1% | 12.2% | −4.7 |\n| 其余 5 区 | 28.7% | 25.1% | 24.4% | 24.8% | ≤2.4 |\n\n**为什么三个能配平、region 不能?** 配平能力取决于一道除法:人类行在\n该维度的**已知量** H 有多大、**偏得**有多狠,40 万合成预算够不够稀释。\n\n- **能配平的三个**:年龄的人类已知量只有 30.5 万(Wiki 有 20 万行年龄\n  缺失/遗留值,Amazon 9.3 万缺失),城乡 18.2 万,性别 37.5 万——都和\n  40 万合成预算同一量级。所以哪怕人类侧偏得离谱(儿童 0.7%、农村 6.7%、\n  女性 35.7%),合成侧把自己扭成\"51.6% 未成年、47.1% 农村、62.5% 女性\"\n  就能把总量拉回目标。这也顺带说明:那 40 万合成行**完全不是全球人口的\n  缩影**,而是一剂针对人类侧偏差的定向解毒剂。\n- **region 配不平**:它是人类已知量最大(47.5 万——Amazon/GSS 的行虽缺\n  年龄城乡,地区却都有)且偏得最狠的维度:Amazon 98.2%、GSS 100% 是北美,\n  人类合计北美 34.7%,超配目标 7.2 倍。算术:人类已提供 16.5 万北美行,\n  而 4.8% 的目标意味着总盘子要 344 万已知行才稀释得动,即需要约 **296 万**\n  合成行——是 40 万预算的 7.4 倍。合成侧已经做到极限(北美/西欧/东欧/\n  大洋洲全部 0.0%),仍无济于事。\n\n审计文件如实记录了这一点:region 的 `negative_residual_mass = 195,365` 行\n(北美超 12.3 万 + 西欧超 5.9 万 + 东欧/大洋洲超 1.4 万),而其他三个维度\n的负残差都是 0。region 达成分布的 TVD ≈ 0.22——**约 22% 的地区质量放错了\n格子**。\n\n**使用推论**:凡按地区做人群代表性分析,1M 里北美/西欧被高估约 3~4 倍,\n南亚/东亚/非洲被低估约 1/3,需自己加权或过滤;按年龄/性别/城乡切分则可\n直接用。要真正配平 region,要么合成预算加到 ~300 万(1M 变 3.4M,或人类\n占比降到 ~14%),要么砍掉十几万北美人类行(等于删掉整个 Amazon 和 GSS)\n——设计者选择了保留人类行、接受 region 失准并公开负残差。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 461,
+                "oldLines": 6,
+                "newStart": 461,
+                "newLines": 61,
+                "lines": [
+                  "   的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个",
+                  "   折中下仍然配不平的残余误差。",
+                  " ",
+                  "+### 60/40 实测:配平了哪些,配不平哪些",
+                  "+",
+                  "+上面是设计意图,下面是实测结果。方法:逐行扫描公开发布的 1M Parquet",
+                  "+全部 10 个分片(解码 `attributes` + `null_bitmap` + `attribute_overrides`),",
+                  "+按来源统计四个校准维度的分布;各维度的人类已知行数与发布件随附的官方",
+                  "+`audit.json` 完全一致,可交叉验证。",
+                  "+",
+                  "+结论一句话:**三个维度配平了,region 配不平——而且是数学上不可能配平,",
+                  "+不是校准算法不够好**。",
+                  "+",
+                  "+| 维度 | 目标(全球 2024) | 人类 600K 实际 | 合成 400K 实际 | 1M 达成 |",
+                  "+|---|---|---|---|---|",
+                  "+| age_bracket | 18 岁以下 29.6% | 18 岁以下 **0.7%** | 18 岁以下 **51.6%** | 全部 11 档误差 ≤0.07pp ✅ |",
+                  "+| gender_identity | 女 49.5% | 女 **35.7%**(Wiki 名人 70% 男) | 女 **62.5%** | 误差 ≤0.04pp ✅ |",
+                  "+| urbanicity | 农村 34.5% | 农村 **6.7%**(Wiki 偏城市) | 农村 **47.1%** | 误差 ≤0.05pp ✅ |",
+                  "+| region | 北美 4.8% | 北美 **34.7%** | 北美 **0.0%** | 北美 **18.8%**,误差 14.0pp ❌ |",
+                  "+",
+                  "+region 的完整对照(误差以百分点计):",
+                  "+",
+                  "+| 地区 | 目标 | 人类合计 | 合成 | 达成 | 误差 |",
+                  "+|---|--:|--:|--:|--:|--:|",
+                  "+| North America | 4.8% | 34.7% | 0.0% | 18.8% | +14.0 |",
+                  "+| Western Europe | 5.0% | 21.6% | 0.0% | 11.7% | +6.7 |",
+                  "+| South Asia | 25.2% | 8.1% | 30.6% | 18.4% | −6.9 |",
+                  "+| East Asia | 19.4% | 5.8% | 23.9% | 14.1% | −5.4 |",
+                  "+| Sub-Saharan Africa | 16.9% | 4.7% | 21.1% | 12.2% | −4.7 |",
+                  "+| 其余 5 区 | 28.7% | 25.1% | 24.4% | 24.8% | ≤2.4 |",
+                  "+",
+                  "+**为什么三个能配平、region 不能?** 配平能力取决于一道除法:人类行在",
+                  "+该维度的**已知量** H 有多大、**偏得**有多狠,40 万合成预算够不够稀释。",
+                  "+",
+                  "+- **能配平的三个**:年龄的人类已知量只有 30.5 万(Wiki 有 20 万行年龄",
+                  "+  缺失/遗留值,Amazon 9.3 万缺失),城乡 18.2 万,性别 37.5 万——都和",
+                  "+  40 万合成预算同一量级。所以哪怕人类侧偏得离谱(儿童 0.7%、农村 6.7%、",
+                  "+  女性 35.7%),合成侧把自己扭成\"51.6% 未成年、47.1% 农村、62.5% 女性\"",
+                  "+  就能把总量拉回目标。这也顺带说明:那 40 万合成行**完全不是全球人口的",
+                  "+  缩影**,而是一剂针对人类侧偏差的定向解毒剂。",
+                  "+- **region 配不平**:它是人类已知量最大(47.5 万——Amazon/GSS 的行虽缺",
+                  "+  年龄城乡,地区却都有)且偏得最狠的维度:Amazon 98.2%、GSS 100% 是北美,",
+                  "+  人类合计北美 34.7%,超配目标 7.2 倍。算术:人类已提供 16.5 万北美行,",
+                  "+  而 4.8% 的目标意味着总盘子要 344 万已知行才稀释得动,即需要约 **296 万**",
+                  "+  合成行——是 40 万预算的 7.4 倍。合成侧已经做到极限(北美/西欧/东欧/",
+                  "+  大洋洲全部 0.0%),仍无济于事。",
+                  "+",
+                  "+审计文件如实记录了这一点:region 的 `negative_residual_mass = 195,365` 行",
+                  "+(北美超 12.3 万 + 西欧超 5.9 万 + 东欧/大洋洲超 1.4 万),而其他三个维度",
+                  "+的负残差都是 0。region 达成分布的 TVD ≈ 0.22——**约 22% 的地区质量放错了",
+                  "+格子**。",
+                  "+",
+                  "+**使用推论**:凡按地区做人群代表性分析,1M 里北美/西欧被高估约 3~4 倍,",
+                  "+南亚/东亚/非洲被低估约 1/3,需自己加权或过滤;按年龄/性别/城乡切分则可",
+                  "+直接用。要真正配平 region,要么合成预算加到 ~300 万(1M 变 3.4M,或人类",
+                  "+占比降到 ~14%),要么砍掉十几万北美人类行(等于删掉整个 Amazon 和 GSS)",
+                  "+——设计者选择了保留人类行、接受 region 失准并公开负残差。",
+                  "+",
+                  " ## 6. 到底有多少真实数据？凭什么说\"代表\"80 亿人？",
+                  " ",
+                  " **真实数据的准确账目**:"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01AXxrCZTSPC7TYZewt2hbop",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。",
+            "newString": "- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。\n\n### 60/40 实测:配平了哪些,配不平哪些\n\n上面是设计意图,下面是实测结果。方法:逐行扫描公开发布的 1M Parquet\n全部 10 个分片(解码 `attributes` + `null_bitmap` + `attribute_overrides`),\n按来源统计四个校准维度的分布;各维度的人类已知行数与发布件随附的官方\n`audit.json` 完全一致,可交叉验证。\n\n结论一句话:**三个维度配平了,region 配不平——而且是数学上不可能配平,\n不是校准算法不够好**。\n\n| 维度 | 目标(全球 2024) | 人类 600K 实际 | 合成 400K 实际 | 1M 达成 |\n|---|---|---|---|---|\n| age_bracket | 18 岁以下 29.6% | 18 岁以下 **0.7%** | 18 岁以下 **51.6%** | 全部 11 档误差 ≤0.07pp ✅ |\n| gender_identity | 女 49.5% | 女 **35.7%**(Wiki 名人 70% 男) | 女 **62.5%** | 误差 ≤0.04pp ✅ |\n| urbanicity | 农村 34.5% | 农村 **6.7%**(Wiki 偏城市) | 农村 **47.1%** | 误差 ≤0.05pp ✅ |\n| region | 北美 4.8% | 北美 **34.7%** | 北美 **0.0%** | 北美 **18.8%**,误差 14.0pp ❌ |\n\nregion 的完整对照(误差以百分点计):\n\n| 地区 | 目标 | 人类合计 | 合成 | 达成 | 误差 |\n|---|--:|--:|--:|--:|--:|\n| North America | 4.8% | 34.7% | 0.0% | 18.8% | +14.0 |\n| Western Europe | 5.0% | 21.6% | 0.0% | 11.7% | +6.7 |\n| South Asia | 25.2% | 8.1% | 30.6% | 18.4% | −6.9 |\n| East Asia | 19.4% | 5.8% | 23.9% | 14.1% | −5.4 |\n| Sub-Saharan Africa | 16.9% | 4.7% | 21.1% | 12.2% | −4.7 |\n| 其余 5 区 | 28.7% | 25.1% | 24.4% | 24.8% | ≤2.4 |\n\n**为什么三个能配平、region 不能?** 配平能力取决于一道除法:人类行在\n该维度的**已知量** H 有多大、**偏得**有多狠,40 万合成预算够不够稀释。\n\n- **能配平的三个**:年龄的人类已知量只有 30.5 万(Wiki 有 20 万行年龄\n  缺失/遗留值,Amazon 9.3 万缺失),城乡 18.2 万,性别 37.5 万——都和\n  40 万合成预算同一量级。所以哪怕人类侧偏得离谱(儿童 0.7%、农村 6.7%、\n  女性 35.7%),合成侧把自己扭成\"51.6% 未成年、47.1% 农村、62.5% 女性\"\n  就能把总量拉回目标。这也顺带说明:那 40 万合成行**完全不是全球人口的\n  缩影**,而是一剂针对人类侧偏差的定向解毒剂。\n- **region 配不平**:它是人类已知量最大(47.5 万——Amazon/GSS 的行虽缺\n  年龄城乡,地区却都有)且偏得最狠的维度:Amazon 98.2%、GSS 100% 是北美,\n  人类合计北美 34.7%,超配目标 7.2 倍。算术:人类已提供 16.5 万北美行,\n  而 4.8% 的目标意味着总盘子要 344 万已知行才稀释得动,即需要约 **296 万**\n  合成行——是 40 万预算的 7.4 倍。合成侧已经做到极限(北美/西欧/东欧/\n  大洋洲全部 0.0%),仍无济于事。\n\n审计文件如实记录了这一点:region 的 `negative_residual_mass = 195,365` 行\n(北美超 12.3 万 + 西欧超 5.9 万 + 东欧/大洋洲超 1.4 万),而其他三个维度\n的负残差都是 0。region 达成分布的 TVD ≈ 0.22——**约 22% 的地区质量放错了\n格子**。\n\n**使用推论**:凡按地区做人群代表性分析,1M 里北美/西欧被高估约 3~4 倍,\n南亚/东亚/非洲被低估约 1/3,需自己加权或过滤;按年龄/性别/城乡切分则可\n直接用。要真正配平 region,要么合成预算加到 ~300 万(1M 变 3.4M,或人类\n占比降到 ~14%),要么砍掉十几万北美人类行(等于删掉整个 Amazon 和 GSS)\n——设计者选择了保留人类行、接受 region 失准并公开负残差。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 461,
+                "oldLines": 6,
+                "newStart": 461,
+                "newLines": 61,
+                "lines": [
+                  "   的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个",
+                  "   折中下仍然配不平的残余误差。",
+                  " ",
+                  "+### 60/40 实测:配平了哪些,配不平哪些",
+                  "+",
+                  "+上面是设计意图,下面是实测结果。方法:逐行扫描公开发布的 1M Parquet",
+                  "+全部 10 个分片(解码 `attributes` + `null_bitmap` + `attribute_overrides`),",
+                  "+按来源统计四个校准维度的分布;各维度的人类已知行数与发布件随附的官方",
+                  "+`audit.json` 完全一致,可交叉验证。",
+                  "+",
+                  "+结论一句话:**三个维度配平了,region 配不平——而且是数学上不可能配平,",
+                  "+不是校准算法不够好**。",
+                  "+",
+                  "+| 维度 | 目标(全球 2024) | 人类 600K 实际 | 合成 400K 实际 | 1M 达成 |",
+                  "+|---|---|---|---|---|",
+                  "+| age_bracket | 18 岁以下 29.6% | 18 岁以下 **0.7%** | 18 岁以下 **51.6%** | 全部 11 档误差 ≤0.07pp ✅ |",
+                  "+| gender_identity | 女 49.5% | 女 **35.7%**(Wiki 名人 70% 男) | 女 **62.5%** | 误差 ≤0.04pp ✅ |",
+                  "+| urbanicity | 农村 34.5% | 农村 **6.7%**(Wiki 偏城市) | 农村 **47.1%** | 误差 ≤0.05pp ✅ |",
+                  "+| region | 北美 4.8% | 北美 **34.7%** | 北美 **0.0%** | 北美 **18.8%**,误差 14.0pp ❌ |",
+                  "+",
+                  "+region 的完整对照(误差以百分点计):",
+                  "+",
+                  "+| 地区 | 目标 | 人类合计 | 合成 | 达成 | 误差 |",
+                  "+|---|--:|--:|--:|--:|--:|",
+                  "+| North America | 4.8% | 34.7% | 0.0% | 18.8% | +14.0 |",
+                  "+| Western Europe | 5.0% | 21.6% | 0.0% | 11.7% | +6.7 |",
+                  "+| South Asia | 25.2% | 8.1% | 30.6% | 18.4% | −6.9 |",
+                  "+| East Asia | 19.4% | 5.8% | 23.9% | 14.1% | −5.4 |",
+                  "+| Sub-Saharan Africa | 16.9% | 4.7% | 21.1% | 12.2% | −4.7 |",
+                  "+| 其余 5 区 | 28.7% | 25.1% | 24.4% | 24.8% | ≤2.4 |",
+                  "+",
+                  "+**为什么三个能配平、region 不能?** 配平能力取决于一道除法:人类行在",
+                  "+该维度的**已知量** H 有多大、**偏得**有多狠,40 万合成预算够不够稀释。",
+                  "+",
+                  "+- **能配平的三个**:年龄的人类已知量只有 30.5 万(Wiki 有 20 万行年龄",
+                  "+  缺失/遗留值,Amazon 9.3 万缺失),城乡 18.2 万,性别 37.5 万——都和",
+                  "+  40 万合成预算同一量级。所以哪怕人类侧偏得离谱(儿童 0.7%、农村 6.7%、",
+                  "+  女性 35.7%),合成侧把自己扭成\"51.6% 未成年、47.1% 农村、62.5% 女性\"",
+                  "+  就能把总量拉回目标。这也顺带说明:那 40 万合成行**完全不是全球人口的",
+                  "+  缩影**,而是一剂针对人类侧偏差的定向解毒剂。",
+                  "+- **region 配不平**:它是人类已知量最大(47.5 万——Amazon/GSS 的行虽缺",
+                  "+  年龄城乡,地区却都有)且偏得最狠的维度:Amazon 98.2%、GSS 100% 是北美,",
+                  "+  人类合计北美 34.7%,超配目标 7.2 倍。算术:人类已提供 16.5 万北美行,",
+                  "+  而 4.8% 的目标意味着总盘子要 344 万已知行才稀释得动,即需要约 **296 万**",
+                  "+  合成行——是 40 万预算的 7.4 倍。合成侧已经做到极限(北美/西欧/东欧/",
+                  "+  大洋洲全部 0.0%),仍无济于事。",
+                  "+",
+                  "+审计文件如实记录了这一点:region 的 `negative_residual_mass = 195,365` 行",
+                  "+(北美超 12.3 万 + 西欧超 5.9 万 + 东欧/大洋洲超 1.4 万),而其他三个维度",
+                  "+的负残差都是 0。region 达成分布的 TVD ≈ 0.22——**约 22% 的地区质量放错了",
+                  "+格子**。",
+                  "+",
+                  "+**使用推论**:凡按地区做人群代表性分析,1M 里北美/西欧被高估约 3~4 倍,",
+                  "+南亚/东亚/非洲被低估约 1/3,需自己加权或过滤;按年龄/性别/城乡切分则可",
+                  "+直接用。要真正配平 region,要么合成预算加到 ~300 万(1M 变 3.4M,或人类",
+                  "+占比降到 ~14%),要么砍掉十几万北美人类行(等于删掉整个 Amazon 和 GSS)",
+                  "+——设计者选择了保留人类行、接受 region 失准并公开负残差。",
+                  "+",
+                  " ## 6. 到底有多少真实数据？凭什么说\"代表\"80 亿人？",
+                  " ",
+                  " **真实数据的准确账目**:"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01AXxrCZTSPC7TYZewt2hbop",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "old_string": "- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。",
+          "new_string": "- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。\n\n### 60/40 实测:配平了哪些,配不平哪些\n\n上面是设计意图,下面是实测结果。方法:逐行扫描公开发布的 1M Parquet\n全部 10 个分片(解码 `attributes` + `null_bitmap` + `attribute_overrides`),\n按来源统计四个校准维度的分布;各维度的人类已知行数与发布件随附的官方\n`audit.json` 完全一致,可交叉验证。\n\n结论一句话:**三个维度配平了,region 配不平——而且是数学上不可能配平,\n不是校准算法不够好**。\n\n| 维度 | 目标(全球 2024) | 人类 600K 实际 | 合成 400K 实际 | 1M 达成 |\n|---|---|---|---|---|\n| age_bracket | 18 岁以下 29.6% | 18 岁以下 **0.7%** | 18 岁以下 **51.6%** | 全部 11 档误差 ≤0.07pp ✅ |\n| gender_identity | 女 49.5% | 女 **35.7%**(Wiki 名人 70% 男) | 女 **62.5%** | 误差 ≤0.04pp ✅ |\n| urbanicity | 农村 34.5% | 农村 **6.7%**(Wiki 偏城市) | 农村 **47.1%** | 误差 ≤0.05pp ✅ |\n| region | 北美 4.8% | 北美 **34.7%** | 北美 **0.0%** | 北美 **18.8%**,误差 14.0pp ❌ |\n\nregion 的完整对照(误差以百分点计):\n\n| 地区 | 目标 | 人类合计 | 合成 | 达成 | 误差 |\n|---|--:|--:|--:|--:|--:|\n| North America | 4.8% | 34.7% | 0.0% | 18.8% | +14.0 |\n| Western Europe | 5.0% | 21.6% | 0.0% | 11.7% | +6.7 |\n| South Asia | 25.2% | 8.1% | 30.6% | 18.4% | −6.9 |\n| East Asia | 19.4% | 5.8% | 23.9% | 14.1% | −5.4 |\n| Sub-Saharan Africa | 16.9% | 4.7% | 21.1% | 12.2% | −4.7 |\n| 其余 5 区 | 28.7% | 25.1% | 24.4% | 24.8% | ≤2.4 |\n\n**为什么三个能配平、region 不能?** 配平能力取决于一道除法:人类行在\n该维度的**已知量** H 有多大、**偏得**有多狠,40 万合成预算够不够稀释。\n\n- **能配平的三个**:年龄的人类已知量只有 30.5 万(Wiki 有 20 万行年龄\n  缺失/遗留值,Amazon 9.3 万缺失),城乡 18.2 万,性别 37.5 万——都和\n  40 万合成预算同一量级。所以哪怕人类侧偏得离谱(儿童 0.7%、农村 6.7%、\n  女性 35.7%),合成侧把自己扭成\"51.6% 未成年、47.1% 农村、62.5% 女性\"\n  就能把总量拉回目标。这也顺带说明:那 40 万合成行**完全不是全球人口的\n  缩影**,而是一剂针对人类侧偏差的定向解毒剂。\n- **region 配不平**:它是人类已知量最大(47.5 万——Amazon/GSS 的行虽缺\n  年龄城乡,地区却都有)且偏得最狠的维度:Amazon 98.2%、GSS 100% 是北美,\n  人类合计北美 34.7%,超配目标 7.2 倍。算术:人类已提供 16.5 万北美行,\n  而 4.8% 的目标意味着总盘子要 344 万已知行才稀释得动,即需要约 **296 万**\n  合成行——是 40 万预算的 7.4 倍。合成侧已经做到极限(北美/西欧/东欧/\n  大洋洲全部 0.0%),仍无济于事。\n\n审计文件如实记录了这一点:region 的 `negative_residual_mass = 195,365` 行\n(北美超 12.3 万 + 西欧超 5.9 万 + 东欧/大洋洲超 1.4 万),而其他三个维度\n的负残差都是 0。region 达成分布的 TVD ≈ 0.22——**约 22% 的地区质量放错了\n格子**。\n\n**使用推论**:凡按地区做人群代表性分析,1M 里北美/西欧被高估约 3~4 倍,\n南亚/东亚/非洲被低估约 1/3,需自己加权或过滤;按年龄/性别/城乡切分则可\n直接用。要真正配平 region,要么合成预算加到 ~300 万(1M 变 3.4M,或人类\n占比降到 ~14%),要么砍掉十几万北美人类行(等于删掉整个 Amazon 和 GSS)\n——设计者选择了保留人类行、接受 region 失准并公开负残差。"
+        }
+      }
+    },
+    {
+      "step_id": 169,
+      "timestamp": "2026-08-10T19:57:08.237Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 168997,
+        "completion_tokens": 464,
+        "cached_tokens": 168995,
+        "extra": {
+          "cache_creation_input_tokens": 2312,
+          "cache_read_input_tokens": 168995,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2312,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 464,
+              "cache_read_input_tokens": 168995,
+              "cache_creation_input_tokens": 2312,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2312
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 170,
+      "timestamp": "2026-08-10T19:57:08.239Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 168997,
+        "completion_tokens": 464,
+        "cached_tokens": 168995,
+        "extra": {
+          "cache_creation_input_tokens": 2312,
+          "cache_read_input_tokens": 168995,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2312,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 464,
+              "cache_read_input_tokens": 168995,
+              "cache_creation_input_tokens": 2312,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2312
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 171,
+      "timestamp": "2026-08-10T19:57:13.115Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_01ChwYxGsF9GvVrBRqQtgBQE",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01ChwYxGsF9GvVrBRqQtgBQE",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "old_string": "1. **人口学骨架:成立**。年龄、地区、性别、城乡四个维度的比例被硬校准到\n   联合国/世界银行 2024 数据,抽检错位 <1.5%(§3.3)。合成人群的\"人口\n   金字塔\"确实长得像真实世界。",
+            "new_string": "1. **人口学骨架:大体成立,region 除外**。合成 10B 池的根节点抽检错位\n   <1.5%(§3.3);1M coreset 实测年龄/性别/城乡误差 ≤0.07pp,但 region\n   因人类行北美超配而失准 14pp(§5 实测小节)。\"人口金字塔\"像真实世界,\n   \"人口地图\"在 1M 里偏向北美/西欧。"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01ChwYxGsF9GvVrBRqQtgBQE",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"oldString\": \"1. **人口学骨架:成立**。年龄、地区、性别、城乡四个维度的比例被硬校准到\\n   联合国/世界银行 2024 数据,抽检错位 <1.5%(§3.3)。合成人群的\\\"人口\\n   金字塔\\\"确实长得像真实世界。\", \"newString\": \"1. **人口学骨架:大体成立,region 除外**。合成 10B 池的根节点抽检错位\\n   <1.5%(§3.3);1M coreset 实测年龄/性别/城乡误差 ≤0.07pp,但 region\\n   因人类行北美超配而失准 14pp(§5 实测小节)。\\\"人口金字塔\\\"像真实世界,\\n   \\\"人口地图\\\"在 1M 里偏向北美/西欧。\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 530, \"oldLines\": 9, \"newStart\": 530, \"newLines\": 10, \"lines\": [\" \", \" **\\\"代表 8B 人\\\"的真实含义**——这个说法在三个不同强度上成立度不同:\", \" \", \"-1. **人口学骨架:成立**。年龄、地区、性别、城乡四个维度的比例被硬校准到\", \"-   联合国/世界银行 2024 数据,抽检错位 <1.5%(§3.3)。合成人群的\\\"人口\", \"-   金字塔\\\"确实长得像真实世界。\", \"+1. **人口学骨架:大体成立,region 除外**。合成 10B 池的根节点抽检错位\", \"+   <1.5%(§3.3);1M coreset 实测年龄/性别/城乡误差 ≤0.07pp,但 region\", \"+   因人类行北美超配而失准 14pp(§5 实测小节)。\\\"人口金字塔\\\"像真实世界,\", \"+   \\\"人口地图\\\"在 1M 里偏向北美/西欧。\", \" 2. **单维度分布:大体成立**。教育、职业、语言、宗教等维度的条件表来自\", \"    真实统计源,但多为特定国家的调查(ACS、GSS、Pew 都是美国数据)外推到\", \"    全球,精度随维度递减。语言维度刻意**不做**硬校准,文档明言。\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 168997,
+        "completion_tokens": 464,
+        "cached_tokens": 168995,
+        "extra": {
+          "cache_creation_input_tokens": 2312,
+          "cache_read_input_tokens": 168995,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2312,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 464,
+              "cache_read_input_tokens": 168995,
+              "cache_creation_input_tokens": 2312,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2312
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "1. **人口学骨架:成立**。年龄、地区、性别、城乡四个维度的比例被硬校准到\n   联合国/世界银行 2024 数据,抽检错位 <1.5%(§3.3)。合成人群的\"人口\n   金字塔\"确实长得像真实世界。",
+            "newString": "1. **人口学骨架:大体成立,region 除外**。合成 10B 池的根节点抽检错位\n   <1.5%(§3.3);1M coreset 实测年龄/性别/城乡误差 ≤0.07pp,但 region\n   因人类行北美超配而失准 14pp(§5 实测小节)。\"人口金字塔\"像真实世界,\n   \"人口地图\"在 1M 里偏向北美/西欧。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 530,
+                "oldLines": 9,
+                "newStart": 530,
+                "newLines": 10,
+                "lines": [
+                  " ",
+                  " **\"代表 8B 人\"的真实含义**——这个说法在三个不同强度上成立度不同:",
+                  " ",
+                  "-1. **人口学骨架:成立**。年龄、地区、性别、城乡四个维度的比例被硬校准到",
+                  "-   联合国/世界银行 2024 数据,抽检错位 <1.5%(§3.3)。合成人群的\"人口",
+                  "-   金字塔\"确实长得像真实世界。",
+                  "+1. **人口学骨架:大体成立,region 除外**。合成 10B 池的根节点抽检错位",
+                  "+   <1.5%(§3.3);1M coreset 实测年龄/性别/城乡误差 ≤0.07pp,但 region",
+                  "+   因人类行北美超配而失准 14pp(§5 实测小节)。\"人口金字塔\"像真实世界,",
+                  "+   \"人口地图\"在 1M 里偏向北美/西欧。",
+                  " 2. **单维度分布:大体成立**。教育、职业、语言、宗教等维度的条件表来自",
+                  "    真实统计源,但多为特定国家的调查(ACS、GSS、Pew 都是美国数据)外推到",
+                  "    全球,精度随维度递减。语言维度刻意**不做**硬校准,文档明言。"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01ChwYxGsF9GvVrBRqQtgBQE",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "1. **人口学骨架:成立**。年龄、地区、性别、城乡四个维度的比例被硬校准到\n   联合国/世界银行 2024 数据,抽检错位 <1.5%(§3.3)。合成人群的\"人口\n   金字塔\"确实长得像真实世界。",
+            "newString": "1. **人口学骨架:大体成立,region 除外**。合成 10B 池的根节点抽检错位\n   <1.5%(§3.3);1M coreset 实测年龄/性别/城乡误差 ≤0.07pp,但 region\n   因人类行北美超配而失准 14pp(§5 实测小节)。\"人口金字塔\"像真实世界,\n   \"人口地图\"在 1M 里偏向北美/西欧。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 530,
+                "oldLines": 9,
+                "newStart": 530,
+                "newLines": 10,
+                "lines": [
+                  " ",
+                  " **\"代表 8B 人\"的真实含义**——这个说法在三个不同强度上成立度不同:",
+                  " ",
+                  "-1. **人口学骨架:成立**。年龄、地区、性别、城乡四个维度的比例被硬校准到",
+                  "-   联合国/世界银行 2024 数据,抽检错位 <1.5%(§3.3)。合成人群的\"人口",
+                  "-   金字塔\"确实长得像真实世界。",
+                  "+1. **人口学骨架:大体成立,region 除外**。合成 10B 池的根节点抽检错位",
+                  "+   <1.5%(§3.3);1M coreset 实测年龄/性别/城乡误差 ≤0.07pp,但 region",
+                  "+   因人类行北美超配而失准 14pp(§5 实测小节)。\"人口金字塔\"像真实世界,",
+                  "+   \"人口地图\"在 1M 里偏向北美/西欧。",
+                  " 2. **单维度分布:大体成立**。教育、职业、语言、宗教等维度的条件表来自",
+                  "    真实统计源,但多为特定国家的调查(ACS、GSS、Pew 都是美国数据)外推到",
+                  "    全球,精度随维度递减。语言维度刻意**不做**硬校准,文档明言。"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01ChwYxGsF9GvVrBRqQtgBQE",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "old_string": "1. **人口学骨架:成立**。年龄、地区、性别、城乡四个维度的比例被硬校准到\n   联合国/世界银行 2024 数据,抽检错位 <1.5%(§3.3)。合成人群的\"人口\n   金字塔\"确实长得像真实世界。",
+          "new_string": "1. **人口学骨架:大体成立,region 除外**。合成 10B 池的根节点抽检错位\n   <1.5%(§3.3);1M coreset 实测年龄/性别/城乡误差 ≤0.07pp,但 region\n   因人类行北美超配而失准 14pp(§5 实测小节)。\"人口金字塔\"像真实世界,\n   \"人口地图\"在 1M 里偏向北美/西欧。"
+        }
+      }
+    },
+    {
+      "step_id": 172,
+      "timestamp": "2026-08-10T19:57:17.103Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Read toolu_01NDYT1VmLrdBSXgrEpDWa6C",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01NDYT1VmLrdBSXgrEpDWa6C",
+          "function_name": "Read",
+          "arguments": {
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "offset": 555,
+            "limit": 75
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01NDYT1VmLrdBSXgrEpDWa6C",
+            "content": "555\t   查一条边的证据级别可看 `full_dag.json` 的 `evidence_level` 标注。\n556\t2. **西方数据外推**:职业、教育、价值观条件表大量来自美国调查(ACS、GSS、\n557\t   Pew、O*NET),外推到全球其他地区属于假设。\n558\t3. **人源自带偏差**:Wikipedia 收录的是名人,Amazon 行是高产评论者,\n559\t   SO 行是开发者——都不是随机抽的人。校准(§4.5)只能修四个维度的比例,\n560\t   修不了\"名人与常人在其余 1,286 维上的系统差异\"。\n561\t4. **模型抽取有错误率**:213 万 Wiki 档案由 LLM 阅读填表,每个字段带\n562\t   置信度,但没有逐条人工核实。\n563\t5. **schema 是封闭世界**:每维最多 16 个预设取值,真实人生里不在选项里的\n564\t   状态表达不出来;已知具体缺陷——`domain`/`role_function` 没有\n565\t   \"Not applicable\" 值,不工作的人也可能带行业标签(文档明记)。\n566\t6. **缺失不补也不藏**:缺失值从不填补;校准凑不齐的配额记为\"不可行量\"\n567\t   公开在 `audit.json`。这是优点,但意味着用户必须自己处理缺失。\n568\t7. **快照不完整**:2026-07-20 的 Persona8B 快照有一个 Wiki 物化任务失败,\n569\t   发布方自我标注 `release_status: incomplete_accepted_as_is`。\n570\t8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n571\t   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\n572\t\n573\t## 8. 结果有多可靠？\n574\t\n575\t**可复现性:强**。全链条确定性——图有 SHA-256 哈希,每个分片记录种子和\n576\t校验和,去重与抽样都是种子决定的确定性算法,1M coreset 任何人可逐行重建。\n577\t这保证的是\"**换个人跑结果不变**\",不保证\"结果符合真实世界\"。\n578\t\n579\t**内部一致性:强**。硬矛盾抽检 0 例(§3.3),524 条掩码从机制上杜绝\n580\t高置信矛盾组合。\n581\t\n582\t**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。\n583\t\n584\t**行为/态度保真:未经验证**。合成人的三观、技能、行为倾向的交叉分布\n585\t主要来自假设(§6 第 3 点),项目提供了 `persona/validation/` 的接地探针\n586\t(检查 LLM 扮演时是否忠于给定属性),但这验证的是\"扮演像不像卡片\",\n587\t不是\"卡片像不像真人\"。\n588\t\n589\t**该怎么用**(README 原话的展开):\n590\t\n591\t> 项目名致敬《黑客帝国》——一个\"适合探索、压力测试和产生假设的模拟世界,\n592\t> **不是真人证据的替代品**\"。\n593\t\n594\t- 适合:大规模压测产品对异质用户的行为、发现\"某类人群可能踩坑\"的假设、\n595\t  做人群覆盖面 sanity check、生成多样化测试输入;\n596\t- 不适合:直接得出\"真实世界中 X 人群有 Y 倾向\"的结论——那需要回到\n597\t  真人数据验证;凡结论依赖属性间关联的,先查该关联的证据级别;\n598\t- 用 1M 而非自采子集时,记得它 60% 是\"模型读档案填的表\",40% 是\n599\t  \"转盘抽出来的骨架\"。\n600\t\n601\t## 9. 数字速查表\n602\t\n603\t| 数字 | 是什么 | 出处 |\n604\t|---|---|---|\n605\t| 1,290 | schema 维度数(1,308 图节点中输出的部分) | `persona/schema/dimensions.json` |\n606\t| 13 | 校准用真实统计源个数 | `full_dag.json` → `raw_calibration` |\n607\t| ~2% / 77% | 属性关联边中实测支撑 / 语义先验的占比 | `full_dag.json` → `pairwise_evidence_annotation` |\n608\t| ~2.13M | Wikipedia 源人物档案数(~7.9 GB SQLite) | `docs/persona/pipeline.md` §Human extraction |\n609\t| ~2.29M | 人类抽取产物总行数(占 8.4B 的 0.03%) | `docs/persona/pipeline.md` §Deduplication |\n610\t| 10B | 合成原料池(100 分片 × 1 亿行,~4 TB) | `persona/synthesis/jobs/graph_10b_generation/` |\n611\t| 8.4B | 发布语料 Persona8B 的精确总量目标 | `docs/persona/pipeline.md` §Deduplication |\n612\t| 1M | 公开 coreset(600K 人类 + 400K 合成) | `persona/post_process/coreset_1m/` |\n613\t| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n614\t| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n615\t| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |\n616\n\n[metadata] {\"type\": \"text\", \"file\": {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"content\": \"   查一条边的证据级别可看 `full_dag.json` 的 `evidence_level` 标注。\\n2. **西方数据外推**:职业、教育、价值观条件表大量来自美国调查(ACS、GSS、\\n   Pew、O*NET),外推到全球其他地区属于假设。\\n3. **人源自带偏差**:Wikipedia 收录的是名人,Amazon 行是高产评论者,\\n   SO 行是开发者——都不是随机抽的人。校准(§4.5)只能修四个维度的比例,\\n   修不了\\\"名人与常人在其余 1,286 维上的系统差异\\\"。\\n4. **模型抽取有错误率**:213 万 Wiki 档案由 LLM 阅读填表,每个字段带\\n   置信度,但没有逐条人工核实。\\n5. **schema 是封闭世界**:每维最多 16 个预设取值,真实人生里不在选项里的\\n   状态表达不出来;已知具体缺陷——`domain`/`role_function` 没有\\n   \\\"Not applicable\\\" 值,不工作的人也可能带行业标签(文档明记)。\\n6. **缺失不补也不藏**:缺失值从不填补;校准凑不齐的配额记为\\\"不可行量\\\"\\n   公开在 `audit.json`。这是优点,但意味着用户必须自己处理缺失。\\n7. **快照不完整**:2026-07-20 的 Persona8B 快照有一个 Wiki 物化任务失败,\\n   发布方自我标注 `release_status: incomplete_accepted_as_is`。\\n8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\\n\\n## 8. 结果有多可靠？\\n\\n**可复现性:强**。全链条确定性——图有 SHA-256 哈希,每个分片记录种子和\\n校验和,去重与抽样都是种子决定的确定性算法,1M coreset 任何人可逐行重建。\\n这保证的是\\\"**换个人跑结果不变**\\\",不保证\\\"结果符合真实世界\\\"。\\n\\n**内部一致性:强**。硬矛盾抽检 0 例(§3.3),524 条掩码从机制上杜绝\\n高置信矛盾组合。\\n\\n**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。\\n\\n**行为/态度保真:未经验证**。合成人的三观、技能、行为倾向的交叉分布\\n主要来自假设(§6 第 3 点),项目提供了 `persona/validation/` 的接地探针\\n(检查 LLM 扮演时是否忠于给定属性),但这验证的是\\\"扮演像不像卡片\\\",\\n不是\\\"卡片像不像真人\\\"。\\n\\n**该怎么用**(README 原话的展开):\\n\\n> 项目名致敬《黑客帝国》——一个\\\"适合探索、压力测试和产生假设的模拟世界,\\n> **不是真人证据的替代品**\\\"。\\n\\n- 适合:大规模压测产品对异质用户的行为、发现\\\"某类人群可能踩坑\\\"的假设、\\n  做人群覆盖面 sanity check、生成多样化测试输入;\\n- 不适合:直接得出\\\"真实世界中 X 人群有 Y 倾向\\\"的结论——那需要回到\\n  真人数据验证;凡结论依赖属性间关联的,先查该关联的证据级别;\\n- 用 1M 而非自采子集时,记得它 60% 是\\\"模型读档案填的表\\\",40% 是\\n  \\\"转盘抽出来的骨架\\\"。\\n\\n## 9. 数字速查表\\n\\n| 数字 | 是什么 | 出处 |\\n|---|---|---|\\n| 1,290 | schema 维度数(1,308 图节点中输出的部分) | `persona/schema/dimensions.json` |\\n| 13 | 校准用真实统计源个数 | `full_dag.json` → `raw_calibration` |\\n| ~2% / 77% | 属性关联边中实测支撑 / 语义先验的占比 | `full_dag.json` → `pairwise_evidence_annotation` |\\n| ~2.13M | Wikipedia 源人物档案数(~7.9 GB SQLite) | `docs/persona/pipeline.md` §Human extraction |\\n| ~2.29M | 人类抽取产物总行数(占 8.4B 的 0.03%) | `docs/persona/pipeline.md` §Deduplication |\\n| 10B | 合成原料池(100 分片 × 1 亿行,~4 TB) | `persona/synthesis/jobs/graph_10b_generation/` |\\n| 8.4B | 发布语料 Persona8B 的精确总量目标 | `docs/persona/pipeline.md` §Deduplication |\\n| 1M | 公开 coreset(600K 人类 + 400K 合成) | `persona/post_process/coreset_1m/` |\\n| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |\\n\", \"numLines\": 62, \"startLine\": 555, \"totalLines\": 616}}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 171309,
+        "completion_tokens": 139,
+        "cached_tokens": 171307,
+        "extra": {
+          "cache_creation_input_tokens": 544,
+          "cache_read_input_tokens": 171307,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 544,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 139,
+              "cache_read_input_tokens": 171307,
+              "cache_creation_input_tokens": 544,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 544
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Read",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "type": "text",
+            "file": {
+              "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+              "content": "   查一条边的证据级别可看 `full_dag.json` 的 `evidence_level` 标注。\n2. **西方数据外推**:职业、教育、价值观条件表大量来自美国调查(ACS、GSS、\n   Pew、O*NET),外推到全球其他地区属于假设。\n3. **人源自带偏差**:Wikipedia 收录的是名人,Amazon 行是高产评论者,\n   SO 行是开发者——都不是随机抽的人。校准(§4.5)只能修四个维度的比例,\n   修不了\"名人与常人在其余 1,286 维上的系统差异\"。\n4. **模型抽取有错误率**:213 万 Wiki 档案由 LLM 阅读填表,每个字段带\n   置信度,但没有逐条人工核实。\n5. **schema 是封闭世界**:每维最多 16 个预设取值,真实人生里不在选项里的\n   状态表达不出来;已知具体缺陷——`domain`/`role_function` 没有\n   \"Not applicable\" 值,不工作的人也可能带行业标签(文档明记)。\n6. **缺失不补也不藏**:缺失值从不填补;校准凑不齐的配额记为\"不可行量\"\n   公开在 `audit.json`。这是优点,但意味着用户必须自己处理缺失。\n7. **快照不完整**:2026-07-20 的 Persona8B 快照有一个 Wiki 物化任务失败,\n   发布方自我标注 `release_status: incomplete_accepted_as_is`。\n8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\n\n## 8. 结果有多可靠？\n\n**可复现性:强**。全链条确定性——图有 SHA-256 哈希,每个分片记录种子和\n校验和,去重与抽样都是种子决定的确定性算法,1M coreset 任何人可逐行重建。\n这保证的是\"**换个人跑结果不变**\",不保证\"结果符合真实世界\"。\n\n**内部一致性:强**。硬矛盾抽检 0 例(§3.3),524 条掩码从机制上杜绝\n高置信矛盾组合。\n\n**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。\n\n**行为/态度保真:未经验证**。合成人的三观、技能、行为倾向的交叉分布\n主要来自假设(§6 第 3 点),项目提供了 `persona/validation/` 的接地探针\n(检查 LLM 扮演时是否忠于给定属性),但这验证的是\"扮演像不像卡片\",\n不是\"卡片像不像真人\"。\n\n**该怎么用**(README 原话的展开):\n\n> 项目名致敬《黑客帝国》——一个\"适合探索、压力测试和产生假设的模拟世界,\n> **不是真人证据的替代品**\"。\n\n- 适合:大规模压测产品对异质用户的行为、发现\"某类人群可能踩坑\"的假设、\n  做人群覆盖面 sanity check、生成多样化测试输入;\n- 不适合:直接得出\"真实世界中 X 人群有 Y 倾向\"的结论——那需要回到\n  真人数据验证;凡结论依赖属性间关联的,先查该关联的证据级别;\n- 用 1M 而非自采子集时,记得它 60% 是\"模型读档案填的表\",40% 是\n  \"转盘抽出来的骨架\"。\n\n## 9. 数字速查表\n\n| 数字 | 是什么 | 出处 |\n|---|---|---|\n| 1,290 | schema 维度数(1,308 图节点中输出的部分) | `persona/schema/dimensions.json` |\n| 13 | 校准用真实统计源个数 | `full_dag.json` → `raw_calibration` |\n| ~2% / 77% | 属性关联边中实测支撑 / 语义先验的占比 | `full_dag.json` → `pairwise_evidence_annotation` |\n| ~2.13M | Wikipedia 源人物档案数(~7.9 GB SQLite) | `docs/persona/pipeline.md` §Human extraction |\n| ~2.29M | 人类抽取产物总行数(占 8.4B 的 0.03%) | `docs/persona/pipeline.md` §Deduplication |\n| 10B | 合成原料池(100 分片 × 1 亿行,~4 TB) | `persona/synthesis/jobs/graph_10b_generation/` |\n| 8.4B | 发布语料 Persona8B 的精确总量目标 | `docs/persona/pipeline.md` §Deduplication |\n| 1M | 公开 coreset(600K 人类 + 400K 合成) | `persona/post_process/coreset_1m/` |\n| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |\n",
+              "numLines": 62,
+              "startLine": 555,
+              "totalLines": 616
+            }
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01NDYT1VmLrdBSXgrEpDWa6C",
+            "type": "tool_result",
+            "content": "555\t   查一条边的证据级别可看 `full_dag.json` 的 `evidence_level` 标注。\n556\t2. **西方数据外推**:职业、教育、价值观条件表大量来自美国调查(ACS、GSS、\n557\t   Pew、O*NET),外推到全球其他地区属于假设。\n558\t3. **人源自带偏差**:Wikipedia 收录的是名人,Amazon 行是高产评论者,\n559\t   SO 行是开发者——都不是随机抽的人。校准(§4.5)只能修四个维度的比例,\n560\t   修不了\"名人与常人在其余 1,286 维上的系统差异\"。\n561\t4. **模型抽取有错误率**:213 万 Wiki 档案由 LLM 阅读填表,每个字段带\n562\t   置信度,但没有逐条人工核实。\n563\t5. **schema 是封闭世界**:每维最多 16 个预设取值,真实人生里不在选项里的\n564\t   状态表达不出来;已知具体缺陷——`domain`/`role_function` 没有\n565\t   \"Not applicable\" 值,不工作的人也可能带行业标签(文档明记)。\n566\t6. **缺失不补也不藏**:缺失值从不填补;校准凑不齐的配额记为\"不可行量\"\n567\t   公开在 `audit.json`。这是优点,但意味着用户必须自己处理缺失。\n568\t7. **快照不完整**:2026-07-20 的 Persona8B 快照有一个 Wiki 物化任务失败,\n569\t   发布方自我标注 `release_status: incomplete_accepted_as_is`。\n570\t8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n571\t   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\n572\t\n573\t## 8. 结果有多可靠？\n574\t\n575\t**可复现性:强**。全链条确定性——图有 SHA-256 哈希,每个分片记录种子和\n576\t校验和,去重与抽样都是种子决定的确定性算法,1M coreset 任何人可逐行重建。\n577\t这保证的是\"**换个人跑结果不变**\",不保证\"结果符合真实世界\"。\n578\t\n579\t**内部一致性:强**。硬矛盾抽检 0 例(§3.3),524 条掩码从机制上杜绝\n580\t高置信矛盾组合。\n581\t\n582\t**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。\n583\t\n584\t**行为/态度保真:未经验证**。合成人的三观、技能、行为倾向的交叉分布\n585\t主要来自假设(§6 第 3 点),项目提供了 `persona/validation/` 的接地探针\n586\t(检查 LLM 扮演时是否忠于给定属性),但这验证的是\"扮演像不像卡片\",\n587\t不是\"卡片像不像真人\"。\n588\t\n589\t**该怎么用**(README 原话的展开):\n590\t\n591\t> 项目名致敬《黑客帝国》——一个\"适合探索、压力测试和产生假设的模拟世界,\n592\t> **不是真人证据的替代品**\"。\n593\t\n594\t- 适合:大规模压测产品对异质用户的行为、发现\"某类人群可能踩坑\"的假设、\n595\t  做人群覆盖面 sanity check、生成多样化测试输入;\n596\t- 不适合:直接得出\"真实世界中 X 人群有 Y 倾向\"的结论——那需要回到\n597\t  真人数据验证;凡结论依赖属性间关联的,先查该关联的证据级别;\n598\t- 用 1M 而非自采子集时,记得它 60% 是\"模型读档案填的表\",40% 是\n599\t  \"转盘抽出来的骨架\"。\n600\t\n601\t## 9. 数字速查表\n602\t\n603\t| 数字 | 是什么 | 出处 |\n604\t|---|---|---|\n605\t| 1,290 | schema 维度数(1,308 图节点中输出的部分) | `persona/schema/dimensions.json` |\n606\t| 13 | 校准用真实统计源个数 | `full_dag.json` → `raw_calibration` |\n607\t| ~2% / 77% | 属性关联边中实测支撑 / 语义先验的占比 | `full_dag.json` → `pairwise_evidence_annotation` |\n608\t| ~2.13M | Wikipedia 源人物档案数(~7.9 GB SQLite) | `docs/persona/pipeline.md` §Human extraction |\n609\t| ~2.29M | 人类抽取产物总行数(占 8.4B 的 0.03%) | `docs/persona/pipeline.md` §Deduplication |\n610\t| 10B | 合成原料池(100 分片 × 1 亿行,~4 TB) | `persona/synthesis/jobs/graph_10b_generation/` |\n611\t| 8.4B | 发布语料 Persona8B 的精确总量目标 | `docs/persona/pipeline.md` §Deduplication |\n612\t| 1M | 公开 coreset(600K 人类 + 400K 合成) | `persona/post_process/coreset_1m/` |\n613\t| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n614\t| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n615\t| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |\n616\t"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "type": "text",
+            "file": {
+              "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+              "content": "   查一条边的证据级别可看 `full_dag.json` 的 `evidence_level` 标注。\n2. **西方数据外推**:职业、教育、价值观条件表大量来自美国调查(ACS、GSS、\n   Pew、O*NET),外推到全球其他地区属于假设。\n3. **人源自带偏差**:Wikipedia 收录的是名人,Amazon 行是高产评论者,\n   SO 行是开发者——都不是随机抽的人。校准(§4.5)只能修四个维度的比例,\n   修不了\"名人与常人在其余 1,286 维上的系统差异\"。\n4. **模型抽取有错误率**:213 万 Wiki 档案由 LLM 阅读填表,每个字段带\n   置信度,但没有逐条人工核实。\n5. **schema 是封闭世界**:每维最多 16 个预设取值,真实人生里不在选项里的\n   状态表达不出来;已知具体缺陷——`domain`/`role_function` 没有\n   \"Not applicable\" 值,不工作的人也可能带行业标签(文档明记)。\n6. **缺失不补也不藏**:缺失值从不填补;校准凑不齐的配额记为\"不可行量\"\n   公开在 `audit.json`。这是优点,但意味着用户必须自己处理缺失。\n7. **快照不完整**:2026-07-20 的 Persona8B 快照有一个 Wiki 物化任务失败,\n   发布方自我标注 `release_status: incomplete_accepted_as_is`。\n8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\n\n## 8. 结果有多可靠？\n\n**可复现性:强**。全链条确定性——图有 SHA-256 哈希,每个分片记录种子和\n校验和,去重与抽样都是种子决定的确定性算法,1M coreset 任何人可逐行重建。\n这保证的是\"**换个人跑结果不变**\",不保证\"结果符合真实世界\"。\n\n**内部一致性:强**。硬矛盾抽检 0 例(§3.3),524 条掩码从机制上杜绝\n高置信矛盾组合。\n\n**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。\n\n**行为/态度保真:未经验证**。合成人的三观、技能、行为倾向的交叉分布\n主要来自假设(§6 第 3 点),项目提供了 `persona/validation/` 的接地探针\n(检查 LLM 扮演时是否忠于给定属性),但这验证的是\"扮演像不像卡片\",\n不是\"卡片像不像真人\"。\n\n**该怎么用**(README 原话的展开):\n\n> 项目名致敬《黑客帝国》——一个\"适合探索、压力测试和产生假设的模拟世界,\n> **不是真人证据的替代品**\"。\n\n- 适合:大规模压测产品对异质用户的行为、发现\"某类人群可能踩坑\"的假设、\n  做人群覆盖面 sanity check、生成多样化测试输入;\n- 不适合:直接得出\"真实世界中 X 人群有 Y 倾向\"的结论——那需要回到\n  真人数据验证;凡结论依赖属性间关联的,先查该关联的证据级别;\n- 用 1M 而非自采子集时,记得它 60% 是\"模型读档案填的表\",40% 是\n  \"转盘抽出来的骨架\"。\n\n## 9. 数字速查表\n\n| 数字 | 是什么 | 出处 |\n|---|---|---|\n| 1,290 | schema 维度数(1,308 图节点中输出的部分) | `persona/schema/dimensions.json` |\n| 13 | 校准用真实统计源个数 | `full_dag.json` → `raw_calibration` |\n| ~2% / 77% | 属性关联边中实测支撑 / 语义先验的占比 | `full_dag.json` → `pairwise_evidence_annotation` |\n| ~2.13M | Wikipedia 源人物档案数(~7.9 GB SQLite) | `docs/persona/pipeline.md` §Human extraction |\n| ~2.29M | 人类抽取产物总行数(占 8.4B 的 0.03%) | `docs/persona/pipeline.md` §Deduplication |\n| 10B | 合成原料池(100 分片 × 1 亿行,~4 TB) | `persona/synthesis/jobs/graph_10b_generation/` |\n| 8.4B | 发布语料 Persona8B 的精确总量目标 | `docs/persona/pipeline.md` §Deduplication |\n| 1M | 公开 coreset(600K 人类 + 400K 合成) | `persona/post_process/coreset_1m/` |\n| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |\n",
+              "numLines": 62,
+              "startLine": 555,
+              "totalLines": 616
+            }
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01NDYT1VmLrdBSXgrEpDWa6C",
+            "type": "tool_result",
+            "content": "555\t   查一条边的证据级别可看 `full_dag.json` 的 `evidence_level` 标注。\n556\t2. **西方数据外推**:职业、教育、价值观条件表大量来自美国调查(ACS、GSS、\n557\t   Pew、O*NET),外推到全球其他地区属于假设。\n558\t3. **人源自带偏差**:Wikipedia 收录的是名人,Amazon 行是高产评论者,\n559\t   SO 行是开发者——都不是随机抽的人。校准(§4.5)只能修四个维度的比例,\n560\t   修不了\"名人与常人在其余 1,286 维上的系统差异\"。\n561\t4. **模型抽取有错误率**:213 万 Wiki 档案由 LLM 阅读填表,每个字段带\n562\t   置信度,但没有逐条人工核实。\n563\t5. **schema 是封闭世界**:每维最多 16 个预设取值,真实人生里不在选项里的\n564\t   状态表达不出来;已知具体缺陷——`domain`/`role_function` 没有\n565\t   \"Not applicable\" 值,不工作的人也可能带行业标签(文档明记)。\n566\t6. **缺失不补也不藏**:缺失值从不填补;校准凑不齐的配额记为\"不可行量\"\n567\t   公开在 `audit.json`。这是优点,但意味着用户必须自己处理缺失。\n568\t7. **快照不完整**:2026-07-20 的 Persona8B 快照有一个 Wiki 物化任务失败,\n569\t   发布方自我标注 `release_status: incomplete_accepted_as_is`。\n570\t8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n571\t   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\n572\t\n573\t## 8. 结果有多可靠？\n574\t\n575\t**可复现性:强**。全链条确定性——图有 SHA-256 哈希,每个分片记录种子和\n576\t校验和,去重与抽样都是种子决定的确定性算法,1M coreset 任何人可逐行重建。\n577\t这保证的是\"**换个人跑结果不变**\",不保证\"结果符合真实世界\"。\n578\t\n579\t**内部一致性:强**。硬矛盾抽检 0 例(§3.3),524 条掩码从机制上杜绝\n580\t高置信矛盾组合。\n581\t\n582\t**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。\n583\t\n584\t**行为/态度保真:未经验证**。合成人的三观、技能、行为倾向的交叉分布\n585\t主要来自假设(§6 第 3 点),项目提供了 `persona/validation/` 的接地探针\n586\t(检查 LLM 扮演时是否忠于给定属性),但这验证的是\"扮演像不像卡片\",\n587\t不是\"卡片像不像真人\"。\n588\t\n589\t**该怎么用**(README 原话的展开):\n590\t\n591\t> 项目名致敬《黑客帝国》——一个\"适合探索、压力测试和产生假设的模拟世界,\n592\t> **不是真人证据的替代品**\"。\n593\t\n594\t- 适合:大规模压测产品对异质用户的行为、发现\"某类人群可能踩坑\"的假设、\n595\t  做人群覆盖面 sanity check、生成多样化测试输入;\n596\t- 不适合:直接得出\"真实世界中 X 人群有 Y 倾向\"的结论——那需要回到\n597\t  真人数据验证;凡结论依赖属性间关联的,先查该关联的证据级别;\n598\t- 用 1M 而非自采子集时,记得它 60% 是\"模型读档案填的表\",40% 是\n599\t  \"转盘抽出来的骨架\"。\n600\t\n601\t## 9. 数字速查表\n602\t\n603\t| 数字 | 是什么 | 出处 |\n604\t|---|---|---|\n605\t| 1,290 | schema 维度数(1,308 图节点中输出的部分) | `persona/schema/dimensions.json` |\n606\t| 13 | 校准用真实统计源个数 | `full_dag.json` → `raw_calibration` |\n607\t| ~2% / 77% | 属性关联边中实测支撑 / 语义先验的占比 | `full_dag.json` → `pairwise_evidence_annotation` |\n608\t| ~2.13M | Wikipedia 源人物档案数(~7.9 GB SQLite) | `docs/persona/pipeline.md` §Human extraction |\n609\t| ~2.29M | 人类抽取产物总行数(占 8.4B 的 0.03%) | `docs/persona/pipeline.md` §Deduplication |\n610\t| 10B | 合成原料池(100 分片 × 1 亿行,~4 TB) | `persona/synthesis/jobs/graph_10b_generation/` |\n611\t| 8.4B | 发布语料 Persona8B 的精确总量目标 | `docs/persona/pipeline.md` §Deduplication |\n612\t| 1M | 公开 coreset(600K 人类 + 400K 合成) | `persona/post_process/coreset_1m/` |\n613\t| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n614\t| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n615\t| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |\n616\t"
+          }
+        },
+        "raw_arguments": {
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "offset": 555,
+          "limit": 75
+        }
+      }
+    },
+    {
+      "step_id": 173,
+      "timestamp": "2026-08-10T19:57:24.831Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_018N9JyAoxePkcwWm867HRYt",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_018N9JyAoxePkcwWm867HRYt",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "old_string": "8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。",
+            "new_string": "8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\n9. **1M 的地区分布失准**(实测,§5):人类行北美/西欧超配太狠,40 万\n   合成预算稀释不动,region 达成误差最大 14pp、约 22% 的地区质量放错\n   格子。按地区做代表性分析必须自己加权或过滤。"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_018N9JyAoxePkcwWm867HRYt",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"oldString\": \"8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\", \"newString\": \"8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\\n9. **1M 的地区分布失准**(实测,§5):人类行北美/西欧超配太狠,40 万\\n   合成预算稀释不动,region 达成误差最大 14pp、约 22% 的地区质量放错\\n   格子。按地区做代表性分析必须自己加权或过滤。\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 569, \"oldLines\": 6, \"newStart\": 569, \"newLines\": 9, \"lines\": [\"    发布方自我标注 `release_status: incomplete_accepted_as_is`。\", \" 8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\", \"    下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\", \"+9. **1M 的地区分布失准**(实测,§5):人类行北美/西欧超配太狠,40 万\", \"+   合成预算稀释不动,region 达成误差最大 14pp、约 22% 的地区质量放错\", \"+   格子。按地区做代表性分析必须自己加权或过滤。\", \" \", \" ## 8. 结果有多可靠？\", \" \"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 171853,
+        "completion_tokens": 430,
+        "cached_tokens": 171851,
+        "extra": {
+          "cache_creation_input_tokens": 2079,
+          "cache_read_input_tokens": 171851,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2079,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 430,
+              "cache_read_input_tokens": 171851,
+              "cache_creation_input_tokens": 2079,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2079
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。",
+            "newString": "8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\n9. **1M 的地区分布失准**(实测,§5):人类行北美/西欧超配太狠,40 万\n   合成预算稀释不动,region 达成误差最大 14pp、约 22% 的地区质量放错\n   格子。按地区做代表性分析必须自己加权或过滤。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 569,
+                "oldLines": 6,
+                "newStart": 569,
+                "newLines": 9,
+                "lines": [
+                  "    发布方自我标注 `release_status: incomplete_accepted_as_is`。",
+                  " 8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;",
+                  "    下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。",
+                  "+9. **1M 的地区分布失准**(实测,§5):人类行北美/西欧超配太狠,40 万",
+                  "+   合成预算稀释不动,region 达成误差最大 14pp、约 22% 的地区质量放错",
+                  "+   格子。按地区做代表性分析必须自己加权或过滤。",
+                  " ",
+                  " ## 8. 结果有多可靠？",
+                  " "
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_018N9JyAoxePkcwWm867HRYt",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。",
+            "newString": "8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\n9. **1M 的地区分布失准**(实测,§5):人类行北美/西欧超配太狠,40 万\n   合成预算稀释不动,region 达成误差最大 14pp、约 22% 的地区质量放错\n   格子。按地区做代表性分析必须自己加权或过滤。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 569,
+                "oldLines": 6,
+                "newStart": 569,
+                "newLines": 9,
+                "lines": [
+                  "    发布方自我标注 `release_status: incomplete_accepted_as_is`。",
+                  " 8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;",
+                  "    下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。",
+                  "+9. **1M 的地区分布失准**(实测,§5):人类行北美/西欧超配太狠,40 万",
+                  "+   合成预算稀释不动,region 达成误差最大 14pp、约 22% 的地区质量放错",
+                  "+   格子。按地区做代表性分析必须自己加权或过滤。",
+                  " ",
+                  " ## 8. 结果有多可靠？",
+                  " "
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_018N9JyAoxePkcwWm867HRYt",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "old_string": "8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。",
+          "new_string": "8. **合成行没有故事**:合成人是 645 字节的属性骨架,无文字描述、无证据;\n   下游把它渲染成叙事时,叙事细节是渲染模板/LLM 补的,不在数据担保范围内。\n9. **1M 的地区分布失准**(实测,§5):人类行北美/西欧超配太狠,40 万\n   合成预算稀释不动,region 达成误差最大 14pp、约 22% 的地区质量放错\n   格子。按地区做代表性分析必须自己加权或过滤。"
+        }
+      }
+    },
+    {
+      "step_id": 174,
+      "timestamp": "2026-08-10T19:57:30.328Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_01ErpAtaPekC8d79WUbjoMfF",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01ErpAtaPekC8d79WUbjoMfF",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "old_string": "**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。",
+            "new_string": "**人口学保真:三好一差**。合成 10B 池的根节点错位 <1.5%;1M coreset\n实测年龄/性别/城乡误差 ≤0.07pp,region 误差 14pp(北美 18.8% vs 目标\n4.8%,§5 实测小节)。"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01ErpAtaPekC8d79WUbjoMfF",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"oldString\": \"**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。\", \"newString\": \"**人口学保真:三好一差**。合成 10B 池的根节点错位 <1.5%;1M coreset\\n实测年龄/性别/城乡误差 ≤0.07pp,region 误差 14pp(北美 18.8% vs 目标\\n4.8%,§5 实测小节)。\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 582, \"oldLines\": 7, \"newStart\": 582, \"newLines\": 9, \"lines\": [\" **内部一致性:强**。硬矛盾抽检 0 例(§3.3),524 条掩码从机制上杜绝\", \" 高置信矛盾组合。\", \" \", \"-**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。\", \"+**人口学保真:三好一差**。合成 10B 池的根节点错位 <1.5%;1M coreset\", \"+实测年龄/性别/城乡误差 ≤0.07pp,region 误差 14pp(北美 18.8% vs 目标\", \"+4.8%,§5 实测小节)。\", \" \", \" **行为/态度保真:未经验证**。合成人的三观、技能、行为倾向的交叉分布\", \" 主要来自假设(§6 第 3 点),项目提供了 `persona/validation/` 的接地探针\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 173932,
+        "completion_tokens": 301,
+        "cached_tokens": 173930,
+        "extra": {
+          "cache_creation_input_tokens": 510,
+          "cache_read_input_tokens": 173930,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 510,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 301,
+              "cache_read_input_tokens": 173930,
+              "cache_creation_input_tokens": 510,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 510
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。",
+            "newString": "**人口学保真:三好一差**。合成 10B 池的根节点错位 <1.5%;1M coreset\n实测年龄/性别/城乡误差 ≤0.07pp,region 误差 14pp(北美 18.8% vs 目标\n4.8%,§5 实测小节)。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 582,
+                "oldLines": 7,
+                "newStart": 582,
+                "newLines": 9,
+                "lines": [
+                  " **内部一致性:强**。硬矛盾抽检 0 例(§3.3),524 条掩码从机制上杜绝",
+                  " 高置信矛盾组合。",
+                  " ",
+                  "-**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。",
+                  "+**人口学保真:三好一差**。合成 10B 池的根节点错位 <1.5%;1M coreset",
+                  "+实测年龄/性别/城乡误差 ≤0.07pp,region 误差 14pp(北美 18.8% vs 目标",
+                  "+4.8%,§5 实测小节)。",
+                  " ",
+                  " **行为/态度保真:未经验证**。合成人的三观、技能、行为倾向的交叉分布",
+                  " 主要来自假设(§6 第 3 点),项目提供了 `persona/validation/` 的接地探针"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01ErpAtaPekC8d79WUbjoMfF",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。",
+            "newString": "**人口学保真:三好一差**。合成 10B 池的根节点错位 <1.5%;1M coreset\n实测年龄/性别/城乡误差 ≤0.07pp,region 误差 14pp(北美 18.8% vs 目标\n4.8%,§5 实测小节)。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 582,
+                "oldLines": 7,
+                "newStart": 582,
+                "newLines": 9,
+                "lines": [
+                  " **内部一致性:强**。硬矛盾抽检 0 例(§3.3),524 条掩码从机制上杜绝",
+                  " 高置信矛盾组合。",
+                  " ",
+                  "-**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。",
+                  "+**人口学保真:三好一差**。合成 10B 池的根节点错位 <1.5%;1M coreset",
+                  "+实测年龄/性别/城乡误差 ≤0.07pp,region 误差 14pp(北美 18.8% vs 目标",
+                  "+4.8%,§5 实测小节)。",
+                  " ",
+                  " **行为/态度保真:未经验证**。合成人的三观、技能、行为倾向的交叉分布",
+                  " 主要来自假设(§6 第 3 点),项目提供了 `persona/validation/` 的接地探针"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01ErpAtaPekC8d79WUbjoMfF",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "old_string": "**人口学保真:好**。四个校准维度错位 <1.5%;根节点直接锚定权威统计。",
+          "new_string": "**人口学保真:三好一差**。合成 10B 池的根节点错位 <1.5%;1M coreset\n实测年龄/性别/城乡误差 ≤0.07pp,region 误差 14pp(北美 18.8% vs 目标\n4.8%,§5 实测小节)。"
+        }
+      }
+    },
+    {
+      "step_id": 175,
+      "timestamp": "2026-08-10T19:57:36.828Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_01Tk33Ys1cpdKf6CYRp1jkRu",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01Tk33Ys1cpdKf6CYRp1jkRu",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "old_string": "| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |",
+            "new_string": "| <1.5% | 合成 10B 池根节点的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| ≤0.07pp | 1M 中年龄/性别/城乡的达成误差(实测) | 发布件 `audit.json` + Parquet 实扫 |\n| 14pp / 195,365 | 1M 中 region 最大误差(北美)/ 负残差行数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01Tk33Ys1cpdKf6CYRp1jkRu",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"oldString\": \"| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |\", \"newString\": \"| <1.5% | 合成 10B 池根节点的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\\n| ≤0.07pp | 1M 中年龄/性别/城乡的达成误差(实测) | 发布件 `audit.json` + Parquet 实扫 |\\n| 14pp / 195,365 | 1M 中 region 最大误差(北美)/ 负残差行数 | 同上 |\\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 615, \"oldLines\": 6, \"newStart\": 615, \"newLines\": 8, \"lines\": [\" | 10B | 合成原料池(100 分片 × 1 亿行,~4 TB) | `persona/synthesis/jobs/graph_10b_generation/` |\", \" | 8.4B | 发布语料 Persona8B 的精确总量目标 | `docs/persona/pipeline.md` §Deduplication |\", \" | 1M | 公开 coreset(600K 人类 + 400K 合成) | `persona/post_process/coreset_1m/` |\", \"-| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\", \"+| <1.5% | 合成 10B 池根节点的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\", \" | 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\", \"+| ≤0.07pp | 1M 中年龄/性别/城乡的达成误差(实测) | 发布件 `audit.json` + Parquet 实扫 |\", \"+| 14pp / 195,365 | 1M 中 region 最大误差(北美)/ 负残差行数 | 同上 |\", \" | 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 174442,
+        "completion_tokens": 536,
+        "cached_tokens": 174440,
+        "extra": {
+          "cache_creation_input_tokens": 381,
+          "cache_read_input_tokens": 174440,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 381,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 536,
+              "cache_read_input_tokens": 174440,
+              "cache_creation_input_tokens": 381,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 381
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |",
+            "newString": "| <1.5% | 合成 10B 池根节点的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| ≤0.07pp | 1M 中年龄/性别/城乡的达成误差(实测) | 发布件 `audit.json` + Parquet 实扫 |\n| 14pp / 195,365 | 1M 中 region 最大误差(北美)/ 负残差行数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 615,
+                "oldLines": 6,
+                "newStart": 615,
+                "newLines": 8,
+                "lines": [
+                  " | 10B | 合成原料池(100 分片 × 1 亿行,~4 TB) | `persona/synthesis/jobs/graph_10b_generation/` |",
+                  " | 8.4B | 发布语料 Persona8B 的精确总量目标 | `docs/persona/pipeline.md` §Deduplication |",
+                  " | 1M | 公开 coreset(600K 人类 + 400K 合成) | `persona/post_process/coreset_1m/` |",
+                  "-| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |",
+                  "+| <1.5% | 合成 10B 池根节点的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |",
+                  " | 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |",
+                  "+| ≤0.07pp | 1M 中年龄/性别/城乡的达成误差(实测) | 发布件 `audit.json` + Parquet 实扫 |",
+                  "+| 14pp / 195,365 | 1M 中 region 最大误差(北美)/ 负残差行数 | 同上 |",
+                  " | 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01Tk33Ys1cpdKf6CYRp1jkRu",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |",
+            "newString": "| <1.5% | 合成 10B 池根节点的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| ≤0.07pp | 1M 中年龄/性别/城乡的达成误差(实测) | 发布件 `audit.json` + Parquet 实扫 |\n| 14pp / 195,365 | 1M 中 region 最大误差(北美)/ 负残差行数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 615,
+                "oldLines": 6,
+                "newStart": 615,
+                "newLines": 8,
+                "lines": [
+                  " | 10B | 合成原料池(100 分片 × 1 亿行,~4 TB) | `persona/synthesis/jobs/graph_10b_generation/` |",
+                  " | 8.4B | 发布语料 Persona8B 的精确总量目标 | `docs/persona/pipeline.md` §Deduplication |",
+                  " | 1M | 公开 coreset(600K 人类 + 400K 合成) | `persona/post_process/coreset_1m/` |",
+                  "-| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |",
+                  "+| <1.5% | 合成 10B 池根节点的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |",
+                  " | 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |",
+                  "+| ≤0.07pp | 1M 中年龄/性别/城乡的达成误差(实测) | 发布件 `audit.json` + Parquet 实扫 |",
+                  "+| 14pp / 195,365 | 1M 中 region 最大误差(北美)/ 负残差行数 | 同上 |",
+                  " | 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01Tk33Ys1cpdKf6CYRp1jkRu",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "old_string": "| <1.5% | 四个校准维度的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |",
+          "new_string": "| <1.5% | 合成 10B 池根节点的抽检错位上限(TVD) | `persona/synthesis/reports/full_dag_quality_10000.md` |\n| 0 | 10,000 样本抽检中的硬矛盾数 | 同上 |\n| ≤0.07pp | 1M 中年龄/性别/城乡的达成误差(实测) | 发布件 `audit.json` + Parquet 实扫 |\n| 14pp / 195,365 | 1M 中 region 最大误差(北美)/ 负残差行数 | 同上 |\n| 20260720 | 1M 抽样种子(逐行可复现) | `docs/persona/pipeline.md` §1M coreset |"
+        }
+      }
+    },
+    {
+      "step_id": 176,
+      "timestamp": "2026-08-10T19:57:50.197Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 174823,
+        "completion_tokens": 689,
+        "cached_tokens": 174821,
+        "extra": {
+          "cache_creation_input_tokens": 616,
+          "cache_read_input_tokens": 174821,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 616,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 689,
+              "cache_read_input_tokens": 174821,
+              "cache_creation_input_tokens": 616,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 616
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 177,
+      "timestamp": "2026-08-10T19:57:51.842Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "已写入 `numbers.md`,共五处修改:\n\n**主体:§5 末尾新增\"60/40 实测:配平了哪些,配不平哪些\"小节**,包含:\n\n- 方法说明(逐行扫描 1M Parquet 全部 10 个分片,解码 attributes/null_bitmap/attribute_overrides,人类已知行数与官方 `audit.json` 逐维一致,可交叉验证);\n- 四维度总表(目标 vs 人类 600K vs 合成 400K vs 达成)和 region 的完整对照表;\n- 配平机理:三个可配平维度的人类已知量(18~37 万)与 40 万预算同量级,合成侧扭成\"51.6% 未成年、47.1% 农村、62.5% 女性\"即可拉平——顺带点明 40 万合成行不是全球缩影,而是定向解毒剂;region 双输(已知量 47.5 万且北美超配 7.2 倍),稀释到 4.8% 需要约 296 万合成行,是预算的 7.4 倍,数学上不可能;\n- 审计佐证(负残差 195,365 行、TVD ≈ 0.22)和使用推论(按地区分析需加权/过滤,按年龄/性别/城乡可直接用)。\n\n**四处一致性同步**,消除新发现与旧论断的矛盾:\n\n- 文首数据来源声明:注明 §5 实测小节的数字来自公开发布件本体,而非 main 分支文件;\n- §6 第 1 点:\"人口学骨架成立\"改为\"大体成立,region 除外\"——人口金字塔像真实世界,人口地图偏北美/西欧;\n- §7 新增第 9 条限制(1M 地区分布失准);\n- §8 \"人口学保真:好\"改为\"三好一差\",并把速查表原\"<1.5%\"一行的表述精确为\"合成 10B 池根节点\"口径,新增 ≤0.07pp 和 14pp/195,365 两行实测数字。",
+      "metrics": {
+        "prompt_tokens": 174823,
+        "completion_tokens": 689,
+        "cached_tokens": 174821,
+        "extra": {
+          "cache_creation_input_tokens": 616,
+          "cache_read_input_tokens": 174821,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 616,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 689,
+              "cache_read_input_tokens": 174821,
+              "cache_creation_input_tokens": 616,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 616
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 16119348,
-    "total_completion_tokens": 189964,
-    "total_cached_tokens": 16119064,
-    "total_steps": 164,
+    "total_prompt_tokens": 18168483,
+    "total_completion_tokens": 200218,
+    "total_cached_tokens": 18168175,
+    "total_steps": 177,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 329285,
-      "total_cache_read_input_tokens": 16119064
+      "total_cache_creation_input_tokens": 342990,
+      "total_cache_read_input_tokens": 18168175
     }
   }
 }
