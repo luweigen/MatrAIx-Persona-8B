@@ -601,7 +601,7 @@ from Stack Overflow and Wikipedia by construction.
 The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,
 low-formal-education majority of the world — exactly the part no web-derived corpus reaches.
 
-### The representation is 4-dimensional and marginal only
+#### The representation is 4-dimensional and marginal only
 
 Hard calibration covers `age_bracket`, `region`, `gender_identity`, and `urbanicity` —
 nothing else. The last two carry `weight: 0.5` and `quality: "medium"`, and their tails are
@@ -613,7 +613,7 @@ prior.
 The remaining 1,286 dimensions have **no demographic anchor at all**. Their values come
 entirely from the DAG's conditional structure.
 
-### That conditional structure is mostly authored, not estimated
+#### That conditional structure is mostly authored, not estimated
 
 Of the 5,984 annotated pairwise CPD edges in `persona/synthesis/graph/full_dag.json`
 (`metadata.pairwise_evidence_annotation`):
@@ -642,14 +642,14 @@ plausibility model.** A 25–34 rural South Asian woman appears at roughly the r
 frequency, but her values × media-consumption × risk-appetite *combination* is inferred
 from semantic priors, not learned from measurements of that group.
 
-### Calibration is one-directional
+#### Calibration is one-directional
 
 Residuals are clipped at zero (`clipped = max(0.0, ...)`). Where the human component
 already exceeds a target — North America, 25–44, bachelor's-and-above — synthetic rows
 cannot subtract. That mass is recorded as infeasibility in `audit.json`, but the final 1M
 stays skewed high in those cells. Calibration can fill, never trim.
 
-### What this means when reading results
+#### What this means when reading results
 
 - Conclusions resting on a **single calibrated dimension** (age, region, gender, urbanicity)
   are supported by the synthetic block — that is what it was built to fix.
