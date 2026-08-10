@@ -677,6 +677,18 @@ release 的三列从不抵达任何 surface —— `descriptions`、`grounding`�
 由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里
 实际填充了多少内容。
 
+**一个完整例子 —— 一位 Amazon 评论者的端到端链路。** 97,915 条 amazon 行每行对应
+一位评论者（`metadata_json.user_id`）：提取 LLM 按 `amazon_review_persona_inference_v1`
+协议通读其全部评论历史，对评论能支撑的维度推断出分类取值 —— 比如 `musg_country`
+为 "Love"、`pref_quality_vs_quantity` 的某个档位。这些取值构成 release 里的那一行，
+所以这个 persona 是*LLM 从评论推断出的部分画像*，不是用户本人：取值是提取模型的
+判断而非用户自报；评论支撑不了的维度为 null，被第 4 节的叙事管线丢弃，留给仿真
+模型自由发挥。到试次运行时，由第二个 LLM 把这幅画像演出来。没有任何机制强制其
+输出符合 profile —— 身份注入只是提示词约定（第 4 节）—— 所以一致性靠度量而非保证：
+amazon 管线的 rating-holdout 评估器（`docs/persona/pipeline.md`）留出真实评分，
+检验以 persona 为条件的预测能否复原它们。前后两个 LLM —— 一个从评论里读出画像，
+另一个把画像演出来 —— 把 persona 和真实用户连起来的是这个留出评估，不是机制本身。
+
 各 surface 拿这两个数据面做什么：
 
 | 任务类型 | 消费的 persona 信息 | 目的 | 任务侧原始数据 | 目的 |

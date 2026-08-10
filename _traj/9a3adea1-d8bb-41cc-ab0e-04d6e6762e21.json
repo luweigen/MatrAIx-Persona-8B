@@ -25058,19 +25058,532 @@
         "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 349,
+      "timestamp": "2026-08-10T13:51:33.542Z",
+      "source": "user",
+      "message": "这个例子的准确描述加入sim-internal.md",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 350,
+      "timestamp": "2026-08-10T13:51:48.981Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 270548,
+        "completion_tokens": 2365,
+        "cached_tokens": 270546,
+        "extra": {
+          "cache_creation_input_tokens": 20,
+          "cache_read_input_tokens": 270546,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 20,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2365,
+              "cache_read_input_tokens": 270546,
+              "cache_creation_input_tokens": 20,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 20
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 351,
+      "timestamp": "2026-08-10T13:51:50.490Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "把这个端到端例子写进 §8 的任务消费小节——放在\"试次运行时漏斗收窄\"段落之后、surface 表之前，正好把两个数据面串起来。两版同步：",
+      "metrics": {
+        "prompt_tokens": 270548,
+        "completion_tokens": 2365,
+        "cached_tokens": 270546,
+        "extra": {
+          "cache_creation_input_tokens": 20,
+          "cache_read_input_tokens": 270546,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 20,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2365,
+              "cache_read_input_tokens": 270546,
+              "cache_creation_input_tokens": 20,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 20
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 352,
+      "timestamp": "2026-08-10T13:51:56.867Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_018BHZtResKzq36nTw5iLdXV",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_018BHZtResKzq36nTw5iLdXV",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md",
+            "old_string": "cohort draws from decides how much of the narrative is actually filled in.\n\nWhat each surface then does with those two planes:",
+            "new_string": "cohort draws from decides how much of the narrative is actually filled in.\n\n**A worked example — one Amazon reviewer, end to end.** Each of the 97,915 amazon rows\nis one reviewer (`metadata_json.user_id`): an extraction LLM reads that reviewer's full\nreview history under the `amazon_review_persona_inference_v1` protocol and infers\ncategorical values — a `musg_country` of \"Love\", a `pref_quality_vs_quantity` band —\nfor whatever the reviews can support. Those values become the release row, so the\npersona is *an LLM-inferred, partial portrait of that user*, not the user: the values\nare the extraction model's judgment rather than self-report, and dimensions the reviews\ncould not support are null, get dropped by §4's narrative pipeline, and are left to the\nsimulating model's improvisation. At trial time a second LLM acts the portrait out.\nNothing mechanically enforces that its output matches the profile — identity injection\nis a prompt convention (§4) — so fidelity is measured rather than guaranteed: the\namazon pipeline's rating-holdout evaluator (`docs/persona/pipeline.md`) holds out real\nratings and checks whether persona-conditioned predictions recover them. Two LLMs in\nsequence — one reads a portrait out of the reviews, another performs it — and what ties\nthe persona to the real person is that held-out evaluation, not the mechanism.\n\nWhat each surface then does with those two planes:"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_018BHZtResKzq36nTw5iLdXV",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\sim-internal.md\", \"oldString\": \"cohort draws from decides how much of the narrative is actually filled in.\\n\\nWhat each surface then does with those two planes:\", \"newString\": \"cohort draws from decides how much of the narrative is actually filled in.\\n\\n**A worked example — one Amazon reviewer, end to end.** Each of the 97,915 amazon rows\\nis one reviewer (`metadata_json.user_id`): an extraction LLM reads that reviewer's full\\nreview history under the `amazon_review_persona_inference_v1` protocol and infers\\ncategorical values — a `musg_country` of \\\"Love\\\", a `pref_quality_vs_quantity` band —\\nfor whatever the reviews can support. Those values become the release row, so the\\npersona is *an LLM-inferred, partial portrait of that user*, not the user: the values\\nare the extraction model's judgment rather than self-report, and dimensions the reviews\\ncould not support are null, get dropped by §4's narrative pipeline, and are left to the\\nsimulating model's improvisation. At trial time a second LLM acts the portrait out.\\nNothing mechanically enforces that its output matches the profile — identity injection\\nis a prompt convention (§4) — so fidelity is measured rather than guaranteed: the\\namazon pipeline's rating-holdout evaluator (`docs/persona/pipeline.md`) holds out real\\nratings and checks whether persona-conditioned predictions recover them. Two LLMs in\\nsequence — one reads a portrait out of the reviews, another performs it — and what ties\\nthe persona to the real person is that held-out evaluation, not the mechanism.\\n\\nWhat each surface then does with those two planes:\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 719, \"oldLines\": 6, \"newStart\": 719, \"newLines\": 22, \"lines\": [\" …) from the narrative. Since `populated_attribute_count` varies by source, which pool a\", \" cohort draws from decides how much of the narrative is actually filled in.\", \" \", \"+**A worked example — one Amazon reviewer, end to end.** Each of the 97,915 amazon rows\", \"+is one reviewer (`metadata_json.user_id`): an extraction LLM reads that reviewer's full\", \"+review history under the `amazon_review_persona_inference_v1` protocol and infers\", \"+categorical values — a `musg_country` of \\\"Love\\\", a `pref_quality_vs_quantity` band —\", \"+for whatever the reviews can support. Those values become the release row, so the\", \"+persona is *an LLM-inferred, partial portrait of that user*, not the user: the values\", \"+are the extraction model's judgment rather than self-report, and dimensions the reviews\", \"+could not support are null, get dropped by §4's narrative pipeline, and are left to the\", \"+simulating model's improvisation. At trial time a second LLM acts the portrait out.\", \"+Nothing mechanically enforces that its output matches the profile — identity injection\", \"+is a prompt convention (§4) — so fidelity is measured rather than guaranteed: the\", \"+amazon pipeline's rating-holdout evaluator (`docs/persona/pipeline.md`) holds out real\", \"+ratings and checks whether persona-conditioned predictions recover them. Two LLMs in\", \"+sequence — one reads a portrait out of the reviews, another performs it — and what ties\", \"+the persona to the real person is that held-out evaluation, not the mechanism.\", \"+\", \" What each surface then does with those two planes:\", \" \", \" | Task type | Persona information consumed | Purpose | Task-side raw data | Purpose |\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 270548,
+        "completion_tokens": 2365,
+        "cached_tokens": 270546,
+        "extra": {
+          "cache_creation_input_tokens": 20,
+          "cache_read_input_tokens": 270546,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 20,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2365,
+              "cache_read_input_tokens": 270546,
+              "cache_creation_input_tokens": 20,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 20
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md",
+            "oldString": "cohort draws from decides how much of the narrative is actually filled in.\n\nWhat each surface then does with those two planes:",
+            "newString": "cohort draws from decides how much of the narrative is actually filled in.\n\n**A worked example — one Amazon reviewer, end to end.** Each of the 97,915 amazon rows\nis one reviewer (`metadata_json.user_id`): an extraction LLM reads that reviewer's full\nreview history under the `amazon_review_persona_inference_v1` protocol and infers\ncategorical values — a `musg_country` of \"Love\", a `pref_quality_vs_quantity` band —\nfor whatever the reviews can support. Those values become the release row, so the\npersona is *an LLM-inferred, partial portrait of that user*, not the user: the values\nare the extraction model's judgment rather than self-report, and dimensions the reviews\ncould not support are null, get dropped by §4's narrative pipeline, and are left to the\nsimulating model's improvisation. At trial time a second LLM acts the portrait out.\nNothing mechanically enforces that its output matches the profile — identity injection\nis a prompt convention (§4) — so fidelity is measured rather than guaranteed: the\namazon pipeline's rating-holdout evaluator (`docs/persona/pipeline.md`) holds out real\nratings and checks whether persona-conditioned predictions recover them. Two LLMs in\nsequence — one reads a portrait out of the reviews, another performs it — and what ties\nthe persona to the real person is that held-out evaluation, not the mechanism.\n\nWhat each surface then does with those two planes:",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 719,
+                "oldLines": 6,
+                "newStart": 719,
+                "newLines": 22,
+                "lines": [
+                  " …) from the narrative. Since `populated_attribute_count` varies by source, which pool a",
+                  " cohort draws from decides how much of the narrative is actually filled in.",
+                  " ",
+                  "+**A worked example — one Amazon reviewer, end to end.** Each of the 97,915 amazon rows",
+                  "+is one reviewer (`metadata_json.user_id`): an extraction LLM reads that reviewer's full",
+                  "+review history under the `amazon_review_persona_inference_v1` protocol and infers",
+                  "+categorical values — a `musg_country` of \"Love\", a `pref_quality_vs_quantity` band —",
+                  "+for whatever the reviews can support. Those values become the release row, so the",
+                  "+persona is *an LLM-inferred, partial portrait of that user*, not the user: the values",
+                  "+are the extraction model's judgment rather than self-report, and dimensions the reviews",
+                  "+could not support are null, get dropped by §4's narrative pipeline, and are left to the",
+                  "+simulating model's improvisation. At trial time a second LLM acts the portrait out.",
+                  "+Nothing mechanically enforces that its output matches the profile — identity injection",
+                  "+is a prompt convention (§4) — so fidelity is measured rather than guaranteed: the",
+                  "+amazon pipeline's rating-holdout evaluator (`docs/persona/pipeline.md`) holds out real",
+                  "+ratings and checks whether persona-conditioned predictions recover them. Two LLMs in",
+                  "+sequence — one reads a portrait out of the reviews, another performs it — and what ties",
+                  "+the persona to the real person is that held-out evaluation, not the mechanism.",
+                  "+",
+                  " What each surface then does with those two planes:",
+                  " ",
+                  " | Task type | Persona information consumed | Purpose | Task-side raw data | Purpose |"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_018BHZtResKzq36nTw5iLdXV",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md",
+            "oldString": "cohort draws from decides how much of the narrative is actually filled in.\n\nWhat each surface then does with those two planes:",
+            "newString": "cohort draws from decides how much of the narrative is actually filled in.\n\n**A worked example — one Amazon reviewer, end to end.** Each of the 97,915 amazon rows\nis one reviewer (`metadata_json.user_id`): an extraction LLM reads that reviewer's full\nreview history under the `amazon_review_persona_inference_v1` protocol and infers\ncategorical values — a `musg_country` of \"Love\", a `pref_quality_vs_quantity` band —\nfor whatever the reviews can support. Those values become the release row, so the\npersona is *an LLM-inferred, partial portrait of that user*, not the user: the values\nare the extraction model's judgment rather than self-report, and dimensions the reviews\ncould not support are null, get dropped by §4's narrative pipeline, and are left to the\nsimulating model's improvisation. At trial time a second LLM acts the portrait out.\nNothing mechanically enforces that its output matches the profile — identity injection\nis a prompt convention (§4) — so fidelity is measured rather than guaranteed: the\namazon pipeline's rating-holdout evaluator (`docs/persona/pipeline.md`) holds out real\nratings and checks whether persona-conditioned predictions recover them. Two LLMs in\nsequence — one reads a portrait out of the reviews, another performs it — and what ties\nthe persona to the real person is that held-out evaluation, not the mechanism.\n\nWhat each surface then does with those two planes:",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 719,
+                "oldLines": 6,
+                "newStart": 719,
+                "newLines": 22,
+                "lines": [
+                  " …) from the narrative. Since `populated_attribute_count` varies by source, which pool a",
+                  " cohort draws from decides how much of the narrative is actually filled in.",
+                  " ",
+                  "+**A worked example — one Amazon reviewer, end to end.** Each of the 97,915 amazon rows",
+                  "+is one reviewer (`metadata_json.user_id`): an extraction LLM reads that reviewer's full",
+                  "+review history under the `amazon_review_persona_inference_v1` protocol and infers",
+                  "+categorical values — a `musg_country` of \"Love\", a `pref_quality_vs_quantity` band —",
+                  "+for whatever the reviews can support. Those values become the release row, so the",
+                  "+persona is *an LLM-inferred, partial portrait of that user*, not the user: the values",
+                  "+are the extraction model's judgment rather than self-report, and dimensions the reviews",
+                  "+could not support are null, get dropped by §4's narrative pipeline, and are left to the",
+                  "+simulating model's improvisation. At trial time a second LLM acts the portrait out.",
+                  "+Nothing mechanically enforces that its output matches the profile — identity injection",
+                  "+is a prompt convention (§4) — so fidelity is measured rather than guaranteed: the",
+                  "+amazon pipeline's rating-holdout evaluator (`docs/persona/pipeline.md`) holds out real",
+                  "+ratings and checks whether persona-conditioned predictions recover them. Two LLMs in",
+                  "+sequence — one reads a portrait out of the reviews, another performs it — and what ties",
+                  "+the persona to the real person is that held-out evaluation, not the mechanism.",
+                  "+",
+                  " What each surface then does with those two planes:",
+                  " ",
+                  " | Task type | Persona information consumed | Purpose | Task-side raw data | Purpose |"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_018BHZtResKzq36nTw5iLdXV",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md",
+          "old_string": "cohort draws from decides how much of the narrative is actually filled in.\n\nWhat each surface then does with those two planes:",
+          "new_string": "cohort draws from decides how much of the narrative is actually filled in.\n\n**A worked example — one Amazon reviewer, end to end.** Each of the 97,915 amazon rows\nis one reviewer (`metadata_json.user_id`): an extraction LLM reads that reviewer's full\nreview history under the `amazon_review_persona_inference_v1` protocol and infers\ncategorical values — a `musg_country` of \"Love\", a `pref_quality_vs_quantity` band —\nfor whatever the reviews can support. Those values become the release row, so the\npersona is *an LLM-inferred, partial portrait of that user*, not the user: the values\nare the extraction model's judgment rather than self-report, and dimensions the reviews\ncould not support are null, get dropped by §4's narrative pipeline, and are left to the\nsimulating model's improvisation. At trial time a second LLM acts the portrait out.\nNothing mechanically enforces that its output matches the profile — identity injection\nis a prompt convention (§4) — so fidelity is measured rather than guaranteed: the\namazon pipeline's rating-holdout evaluator (`docs/persona/pipeline.md`) holds out real\nratings and checks whether persona-conditioned predictions recover them. Two LLMs in\nsequence — one reads a portrait out of the reviews, another performs it — and what ties\nthe persona to the real person is that held-out evaluation, not the mechanism.\n\nWhat each surface then does with those two planes:"
+        }
+      }
+    },
+    {
+      "step_id": 353,
+      "timestamp": "2026-08-10T13:52:06.957Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_01KhLqEH3tqVaHwEhFZNv88F",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01KhLqEH3tqVaHwEhFZNv88F",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md",
+            "old_string": "由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\n实际填充了多少内容。\n\n各 surface 拿这两个数据面做什么：",
+            "new_string": "由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\n实际填充了多少内容。\n\n**一个完整例子 —— 一位 Amazon 评论者的端到端链路。** 97,915 条 amazon 行每行对应\n一位评论者（`metadata_json.user_id`）：提取 LLM 按 `amazon_review_persona_inference_v1`\n协议通读其全部评论历史，对评论能支撑的维度推断出分类取值 —— 比如 `musg_country`\n为 \"Love\"、`pref_quality_vs_quantity` 的某个档位。这些取值构成 release 里的那一行，\n所以这个 persona 是*LLM 从评论推断出的部分画像*，不是用户本人：取值是提取模型的\n判断而非用户自报；评论支撑不了的维度为 null，被第 4 节的叙事管线丢弃，留给仿真\n模型自由发挥。到试次运行时，由第二个 LLM 把这幅画像演出来。没有任何机制强制其\n输出符合 profile —— 身份注入只是提示词约定（第 4 节）—— 所以一致性靠度量而非保证：\namazon 管线的 rating-holdout 评估器（`docs/persona/pipeline.md`）留出真实评分，\n检验以 persona 为条件的预测能否复原它们。前后两个 LLM —— 一个从评论里读出画像，\n另一个把画像演出来 —— 把 persona 和真实用户连起来的是这个留出评估，不是机制本身。\n\n各 surface 拿这两个数据面做什么："
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01KhLqEH3tqVaHwEhFZNv88F",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\sim-internal.md\", \"oldString\": \"由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\\n实际填充了多少内容。\\n\\n各 surface 拿这两个数据面做什么：\", \"newString\": \"由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\\n实际填充了多少内容。\\n\\n**一个完整例子 —— 一位 Amazon 评论者的端到端链路。** 97,915 条 amazon 行每行对应\\n一位评论者（`metadata_json.user_id`）：提取 LLM 按 `amazon_review_persona_inference_v1`\\n协议通读其全部评论历史，对评论能支撑的维度推断出分类取值 —— 比如 `musg_country`\\n为 \\\"Love\\\"、`pref_quality_vs_quantity` 的某个档位。这些取值构成 release 里的那一行，\\n所以这个 persona 是*LLM 从评论推断出的部分画像*，不是用户本人：取值是提取模型的\\n判断而非用户自报；评论支撑不了的维度为 null，被第 4 节的叙事管线丢弃，留给仿真\\n模型自由发挥。到试次运行时，由第二个 LLM 把这幅画像演出来。没有任何机制强制其\\n输出符合 profile —— 身份注入只是提示词约定（第 4 节）—— 所以一致性靠度量而非保证：\\namazon 管线的 rating-holdout 评估器（`docs/persona/pipeline.md`）留出真实评分，\\n检验以 persona 为条件的预测能否复原它们。前后两个 LLM —— 一个从评论里读出画像，\\n另一个把画像演出来 —— 把 persona 和真实用户连起来的是这个留出评估，不是机制本身。\\n\\n各 surface 拿这两个数据面做什么：\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 677, \"oldLines\": 6, \"newStart\": 677, \"newLines\": 18, \"lines\": [\" 由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\", \" 实际填充了多少内容。\", \" \", \"+**一个完整例子 —— 一位 Amazon 评论者的端到端链路。** 97,915 条 amazon 行每行对应\", \"+一位评论者（`metadata_json.user_id`）：提取 LLM 按 `amazon_review_persona_inference_v1`\", \"+协议通读其全部评论历史，对评论能支撑的维度推断出分类取值 —— 比如 `musg_country`\", \"+为 \\\"Love\\\"、`pref_quality_vs_quantity` 的某个档位。这些取值构成 release 里的那一行，\", \"+所以这个 persona 是*LLM 从评论推断出的部分画像*，不是用户本人：取值是提取模型的\", \"+判断而非用户自报；评论支撑不了的维度为 null，被第 4 节的叙事管线丢弃，留给仿真\", \"+模型自由发挥。到试次运行时，由第二个 LLM 把这幅画像演出来。没有任何机制强制其\", \"+输出符合 profile —— 身份注入只是提示词约定（第 4 节）—— 所以一致性靠度量而非保证：\", \"+amazon 管线的 rating-holdout 评估器（`docs/persona/pipeline.md`）留出真实评分，\", \"+检验以 persona 为条件的预测能否复原它们。前后两个 LLM —— 一个从评论里读出画像，\", \"+另一个把画像演出来 —— 把 persona 和真实用户连起来的是这个留出评估，不是机制本身。\", \"+\", \" 各 surface 拿这两个数据面做什么：\", \" \", \" | 任务类型 | 消费的 persona 信息 | 目的 | 任务侧原始数据 | 目的 |\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 270548,
+        "completion_tokens": 2365,
+        "cached_tokens": 270546,
+        "extra": {
+          "cache_creation_input_tokens": 20,
+          "cache_read_input_tokens": 270546,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 20,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2365,
+              "cache_read_input_tokens": 270546,
+              "cache_creation_input_tokens": 20,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 20
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md",
+            "oldString": "由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\n实际填充了多少内容。\n\n各 surface 拿这两个数据面做什么：",
+            "newString": "由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\n实际填充了多少内容。\n\n**一个完整例子 —— 一位 Amazon 评论者的端到端链路。** 97,915 条 amazon 行每行对应\n一位评论者（`metadata_json.user_id`）：提取 LLM 按 `amazon_review_persona_inference_v1`\n协议通读其全部评论历史，对评论能支撑的维度推断出分类取值 —— 比如 `musg_country`\n为 \"Love\"、`pref_quality_vs_quantity` 的某个档位。这些取值构成 release 里的那一行，\n所以这个 persona 是*LLM 从评论推断出的部分画像*，不是用户本人：取值是提取模型的\n判断而非用户自报；评论支撑不了的维度为 null，被第 4 节的叙事管线丢弃，留给仿真\n模型自由发挥。到试次运行时，由第二个 LLM 把这幅画像演出来。没有任何机制强制其\n输出符合 profile —— 身份注入只是提示词约定（第 4 节）—— 所以一致性靠度量而非保证：\namazon 管线的 rating-holdout 评估器（`docs/persona/pipeline.md`）留出真实评分，\n检验以 persona 为条件的预测能否复原它们。前后两个 LLM —— 一个从评论里读出画像，\n另一个把画像演出来 —— 把 persona 和真实用户连起来的是这个留出评估，不是机制本身。\n\n各 surface 拿这两个数据面做什么：",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 677,
+                "oldLines": 6,
+                "newStart": 677,
+                "newLines": 18,
+                "lines": [
+                  " 由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里",
+                  " 实际填充了多少内容。",
+                  " ",
+                  "+**一个完整例子 —— 一位 Amazon 评论者的端到端链路。** 97,915 条 amazon 行每行对应",
+                  "+一位评论者（`metadata_json.user_id`）：提取 LLM 按 `amazon_review_persona_inference_v1`",
+                  "+协议通读其全部评论历史，对评论能支撑的维度推断出分类取值 —— 比如 `musg_country`",
+                  "+为 \"Love\"、`pref_quality_vs_quantity` 的某个档位。这些取值构成 release 里的那一行，",
+                  "+所以这个 persona 是*LLM 从评论推断出的部分画像*，不是用户本人：取值是提取模型的",
+                  "+判断而非用户自报；评论支撑不了的维度为 null，被第 4 节的叙事管线丢弃，留给仿真",
+                  "+模型自由发挥。到试次运行时，由第二个 LLM 把这幅画像演出来。没有任何机制强制其",
+                  "+输出符合 profile —— 身份注入只是提示词约定（第 4 节）—— 所以一致性靠度量而非保证：",
+                  "+amazon 管线的 rating-holdout 评估器（`docs/persona/pipeline.md`）留出真实评分，",
+                  "+检验以 persona 为条件的预测能否复原它们。前后两个 LLM —— 一个从评论里读出画像，",
+                  "+另一个把画像演出来 —— 把 persona 和真实用户连起来的是这个留出评估，不是机制本身。",
+                  "+",
+                  " 各 surface 拿这两个数据面做什么：",
+                  " ",
+                  " | 任务类型 | 消费的 persona 信息 | 目的 | 任务侧原始数据 | 目的 |"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01KhLqEH3tqVaHwEhFZNv88F",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md",
+            "oldString": "由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\n实际填充了多少内容。\n\n各 surface 拿这两个数据面做什么：",
+            "newString": "由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\n实际填充了多少内容。\n\n**一个完整例子 —— 一位 Amazon 评论者的端到端链路。** 97,915 条 amazon 行每行对应\n一位评论者（`metadata_json.user_id`）：提取 LLM 按 `amazon_review_persona_inference_v1`\n协议通读其全部评论历史，对评论能支撑的维度推断出分类取值 —— 比如 `musg_country`\n为 \"Love\"、`pref_quality_vs_quantity` 的某个档位。这些取值构成 release 里的那一行，\n所以这个 persona 是*LLM 从评论推断出的部分画像*，不是用户本人：取值是提取模型的\n判断而非用户自报；评论支撑不了的维度为 null，被第 4 节的叙事管线丢弃，留给仿真\n模型自由发挥。到试次运行时，由第二个 LLM 把这幅画像演出来。没有任何机制强制其\n输出符合 profile —— 身份注入只是提示词约定（第 4 节）—— 所以一致性靠度量而非保证：\namazon 管线的 rating-holdout 评估器（`docs/persona/pipeline.md`）留出真实评分，\n检验以 persona 为条件的预测能否复原它们。前后两个 LLM —— 一个从评论里读出画像，\n另一个把画像演出来 —— 把 persona 和真实用户连起来的是这个留出评估，不是机制本身。\n\n各 surface 拿这两个数据面做什么：",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 677,
+                "oldLines": 6,
+                "newStart": 677,
+                "newLines": 18,
+                "lines": [
+                  " 由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里",
+                  " 实际填充了多少内容。",
+                  " ",
+                  "+**一个完整例子 —— 一位 Amazon 评论者的端到端链路。** 97,915 条 amazon 行每行对应",
+                  "+一位评论者（`metadata_json.user_id`）：提取 LLM 按 `amazon_review_persona_inference_v1`",
+                  "+协议通读其全部评论历史，对评论能支撑的维度推断出分类取值 —— 比如 `musg_country`",
+                  "+为 \"Love\"、`pref_quality_vs_quantity` 的某个档位。这些取值构成 release 里的那一行，",
+                  "+所以这个 persona 是*LLM 从评论推断出的部分画像*，不是用户本人：取值是提取模型的",
+                  "+判断而非用户自报；评论支撑不了的维度为 null，被第 4 节的叙事管线丢弃，留给仿真",
+                  "+模型自由发挥。到试次运行时，由第二个 LLM 把这幅画像演出来。没有任何机制强制其",
+                  "+输出符合 profile —— 身份注入只是提示词约定（第 4 节）—— 所以一致性靠度量而非保证：",
+                  "+amazon 管线的 rating-holdout 评估器（`docs/persona/pipeline.md`）留出真实评分，",
+                  "+检验以 persona 为条件的预测能否复原它们。前后两个 LLM —— 一个从评论里读出画像，",
+                  "+另一个把画像演出来 —— 把 persona 和真实用户连起来的是这个留出评估，不是机制本身。",
+                  "+",
+                  " 各 surface 拿这两个数据面做什么：",
+                  " ",
+                  " | 任务类型 | 消费的 persona 信息 | 目的 | 任务侧原始数据 | 目的 |"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01KhLqEH3tqVaHwEhFZNv88F",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md",
+          "old_string": "由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\n实际填充了多少内容。\n\n各 surface 拿这两个数据面做什么：",
+          "new_string": "由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里\n实际填充了多少内容。\n\n**一个完整例子 —— 一位 Amazon 评论者的端到端链路。** 97,915 条 amazon 行每行对应\n一位评论者（`metadata_json.user_id`）：提取 LLM 按 `amazon_review_persona_inference_v1`\n协议通读其全部评论历史，对评论能支撑的维度推断出分类取值 —— 比如 `musg_country`\n为 \"Love\"、`pref_quality_vs_quantity` 的某个档位。这些取值构成 release 里的那一行，\n所以这个 persona 是*LLM 从评论推断出的部分画像*，不是用户本人：取值是提取模型的\n判断而非用户自报；评论支撑不了的维度为 null，被第 4 节的叙事管线丢弃，留给仿真\n模型自由发挥。到试次运行时，由第二个 LLM 把这幅画像演出来。没有任何机制强制其\n输出符合 profile —— 身份注入只是提示词约定（第 4 节）—— 所以一致性靠度量而非保证：\namazon 管线的 rating-holdout 评估器（`docs/persona/pipeline.md`）留出真实评分，\n检验以 persona 为条件的预测能否复原它们。前后两个 LLM —— 一个从评论里读出画像，\n另一个把画像演出来 —— 把 persona 和真实用户连起来的是这个留出评估，不是机制本身。\n\n各 surface 拿这两个数据面做什么："
+        }
+      }
+    },
+    {
+      "step_id": 354,
+      "timestamp": "2026-08-10T13:52:17.780Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 270568,
+        "completion_tokens": 539,
+        "cached_tokens": 270566,
+        "extra": {
+          "cache_creation_input_tokens": 2568,
+          "cache_read_input_tokens": 270566,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2568,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 539,
+              "cache_read_input_tokens": 270566,
+              "cache_creation_input_tokens": 2568,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2568
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 355,
+      "timestamp": "2026-08-10T13:52:17.930Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "已加入中英两版。例子作为加粗引导段落 **\"A worked example — one Amazon reviewer, end to end / 一个完整例子——一位 Amazon 评论者的端到端链路\"**，放在\"四种任务类型各消费了源数据的哪些部分\"小节内——正好接在\"试次运行时漏斗收窄\"段落之后、surface 消费表之前，把上游提取和运行时两个数据面串成一条具体链路。\n\n写入的表述采用了我们上一轮确认的严格版本，四个关键限定都在：\n\n1. 一人一行的对应关系（97,915 位评论者，`metadata_json.user_id`），但 persona 是 **LLM 推断的部分画像，不是用户本人**——取值是提取模型的判断，非用户自报；\n2. **稀疏性**：评论支撑不了的维度为 null，被 §4 叙事管线丢弃，留给仿真模型自由发挥；\n3. **无机制保证**：身份注入只是提示词约定，前后是两个 LLM——一个从评论读出画像，一个把画像演出来；\n4. **一致性靠度量**：指向 amazon 管线的 rating-holdout 评估器（留出真实评分、检验 persona 条件下的预测能否复原），并点明\"把 persona 和真实用户连起来的是这个留出评估，不是机制本身\"。",
+      "metrics": {
+        "prompt_tokens": 270568,
+        "completion_tokens": 539,
+        "cached_tokens": 270566,
+        "extra": {
+          "cache_creation_input_tokens": 2568,
+          "cache_read_input_tokens": 270566,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2568,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 539,
+              "cache_read_input_tokens": 270566,
+              "cache_creation_input_tokens": 2568,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2568
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 42826536,
-    "total_completion_tokens": 313638,
-    "total_cached_tokens": 42825928,
-    "total_steps": 348,
+    "total_prompt_tokens": 44449864,
+    "total_completion_tokens": 324176,
+    "total_cached_tokens": 44449244,
+    "total_steps": 355,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 1333328,
-      "total_cache_read_input_tokens": 42825928
+      "total_cache_creation_input_tokens": 1338544,
+      "total_cache_read_input_tokens": 44449244
     }
   }
 }

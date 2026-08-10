@@ -719,6 +719,22 @@ and §4's `_EXCLUDE_PREFIXES` additionally drops source-dump dims (`nemotron_`, 
 …) from the narrative. Since `populated_attribute_count` varies by source, which pool a
 cohort draws from decides how much of the narrative is actually filled in.
 
+**A worked example — one Amazon reviewer, end to end.** Each of the 97,915 amazon rows
+is one reviewer (`metadata_json.user_id`): an extraction LLM reads that reviewer's full
+review history under the `amazon_review_persona_inference_v1` protocol and infers
+categorical values — a `musg_country` of "Love", a `pref_quality_vs_quantity` band —
+for whatever the reviews can support. Those values become the release row, so the
+persona is *an LLM-inferred, partial portrait of that user*, not the user: the values
+are the extraction model's judgment rather than self-report, and dimensions the reviews
+could not support are null, get dropped by §4's narrative pipeline, and are left to the
+simulating model's improvisation. At trial time a second LLM acts the portrait out.
+Nothing mechanically enforces that its output matches the profile — identity injection
+is a prompt convention (§4) — so fidelity is measured rather than guaranteed: the
+amazon pipeline's rating-holdout evaluator (`docs/persona/pipeline.md`) holds out real
+ratings and checks whether persona-conditioned predictions recover them. Two LLMs in
+sequence — one reads a portrait out of the reviews, another performs it — and what ties
+the persona to the real person is that held-out evaluation, not the mechanism.
+
 What each surface then does with those two planes:
 
 | Task type | Persona information consumed | Purpose | Task-side raw data | Purpose |
