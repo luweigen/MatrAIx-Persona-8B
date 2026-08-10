@@ -8773,19 +8773,951 @@
         "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 114,
+      "timestamp": "2026-08-10T19:37:04.979Z",
+      "source": "user",
+      "message": "删掉“两个常见误算”部分。增加说明：1M里的60，40分配根据什么来定的？",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 115,
+      "timestamp": "2026-08-10T19:37:10.563Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 131540,
+        "completion_tokens": 494,
+        "cached_tokens": 131538,
+        "extra": {
+          "cache_creation_input_tokens": 38,
+          "cache_read_input_tokens": 131538,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 38,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 494,
+              "cache_read_input_tokens": 131538,
+              "cache_creation_input_tokens": 38,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 38
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 116,
+      "timestamp": "2026-08-10T19:37:11.266Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "先查 main 分支是否记载了 60/40 分配的依据,再改文档:",
+      "metrics": {
+        "prompt_tokens": 131540,
+        "completion_tokens": 494,
+        "cached_tokens": 131538,
+        "extra": {
+          "cache_creation_input_tokens": 38,
+          "cache_read_input_tokens": 131538,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 38,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 494,
+              "cache_read_input_tokens": 131538,
+              "cache_creation_input_tokens": 38,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 38
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 117,
+      "timestamp": "2026-08-10T19:37:13.367Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Bash toolu_01JXZhfYfjhnQAY4zfaGy631",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01JXZhfYfjhnQAY4zfaGy631",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "cd \"E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\" && git ls-tree -r main --name-only | grep -i \"coreset\" && grep -rniE \"600,?000|60%|400,?000|40%\" persona/post_process/coreset_1m/ --include=\"*.py\" --include=\"*.json\" --include=\"*.md\" -l 2>/dev/null",
+            "description": "Find coreset files and 60/40 mentions"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01JXZhfYfjhnQAY4zfaGy631",
+            "content": "persona/post_process/coreset_1m/__init__.py\npersona/post_process/coreset_1m/build_coreset.py\npersona/post_process/coreset_1m/calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py\npersona/post_process/coreset_1m/jobs/build.job\npersona/post_process/coreset_1m/jobs/launch.sh\npersona/post_process/coreset_1m/jobs/submit_upload.sh\npersona/post_process/coreset_1m/jobs/upload.job\npersona/post_process/coreset_1m/targets.json\ntests/persona/post_process/test_coreset_builder.py\ntests/persona/post_process/test_coreset_calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py\n\n[stdout]\npersona/post_process/coreset_1m/__init__.py\npersona/post_process/coreset_1m/build_coreset.py\npersona/post_process/coreset_1m/calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py\npersona/post_process/coreset_1m/jobs/build.job\npersona/post_process/coreset_1m/jobs/launch.sh\npersona/post_process/coreset_1m/jobs/submit_upload.sh\npersona/post_process/coreset_1m/jobs/upload.job\npersona/post_process/coreset_1m/targets.json\ntests/persona/post_process/test_coreset_builder.py\ntests/persona/post_process/test_coreset_calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 131540,
+        "completion_tokens": 494,
+        "cached_tokens": 131538,
+        "extra": {
+          "cache_creation_input_tokens": 38,
+          "cache_read_input_tokens": 131538,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 38,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 494,
+              "cache_read_input_tokens": 131538,
+              "cache_creation_input_tokens": 38,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 38
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "persona/post_process/coreset_1m/__init__.py\npersona/post_process/coreset_1m/build_coreset.py\npersona/post_process/coreset_1m/calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py\npersona/post_process/coreset_1m/jobs/build.job\npersona/post_process/coreset_1m/jobs/launch.sh\npersona/post_process/coreset_1m/jobs/submit_upload.sh\npersona/post_process/coreset_1m/jobs/upload.job\npersona/post_process/coreset_1m/targets.json\ntests/persona/post_process/test_coreset_builder.py\ntests/persona/post_process/test_coreset_calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01JXZhfYfjhnQAY4zfaGy631",
+            "type": "tool_result",
+            "content": "persona/post_process/coreset_1m/__init__.py\npersona/post_process/coreset_1m/build_coreset.py\npersona/post_process/coreset_1m/calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py\npersona/post_process/coreset_1m/jobs/build.job\npersona/post_process/coreset_1m/jobs/launch.sh\npersona/post_process/coreset_1m/jobs/submit_upload.sh\npersona/post_process/coreset_1m/jobs/upload.job\npersona/post_process/coreset_1m/targets.json\ntests/persona/post_process/test_coreset_builder.py\ntests/persona/post_process/test_coreset_calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "persona/post_process/coreset_1m/__init__.py\npersona/post_process/coreset_1m/build_coreset.py\npersona/post_process/coreset_1m/calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py\npersona/post_process/coreset_1m/jobs/build.job\npersona/post_process/coreset_1m/jobs/launch.sh\npersona/post_process/coreset_1m/jobs/submit_upload.sh\npersona/post_process/coreset_1m/jobs/upload.job\npersona/post_process/coreset_1m/targets.json\ntests/persona/post_process/test_coreset_builder.py\ntests/persona/post_process/test_coreset_calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01JXZhfYfjhnQAY4zfaGy631",
+            "type": "tool_result",
+            "content": "persona/post_process/coreset_1m/__init__.py\npersona/post_process/coreset_1m/build_coreset.py\npersona/post_process/coreset_1m/calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py\npersona/post_process/coreset_1m/jobs/build.job\npersona/post_process/coreset_1m/jobs/launch.sh\npersona/post_process/coreset_1m/jobs/submit_upload.sh\npersona/post_process/coreset_1m/jobs/upload.job\npersona/post_process/coreset_1m/targets.json\ntests/persona/post_process/test_coreset_builder.py\ntests/persona/post_process/test_coreset_calibration.py\npersona/post_process/coreset_1m/coreset_dataset_card.md\npersona/post_process/coreset_1m/finalize.py",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "cd \"E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\" && git ls-tree -r main --name-only | grep -i \"coreset\" && grep -rniE \"600,?000|60%|400,?000|40%\" persona/post_process/coreset_1m/ --include=\"*.py\" --include=\"*.json\" --include=\"*.md\" -l 2>/dev/null",
+          "description": "Find coreset files and 60/40 mentions"
+        }
+      }
+    },
+    {
+      "step_id": 118,
+      "timestamp": "2026-08-10T19:37:22.935Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Bash toolu_013WgYi9sEusT7ahx9iVjumf",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_013WgYi9sEusT7ahx9iVjumf",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "cd \"E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\" && grep -nE \"600|400|60%|40%|human|synthetic\" persona/post_process/coreset_1m/coreset_dataset_card.md | head -30 && echo ==== && grep -nE \"SYNTHETIC_TARGET|HUMAN_TARGET|600_000|400_000|600000|400000\" persona/post_process/coreset_1m/*.py | head -20",
+            "description": "Find 60/40 rationale in dataset card and build scripts"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_013WgYi9sEusT7ahx9iVjumf",
+            "content": "8:- synthetic\n18:coreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\n19:human-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n31:| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n45:2. Include every retained row from the five smaller human-grounded products.\n48:4. Compute the human sample's known-value counts. Missing attributes remain\n50:5. Convert each global target into a synthetic residual target. If $h_{dv}$ is\n51:   the human count for value $v$ of dimension $d$, then the desired synthetic\n54:   $$r_{dv}=p_{dv}(H_d+400{,}000)-h_{dv}.$$\n57:   400,000-row simplex; clipped mass is reported as infeasibility rather than\n59:6. Draw an approximately 2.2M-row synthetic candidate pool by selecting 40\n61:   row group within each shard. Calibrate and sample 400,000 rows from this\n119:Young and 20 Old candidates, while the desired age margin is 60% Young and 40%\n181:### Human-to-synthetic residual example\n184:It compensates for the human-grounded component. Suppose one field has two\n185:categories with a 60%/40% target. Assume that field is known for 500,000 of the\n186:600,000 selected human-grounded rows and for all 400,000 synthetic rows. The\n195:If the human-grounded selection already contains 350,000 known $A$ values and\n196:150,000 known $B$ values, the synthetic residual is\n204:The synthetic target is thus 47.5% $A$ and 52.5% $B$, even though the global\n205:target is 60%/40%. Combining human-grounded and synthetic rows then moves the\n208:If the human-grounded component already exceeds a category's final target, its\n209:raw residual is negative and synthetic rows cannot subtract observations. The\n223:- negative residual mass when the human-grounded component makes a target\n225:- exact synthetic candidate file and row-group provenance.\n====\npersona/post_process/coreset_1m/build_coreset.py:28:    \"synthetic\": 400_000,\npersona/post_process/coreset_1m/build_coreset.py:416:        \"human_grounded_rows\": 600_000,\npersona/post_process/coreset_1m/build_coreset.py:417:        \"synthetic_rows\": 400_000,\n\n[stdout]\n8:- synthetic\n18:coreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\n19:human-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n31:| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n45:2. Include every retained row from the five smaller human-grounded products.\n48:4. Compute the human sample's known-value counts. Missing attributes remain\n50:5. Convert each global target into a synthetic residual target. If $h_{dv}$ is\n51:   the human count for value $v$ of dimension $d$, then the desired synthetic\n54:   $$r_{dv}=p_{dv}(H_d+400{,}000)-h_{dv}.$$\n57:   400,000-row simplex; clipped mass is reported as infeasibility rather than\n59:6. Draw an approximately 2.2M-row synthetic candidate pool by selecting 40\n61:   row group within each shard. Calibrate and sample 400,000 rows from this\n119:Young and 20 Old candidates, while the desired age margin is 60% Young and 40%\n181:### Human-to-synthetic residual example\n184:It compensates for the human-grounded component. Suppose one field has two\n185:categories with a 60%/40% target. Assume that field is known for 500,000 of the\n186:600,000 selected human-grounded rows and for all 400,000 synthetic rows. The\n195:If the human-grounded selection already contains 350,000 known $A$ values and\n196:150,000 known $B$ values, the synthetic residual is\n204:The synthetic target is thus 47.5% $A$ and 52.5% $B$, even though the global\n205:target is 60%/40%. Combining human-grounded and synthetic rows then moves the\n208:If the human-grounded component already exceeds a category's final target, its\n209:raw residual is negative and synthetic rows cannot subtract observations. The\n223:- negative residual mass when the human-grounded component makes a target\n225:- exact synthetic candidate file and row-group provenance.\n====\npersona/post_process/coreset_1m/build_coreset.py:28:    \"synthetic\": 400_000,\npersona/post_process/coreset_1m/build_coreset.py:416:        \"human_grounded_rows\": 600_000,\npersona/post_process/coreset_1m/build_coreset.py:417:        \"synthetic_rows\": 400_000,\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 131578,
+        "completion_tokens": 245,
+        "cached_tokens": 131576,
+        "extra": {
+          "cache_creation_input_tokens": 810,
+          "cache_read_input_tokens": 131576,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 810,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 245,
+              "cache_read_input_tokens": 131576,
+              "cache_creation_input_tokens": 810,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 810
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "8:- synthetic\n18:coreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\n19:human-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n31:| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n45:2. Include every retained row from the five smaller human-grounded products.\n48:4. Compute the human sample's known-value counts. Missing attributes remain\n50:5. Convert each global target into a synthetic residual target. If $h_{dv}$ is\n51:   the human count for value $v$ of dimension $d$, then the desired synthetic\n54:   $$r_{dv}=p_{dv}(H_d+400{,}000)-h_{dv}.$$\n57:   400,000-row simplex; clipped mass is reported as infeasibility rather than\n59:6. Draw an approximately 2.2M-row synthetic candidate pool by selecting 40\n61:   row group within each shard. Calibrate and sample 400,000 rows from this\n119:Young and 20 Old candidates, while the desired age margin is 60% Young and 40%\n181:### Human-to-synthetic residual example\n184:It compensates for the human-grounded component. Suppose one field has two\n185:categories with a 60%/40% target. Assume that field is known for 500,000 of the\n186:600,000 selected human-grounded rows and for all 400,000 synthetic rows. The\n195:If the human-grounded selection already contains 350,000 known $A$ values and\n196:150,000 known $B$ values, the synthetic residual is\n204:The synthetic target is thus 47.5% $A$ and 52.5% $B$, even though the global\n205:target is 60%/40%. Combining human-grounded and synthetic rows then moves the\n208:If the human-grounded component already exceeds a category's final target, its\n209:raw residual is negative and synthetic rows cannot subtract observations. The\n223:- negative residual mass when the human-grounded component makes a target\n225:- exact synthetic candidate file and row-group provenance.\n====\npersona/post_process/coreset_1m/build_coreset.py:28:    \"synthetic\": 400_000,\npersona/post_process/coreset_1m/build_coreset.py:416:        \"human_grounded_rows\": 600_000,\npersona/post_process/coreset_1m/build_coreset.py:417:        \"synthetic_rows\": 400_000,",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_013WgYi9sEusT7ahx9iVjumf",
+            "type": "tool_result",
+            "content": "8:- synthetic\n18:coreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\n19:human-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n31:| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n45:2. Include every retained row from the five smaller human-grounded products.\n48:4. Compute the human sample's known-value counts. Missing attributes remain\n50:5. Convert each global target into a synthetic residual target. If $h_{dv}$ is\n51:   the human count for value $v$ of dimension $d$, then the desired synthetic\n54:   $$r_{dv}=p_{dv}(H_d+400{,}000)-h_{dv}.$$\n57:   400,000-row simplex; clipped mass is reported as infeasibility rather than\n59:6. Draw an approximately 2.2M-row synthetic candidate pool by selecting 40\n61:   row group within each shard. Calibrate and sample 400,000 rows from this\n119:Young and 20 Old candidates, while the desired age margin is 60% Young and 40%\n181:### Human-to-synthetic residual example\n184:It compensates for the human-grounded component. Suppose one field has two\n185:categories with a 60%/40% target. Assume that field is known for 500,000 of the\n186:600,000 selected human-grounded rows and for all 400,000 synthetic rows. The\n195:If the human-grounded selection already contains 350,000 known $A$ values and\n196:150,000 known $B$ values, the synthetic residual is\n204:The synthetic target is thus 47.5% $A$ and 52.5% $B$, even though the global\n205:target is 60%/40%. Combining human-grounded and synthetic rows then moves the\n208:If the human-grounded component already exceeds a category's final target, its\n209:raw residual is negative and synthetic rows cannot subtract observations. The\n223:- negative residual mass when the human-grounded component makes a target\n225:- exact synthetic candidate file and row-group provenance.\n====\npersona/post_process/coreset_1m/build_coreset.py:28:    \"synthetic\": 400_000,\npersona/post_process/coreset_1m/build_coreset.py:416:        \"human_grounded_rows\": 600_000,\npersona/post_process/coreset_1m/build_coreset.py:417:        \"synthetic_rows\": 400_000,",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "8:- synthetic\n18:coreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\n19:human-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n31:| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n45:2. Include every retained row from the five smaller human-grounded products.\n48:4. Compute the human sample's known-value counts. Missing attributes remain\n50:5. Convert each global target into a synthetic residual target. If $h_{dv}$ is\n51:   the human count for value $v$ of dimension $d$, then the desired synthetic\n54:   $$r_{dv}=p_{dv}(H_d+400{,}000)-h_{dv}.$$\n57:   400,000-row simplex; clipped mass is reported as infeasibility rather than\n59:6. Draw an approximately 2.2M-row synthetic candidate pool by selecting 40\n61:   row group within each shard. Calibrate and sample 400,000 rows from this\n119:Young and 20 Old candidates, while the desired age margin is 60% Young and 40%\n181:### Human-to-synthetic residual example\n184:It compensates for the human-grounded component. Suppose one field has two\n185:categories with a 60%/40% target. Assume that field is known for 500,000 of the\n186:600,000 selected human-grounded rows and for all 400,000 synthetic rows. The\n195:If the human-grounded selection already contains 350,000 known $A$ values and\n196:150,000 known $B$ values, the synthetic residual is\n204:The synthetic target is thus 47.5% $A$ and 52.5% $B$, even though the global\n205:target is 60%/40%. Combining human-grounded and synthetic rows then moves the\n208:If the human-grounded component already exceeds a category's final target, its\n209:raw residual is negative and synthetic rows cannot subtract observations. The\n223:- negative residual mass when the human-grounded component makes a target\n225:- exact synthetic candidate file and row-group provenance.\n====\npersona/post_process/coreset_1m/build_coreset.py:28:    \"synthetic\": 400_000,\npersona/post_process/coreset_1m/build_coreset.py:416:        \"human_grounded_rows\": 600_000,\npersona/post_process/coreset_1m/build_coreset.py:417:        \"synthetic_rows\": 400_000,",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_013WgYi9sEusT7ahx9iVjumf",
+            "type": "tool_result",
+            "content": "8:- synthetic\n18:coreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\n19:human-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n31:| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n45:2. Include every retained row from the five smaller human-grounded products.\n48:4. Compute the human sample's known-value counts. Missing attributes remain\n50:5. Convert each global target into a synthetic residual target. If $h_{dv}$ is\n51:   the human count for value $v$ of dimension $d$, then the desired synthetic\n54:   $$r_{dv}=p_{dv}(H_d+400{,}000)-h_{dv}.$$\n57:   400,000-row simplex; clipped mass is reported as infeasibility rather than\n59:6. Draw an approximately 2.2M-row synthetic candidate pool by selecting 40\n61:   row group within each shard. Calibrate and sample 400,000 rows from this\n119:Young and 20 Old candidates, while the desired age margin is 60% Young and 40%\n181:### Human-to-synthetic residual example\n184:It compensates for the human-grounded component. Suppose one field has two\n185:categories with a 60%/40% target. Assume that field is known for 500,000 of the\n186:600,000 selected human-grounded rows and for all 400,000 synthetic rows. The\n195:If the human-grounded selection already contains 350,000 known $A$ values and\n196:150,000 known $B$ values, the synthetic residual is\n204:The synthetic target is thus 47.5% $A$ and 52.5% $B$, even though the global\n205:target is 60%/40%. Combining human-grounded and synthetic rows then moves the\n208:If the human-grounded component already exceeds a category's final target, its\n209:raw residual is negative and synthetic rows cannot subtract observations. The\n223:- negative residual mass when the human-grounded component makes a target\n225:- exact synthetic candidate file and row-group provenance.\n====\npersona/post_process/coreset_1m/build_coreset.py:28:    \"synthetic\": 400_000,\npersona/post_process/coreset_1m/build_coreset.py:416:        \"human_grounded_rows\": 600_000,\npersona/post_process/coreset_1m/build_coreset.py:417:        \"synthetic_rows\": 400_000,",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "cd \"E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\" && grep -nE \"600|400|60%|40%|human|synthetic\" persona/post_process/coreset_1m/coreset_dataset_card.md | head -30 && echo ==== && grep -nE \"SYNTHETIC_TARGET|HUMAN_TARGET|600_000|400_000|600000|400000\" persona/post_process/coreset_1m/*.py | head -20",
+          "description": "Find 60/40 rationale in dataset card and build scripts"
+        }
+      }
+    },
+    {
+      "step_id": 119,
+      "timestamp": "2026-08-10T19:37:31.485Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Bash toolu_01EnX889vonHfBaGqXxfVX6s",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01EnX889vonHfBaGqXxfVX6s",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "cd \"E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\" && sed -n \"1,45p\" persona/post_process/coreset_1m/coreset_dataset_card.md && sed -n \"15,45p\" persona/post_process/coreset_1m/build_coreset.py",
+            "description": "Read dataset card intro and build script targets"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01EnX889vonHfBaGqXxfVX6s",
+            "content": "---\npretty_name: MatrAIx Persona 1M Public Release\ntask_categories:\n- text-generation\ntags:\n- persona\n- coreset\n- synthetic\n- survey\n- parquet\nsize_categories:\n- 100K<n<1M\n---\n\n# MatrAIx Persona 1M Public Release\n\nThis dataset is a deterministic, quality-filtered and deduplicated 1,000,000-row\ncoreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\nhuman-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n\n## Source composition\n\n| Source | Rows | Inclusion rule |\n|---|---:|---|\n| Wiki extraction | 323,438 | Calibrated sample from 1,936,153 available retained rows |\n| Amazon Review extraction | 97,915 | All retained rows |\n| Stack Overflow survey extraction | 113,120 | All retained rows |\n| PRISM Alignment | 1,487 | All retained rows |\n| GSS | 63,532 | All retained rows |\n| Real Human Survey | 508 | All rows |\n| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n\n“Human-grounded” means derived from a real profile, history, respondent, or\nsurvey record. It does not mean every model-extracted attribute is a verified\nfact. Wiki, Amazon, Stack Overflow, and PRISM descriptions/evidence can contain\nmodel extraction errors. GSS and Survey mappings depend on crosswalk quality.\n\n## Calibration method\n\nThe build uses constrained, without-replacement calibration rather than trying\nto reproduce a full joint world distribution that is not observed in any\nsingle source.\n\n1. Apply the upstream contradiction filter and 0.95 MinHash deduplication.\n2. Include every retained row from the five smaller human-grounded products.\nimport numpy as np\nimport pyarrow as pa\nimport pyarrow.compute as pc\nimport pyarrow.parquet as pq\n\nfrom persona.post_process.coreset_1m.calibration import (\n    calibrate_inclusion_weights,\n    deterministic_priority_sample,\n)\nfrom persona.post_process.unified_dataset.schema import ATTRIBUTE_COUNT, UNIFIED_SCHEMA\n\n\nSOURCE_COUNTS = {\n    \"synthetic\": 400_000,\n    \"wiki\": 323_438,\n    \"amazon\": 97_915,\n    \"stackoverflow\": 113_120,\n    \"prism\": 1_487,\n    \"gss\": 63_532,\n    \"real_human_survey\": 508,\n}\nHUMAN_SOURCES = tuple(source for source in SOURCE_COUNTS if source != \"synthetic\")\nCORESET_SCHEMA = UNIFIED_SCHEMA.append(pa.field(\"populated_attribute_count\", pa.uint16(), nullable=False)).append(\n    pa.field(\"description_count\", pa.uint16(), nullable=False)\n)\n\n\ndef load_codebook(path: Path) -> tuple[list[str], list[list[str]]]:\n    payload = json.loads(path.read_text(encoding=\"utf-8\"))\n    columns = payload[\"columns\"]\n    return [column[\"id\"] for column in columns], [column[\"values\"] for column in columns]\n\n[stdout]\n---\npretty_name: MatrAIx Persona 1M Public Release\ntask_categories:\n- text-generation\ntags:\n- persona\n- coreset\n- synthetic\n- survey\n- parquet\nsize_categories:\n- 100K<n<1M\n---\n\n# MatrAIx Persona 1M Public Release\n\nThis dataset is a deterministic, quality-filtered and deduplicated 1,000,000-row\ncoreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\nhuman-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n\n## Source composition\n\n| Source | Rows | Inclusion rule |\n|---|---:|---|\n| Wiki extraction | 323,438 | Calibrated sample from 1,936,153 available retained rows |\n| Amazon Review extraction | 97,915 | All retained rows |\n| Stack Overflow survey extraction | 113,120 | All retained rows |\n| PRISM Alignment | 1,487 | All retained rows |\n| GSS | 63,532 | All retained rows |\n| Real Human Survey | 508 | All rows |\n| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n\n“Human-grounded” means derived from a real profile, history, respondent, or\nsurvey record. It does not mean every model-extracted attribute is a verified\nfact. Wiki, Amazon, Stack Overflow, and PRISM descriptions/evidence can contain\nmodel extraction errors. GSS and Survey mappings depend on crosswalk quality.\n\n## Calibration method\n\nThe build uses constrained, without-replacement calibration rather than trying\nto reproduce a full joint world distribution that is not observed in any\nsingle source.\n\n1. Apply the upstream contradiction filter and 0.95 MinHash deduplication.\n2. Include every retained row from the five smaller human-grounded products.\nimport numpy as np\nimport pyarrow as pa\nimport pyarrow.compute as pc\nimport pyarrow.parquet as pq\n\nfrom persona.post_process.coreset_1m.calibration import (\n    calibrate_inclusion_weights,\n    deterministic_priority_sample,\n)\nfrom persona.post_process.unified_dataset.schema import ATTRIBUTE_COUNT, UNIFIED_SCHEMA\n\n\nSOURCE_COUNTS = {\n    \"synthetic\": 400_000,\n    \"wiki\": 323_438,\n    \"amazon\": 97_915,\n    \"stackoverflow\": 113_120,\n    \"prism\": 1_487,\n    \"gss\": 63_532,\n    \"real_human_survey\": 508,\n}\nHUMAN_SOURCES = tuple(source for source in SOURCE_COUNTS if source != \"synthetic\")\nCORESET_SCHEMA = UNIFIED_SCHEMA.append(pa.field(\"populated_attribute_count\", pa.uint16(), nullable=False)).append(\n    pa.field(\"description_count\", pa.uint16(), nullable=False)\n)\n\n\ndef load_codebook(path: Path) -> tuple[list[str], list[list[str]]]:\n    payload = json.loads(path.read_text(encoding=\"utf-8\"))\n    columns = payload[\"columns\"]\n    return [column[\"id\"] for column in columns], [column[\"values\"] for column in columns]\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 132388,
+        "completion_tokens": 179,
+        "cached_tokens": 132386,
+        "extra": {
+          "cache_creation_input_tokens": 1073,
+          "cache_read_input_tokens": 132386,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1073,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 179,
+              "cache_read_input_tokens": 132386,
+              "cache_creation_input_tokens": 1073,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1073
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "---\npretty_name: MatrAIx Persona 1M Public Release\ntask_categories:\n- text-generation\ntags:\n- persona\n- coreset\n- synthetic\n- survey\n- parquet\nsize_categories:\n- 100K<n<1M\n---\n\n# MatrAIx Persona 1M Public Release\n\nThis dataset is a deterministic, quality-filtered and deduplicated 1,000,000-row\ncoreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\nhuman-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n\n## Source composition\n\n| Source | Rows | Inclusion rule |\n|---|---:|---|\n| Wiki extraction | 323,438 | Calibrated sample from 1,936,153 available retained rows |\n| Amazon Review extraction | 97,915 | All retained rows |\n| Stack Overflow survey extraction | 113,120 | All retained rows |\n| PRISM Alignment | 1,487 | All retained rows |\n| GSS | 63,532 | All retained rows |\n| Real Human Survey | 508 | All rows |\n| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n\n“Human-grounded” means derived from a real profile, history, respondent, or\nsurvey record. It does not mean every model-extracted attribute is a verified\nfact. Wiki, Amazon, Stack Overflow, and PRISM descriptions/evidence can contain\nmodel extraction errors. GSS and Survey mappings depend on crosswalk quality.\n\n## Calibration method\n\nThe build uses constrained, without-replacement calibration rather than trying\nto reproduce a full joint world distribution that is not observed in any\nsingle source.\n\n1. Apply the upstream contradiction filter and 0.95 MinHash deduplication.\n2. Include every retained row from the five smaller human-grounded products.\nimport numpy as np\nimport pyarrow as pa\nimport pyarrow.compute as pc\nimport pyarrow.parquet as pq\n\nfrom persona.post_process.coreset_1m.calibration import (\n    calibrate_inclusion_weights,\n    deterministic_priority_sample,\n)\nfrom persona.post_process.unified_dataset.schema import ATTRIBUTE_COUNT, UNIFIED_SCHEMA\n\n\nSOURCE_COUNTS = {\n    \"synthetic\": 400_000,\n    \"wiki\": 323_438,\n    \"amazon\": 97_915,\n    \"stackoverflow\": 113_120,\n    \"prism\": 1_487,\n    \"gss\": 63_532,\n    \"real_human_survey\": 508,\n}\nHUMAN_SOURCES = tuple(source for source in SOURCE_COUNTS if source != \"synthetic\")\nCORESET_SCHEMA = UNIFIED_SCHEMA.append(pa.field(\"populated_attribute_count\", pa.uint16(), nullable=False)).append(\n    pa.field(\"description_count\", pa.uint16(), nullable=False)\n)\n\n\ndef load_codebook(path: Path) -> tuple[list[str], list[list[str]]]:\n    payload = json.loads(path.read_text(encoding=\"utf-8\"))\n    columns = payload[\"columns\"]\n    return [column[\"id\"] for column in columns], [column[\"values\"] for column in columns]",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01EnX889vonHfBaGqXxfVX6s",
+            "type": "tool_result",
+            "content": "---\npretty_name: MatrAIx Persona 1M Public Release\ntask_categories:\n- text-generation\ntags:\n- persona\n- coreset\n- synthetic\n- survey\n- parquet\nsize_categories:\n- 100K<n<1M\n---\n\n# MatrAIx Persona 1M Public Release\n\nThis dataset is a deterministic, quality-filtered and deduplicated 1,000,000-row\ncoreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\nhuman-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n\n## Source composition\n\n| Source | Rows | Inclusion rule |\n|---|---:|---|\n| Wiki extraction | 323,438 | Calibrated sample from 1,936,153 available retained rows |\n| Amazon Review extraction | 97,915 | All retained rows |\n| Stack Overflow survey extraction | 113,120 | All retained rows |\n| PRISM Alignment | 1,487 | All retained rows |\n| GSS | 63,532 | All retained rows |\n| Real Human Survey | 508 | All rows |\n| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n\n“Human-grounded” means derived from a real profile, history, respondent, or\nsurvey record. It does not mean every model-extracted attribute is a verified\nfact. Wiki, Amazon, Stack Overflow, and PRISM descriptions/evidence can contain\nmodel extraction errors. GSS and Survey mappings depend on crosswalk quality.\n\n## Calibration method\n\nThe build uses constrained, without-replacement calibration rather than trying\nto reproduce a full joint world distribution that is not observed in any\nsingle source.\n\n1. Apply the upstream contradiction filter and 0.95 MinHash deduplication.\n2. Include every retained row from the five smaller human-grounded products.\nimport numpy as np\nimport pyarrow as pa\nimport pyarrow.compute as pc\nimport pyarrow.parquet as pq\n\nfrom persona.post_process.coreset_1m.calibration import (\n    calibrate_inclusion_weights,\n    deterministic_priority_sample,\n)\nfrom persona.post_process.unified_dataset.schema import ATTRIBUTE_COUNT, UNIFIED_SCHEMA\n\n\nSOURCE_COUNTS = {\n    \"synthetic\": 400_000,\n    \"wiki\": 323_438,\n    \"amazon\": 97_915,\n    \"stackoverflow\": 113_120,\n    \"prism\": 1_487,\n    \"gss\": 63_532,\n    \"real_human_survey\": 508,\n}\nHUMAN_SOURCES = tuple(source for source in SOURCE_COUNTS if source != \"synthetic\")\nCORESET_SCHEMA = UNIFIED_SCHEMA.append(pa.field(\"populated_attribute_count\", pa.uint16(), nullable=False)).append(\n    pa.field(\"description_count\", pa.uint16(), nullable=False)\n)\n\n\ndef load_codebook(path: Path) -> tuple[list[str], list[list[str]]]:\n    payload = json.loads(path.read_text(encoding=\"utf-8\"))\n    columns = payload[\"columns\"]\n    return [column[\"id\"] for column in columns], [column[\"values\"] for column in columns]",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "---\npretty_name: MatrAIx Persona 1M Public Release\ntask_categories:\n- text-generation\ntags:\n- persona\n- coreset\n- synthetic\n- survey\n- parquet\nsize_categories:\n- 100K<n<1M\n---\n\n# MatrAIx Persona 1M Public Release\n\nThis dataset is a deterministic, quality-filtered and deduplicated 1,000,000-row\ncoreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\nhuman-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n\n## Source composition\n\n| Source | Rows | Inclusion rule |\n|---|---:|---|\n| Wiki extraction | 323,438 | Calibrated sample from 1,936,153 available retained rows |\n| Amazon Review extraction | 97,915 | All retained rows |\n| Stack Overflow survey extraction | 113,120 | All retained rows |\n| PRISM Alignment | 1,487 | All retained rows |\n| GSS | 63,532 | All retained rows |\n| Real Human Survey | 508 | All rows |\n| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n\n“Human-grounded” means derived from a real profile, history, respondent, or\nsurvey record. It does not mean every model-extracted attribute is a verified\nfact. Wiki, Amazon, Stack Overflow, and PRISM descriptions/evidence can contain\nmodel extraction errors. GSS and Survey mappings depend on crosswalk quality.\n\n## Calibration method\n\nThe build uses constrained, without-replacement calibration rather than trying\nto reproduce a full joint world distribution that is not observed in any\nsingle source.\n\n1. Apply the upstream contradiction filter and 0.95 MinHash deduplication.\n2. Include every retained row from the five smaller human-grounded products.\nimport numpy as np\nimport pyarrow as pa\nimport pyarrow.compute as pc\nimport pyarrow.parquet as pq\n\nfrom persona.post_process.coreset_1m.calibration import (\n    calibrate_inclusion_weights,\n    deterministic_priority_sample,\n)\nfrom persona.post_process.unified_dataset.schema import ATTRIBUTE_COUNT, UNIFIED_SCHEMA\n\n\nSOURCE_COUNTS = {\n    \"synthetic\": 400_000,\n    \"wiki\": 323_438,\n    \"amazon\": 97_915,\n    \"stackoverflow\": 113_120,\n    \"prism\": 1_487,\n    \"gss\": 63_532,\n    \"real_human_survey\": 508,\n}\nHUMAN_SOURCES = tuple(source for source in SOURCE_COUNTS if source != \"synthetic\")\nCORESET_SCHEMA = UNIFIED_SCHEMA.append(pa.field(\"populated_attribute_count\", pa.uint16(), nullable=False)).append(\n    pa.field(\"description_count\", pa.uint16(), nullable=False)\n)\n\n\ndef load_codebook(path: Path) -> tuple[list[str], list[list[str]]]:\n    payload = json.loads(path.read_text(encoding=\"utf-8\"))\n    columns = payload[\"columns\"]\n    return [column[\"id\"] for column in columns], [column[\"values\"] for column in columns]",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01EnX889vonHfBaGqXxfVX6s",
+            "type": "tool_result",
+            "content": "---\npretty_name: MatrAIx Persona 1M Public Release\ntask_categories:\n- text-generation\ntags:\n- persona\n- coreset\n- synthetic\n- survey\n- parquet\nsize_categories:\n- 100K<n<1M\n---\n\n# MatrAIx Persona 1M Public Release\n\nThis dataset is a deterministic, quality-filtered and deduplicated 1,000,000-row\ncoreset of the MatrAIx 8.4B persona corpus. It contains exactly **600,000\nhuman-grounded personas (60%)** and **400,000 synthetic personas (40%)**.\n\n## Source composition\n\n| Source | Rows | Inclusion rule |\n|---|---:|---|\n| Wiki extraction | 323,438 | Calibrated sample from 1,936,153 available retained rows |\n| Amazon Review extraction | 97,915 | All retained rows |\n| Stack Overflow survey extraction | 113,120 | All retained rows |\n| PRISM Alignment | 1,487 | All retained rows |\n| GSS | 63,532 | All retained rows |\n| Real Human Survey | 508 | All rows |\n| Full-DAG synthetic | 400,000 | Calibrated sample from 40 seed-selected source shards |\n\n“Human-grounded” means derived from a real profile, history, respondent, or\nsurvey record. It does not mean every model-extracted attribute is a verified\nfact. Wiki, Amazon, Stack Overflow, and PRISM descriptions/evidence can contain\nmodel extraction errors. GSS and Survey mappings depend on crosswalk quality.\n\n## Calibration method\n\nThe build uses constrained, without-replacement calibration rather than trying\nto reproduce a full joint world distribution that is not observed in any\nsingle source.\n\n1. Apply the upstream contradiction filter and 0.95 MinHash deduplication.\n2. Include every retained row from the five smaller human-grounded products.\nimport numpy as np\nimport pyarrow as pa\nimport pyarrow.compute as pc\nimport pyarrow.parquet as pq\n\nfrom persona.post_process.coreset_1m.calibration import (\n    calibrate_inclusion_weights,\n    deterministic_priority_sample,\n)\nfrom persona.post_process.unified_dataset.schema import ATTRIBUTE_COUNT, UNIFIED_SCHEMA\n\n\nSOURCE_COUNTS = {\n    \"synthetic\": 400_000,\n    \"wiki\": 323_438,\n    \"amazon\": 97_915,\n    \"stackoverflow\": 113_120,\n    \"prism\": 1_487,\n    \"gss\": 63_532,\n    \"real_human_survey\": 508,\n}\nHUMAN_SOURCES = tuple(source for source in SOURCE_COUNTS if source != \"synthetic\")\nCORESET_SCHEMA = UNIFIED_SCHEMA.append(pa.field(\"populated_attribute_count\", pa.uint16(), nullable=False)).append(\n    pa.field(\"description_count\", pa.uint16(), nullable=False)\n)\n\n\ndef load_codebook(path: Path) -> tuple[list[str], list[list[str]]]:\n    payload = json.loads(path.read_text(encoding=\"utf-8\"))\n    columns = payload[\"columns\"]\n    return [column[\"id\"] for column in columns], [column[\"values\"] for column in columns]",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "cd \"E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\" && sed -n \"1,45p\" persona/post_process/coreset_1m/coreset_dataset_card.md && sed -n \"15,45p\" persona/post_process/coreset_1m/build_coreset.py",
+          "description": "Read dataset card intro and build script targets"
+        }
+      }
+    },
+    {
+      "step_id": 120,
+      "timestamp": "2026-08-10T19:37:42.123Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 133461,
+        "completion_tokens": 408,
+        "cached_tokens": 133459,
+        "extra": {
+          "cache_creation_input_tokens": 1290,
+          "cache_read_input_tokens": 133459,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1290,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 408,
+              "cache_read_input_tokens": 133459,
+              "cache_creation_input_tokens": 1290,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1290
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 121,
+      "timestamp": "2026-08-10T19:37:43.761Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Bash toolu_01RJkjYUU7aHueKS7kjVcfhG",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01RJkjYUU7aHueKS7kjVcfhG",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "cd \"E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\" && grep -nEi \"why|rationale|chosen|choice|balance|coverage|trade|design\" persona/post_process/coreset_1m/coreset_dataset_card.md | head && sed -n \"95,130p\" persona/post_process/coreset_1m/coreset_dataset_card.md",
+            "description": "Search dataset card for 60/40 rationale"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01RJkjYUU7aHueKS7kjVcfhG",
+            "content": "131:### Why all margins must be revisited\n153:corrects that error. This is why the method is iterative rather than a single\ncount. A category that is overrepresented receives a factor below one; an\nunderrepresented category receives a factor above one.\n\nThe expected counts use fixed-size inclusion probabilities rather than raw\ncandidate counts. Given current weights, the algorithm solves $t$ such that\n\n$$\n\\pi_i=1-e^{-t w_i},\n\\qquad\n\\sum_i\\pi_i=n,\n$$\n\nwhere $n$ is the required sample size. The current expected count for one\ncategory is\n\n$$\nE_{dv}=\\sum_{i:x_{id}=v}\\pi_i,\n$$\n\nand its target count is $T_{dv}=n p_{dv}$ for target share $p_{dv}$.\n\n### Numerical age example\n\nSuppose a pool has 100 candidates and the build must select 20. The pool has 80\nYoung and 20 Old candidates, while the desired age margin is 60% Young and 40%\nOld. With equal initial weights, each candidate initially has expected inclusion\nprobability 0.2, so the expected sample is:\n\n| Age | Current expected count | Target count | Update factor |\n|---|---:|---:|---:|\n| Young | 16 | 12 | $12/16=0.75$ |\n| Old | 4 | 8 | $8/4=2.00$ |\n\nAll Young weights are multiplied by 0.75 and all Old weights by 2.00. This does\nnot yet select anyone; it changes their relative inclusion probabilities.\n\n[stdout]\n131:### Why all margins must be revisited\n153:corrects that error. This is why the method is iterative rather than a single\ncount. A category that is overrepresented receives a factor below one; an\nunderrepresented category receives a factor above one.\n\nThe expected counts use fixed-size inclusion probabilities rather than raw\ncandidate counts. Given current weights, the algorithm solves $t$ such that\n\n$$\n\\pi_i=1-e^{-t w_i},\n\\qquad\n\\sum_i\\pi_i=n,\n$$\n\nwhere $n$ is the required sample size. The current expected count for one\ncategory is\n\n$$\nE_{dv}=\\sum_{i:x_{id}=v}\\pi_i,\n$$\n\nand its target count is $T_{dv}=n p_{dv}$ for target share $p_{dv}$.\n\n### Numerical age example\n\nSuppose a pool has 100 candidates and the build must select 20. The pool has 80\nYoung and 20 Old candidates, while the desired age margin is 60% Young and 40%\nOld. With equal initial weights, each candidate initially has expected inclusion\nprobability 0.2, so the expected sample is:\n\n| Age | Current expected count | Target count | Update factor |\n|---|---:|---:|---:|\n| Young | 16 | 12 | $12/16=0.75$ |\n| Old | 4 | 8 | $8/4=2.00$ |\n\nAll Young weights are multiplied by 0.75 and all Old weights by 2.00. This does\nnot yet select anyone; it changes their relative inclusion probabilities.\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 133461,
+        "completion_tokens": 408,
+        "cached_tokens": 133459,
+        "extra": {
+          "cache_creation_input_tokens": 1290,
+          "cache_read_input_tokens": 133459,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1290,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 408,
+              "cache_read_input_tokens": 133459,
+              "cache_creation_input_tokens": 1290,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1290
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "131:### Why all margins must be revisited\n153:corrects that error. This is why the method is iterative rather than a single\ncount. A category that is overrepresented receives a factor below one; an\nunderrepresented category receives a factor above one.\n\nThe expected counts use fixed-size inclusion probabilities rather than raw\ncandidate counts. Given current weights, the algorithm solves $t$ such that\n\n$$\n\\pi_i=1-e^{-t w_i},\n\\qquad\n\\sum_i\\pi_i=n,\n$$\n\nwhere $n$ is the required sample size. The current expected count for one\ncategory is\n\n$$\nE_{dv}=\\sum_{i:x_{id}=v}\\pi_i,\n$$\n\nand its target count is $T_{dv}=n p_{dv}$ for target share $p_{dv}$.\n\n### Numerical age example\n\nSuppose a pool has 100 candidates and the build must select 20. The pool has 80\nYoung and 20 Old candidates, while the desired age margin is 60% Young and 40%\nOld. With equal initial weights, each candidate initially has expected inclusion\nprobability 0.2, so the expected sample is:\n\n| Age | Current expected count | Target count | Update factor |\n|---|---:|---:|---:|\n| Young | 16 | 12 | $12/16=0.75$ |\n| Old | 4 | 8 | $8/4=2.00$ |\n\nAll Young weights are multiplied by 0.75 and all Old weights by 2.00. This does\nnot yet select anyone; it changes their relative inclusion probabilities.",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01RJkjYUU7aHueKS7kjVcfhG",
+            "type": "tool_result",
+            "content": "131:### Why all margins must be revisited\n153:corrects that error. This is why the method is iterative rather than a single\ncount. A category that is overrepresented receives a factor below one; an\nunderrepresented category receives a factor above one.\n\nThe expected counts use fixed-size inclusion probabilities rather than raw\ncandidate counts. Given current weights, the algorithm solves $t$ such that\n\n$$\n\\pi_i=1-e^{-t w_i},\n\\qquad\n\\sum_i\\pi_i=n,\n$$\n\nwhere $n$ is the required sample size. The current expected count for one\ncategory is\n\n$$\nE_{dv}=\\sum_{i:x_{id}=v}\\pi_i,\n$$\n\nand its target count is $T_{dv}=n p_{dv}$ for target share $p_{dv}$.\n\n### Numerical age example\n\nSuppose a pool has 100 candidates and the build must select 20. The pool has 80\nYoung and 20 Old candidates, while the desired age margin is 60% Young and 40%\nOld. With equal initial weights, each candidate initially has expected inclusion\nprobability 0.2, so the expected sample is:\n\n| Age | Current expected count | Target count | Update factor |\n|---|---:|---:|---:|\n| Young | 16 | 12 | $12/16=0.75$ |\n| Old | 4 | 8 | $8/4=2.00$ |\n\nAll Young weights are multiplied by 0.75 and all Old weights by 2.00. This does\nnot yet select anyone; it changes their relative inclusion probabilities.",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "131:### Why all margins must be revisited\n153:corrects that error. This is why the method is iterative rather than a single\ncount. A category that is overrepresented receives a factor below one; an\nunderrepresented category receives a factor above one.\n\nThe expected counts use fixed-size inclusion probabilities rather than raw\ncandidate counts. Given current weights, the algorithm solves $t$ such that\n\n$$\n\\pi_i=1-e^{-t w_i},\n\\qquad\n\\sum_i\\pi_i=n,\n$$\n\nwhere $n$ is the required sample size. The current expected count for one\ncategory is\n\n$$\nE_{dv}=\\sum_{i:x_{id}=v}\\pi_i,\n$$\n\nand its target count is $T_{dv}=n p_{dv}$ for target share $p_{dv}$.\n\n### Numerical age example\n\nSuppose a pool has 100 candidates and the build must select 20. The pool has 80\nYoung and 20 Old candidates, while the desired age margin is 60% Young and 40%\nOld. With equal initial weights, each candidate initially has expected inclusion\nprobability 0.2, so the expected sample is:\n\n| Age | Current expected count | Target count | Update factor |\n|---|---:|---:|---:|\n| Young | 16 | 12 | $12/16=0.75$ |\n| Old | 4 | 8 | $8/4=2.00$ |\n\nAll Young weights are multiplied by 0.75 and all Old weights by 2.00. This does\nnot yet select anyone; it changes their relative inclusion probabilities.",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01RJkjYUU7aHueKS7kjVcfhG",
+            "type": "tool_result",
+            "content": "131:### Why all margins must be revisited\n153:corrects that error. This is why the method is iterative rather than a single\ncount. A category that is overrepresented receives a factor below one; an\nunderrepresented category receives a factor above one.\n\nThe expected counts use fixed-size inclusion probabilities rather than raw\ncandidate counts. Given current weights, the algorithm solves $t$ such that\n\n$$\n\\pi_i=1-e^{-t w_i},\n\\qquad\n\\sum_i\\pi_i=n,\n$$\n\nwhere $n$ is the required sample size. The current expected count for one\ncategory is\n\n$$\nE_{dv}=\\sum_{i:x_{id}=v}\\pi_i,\n$$\n\nand its target count is $T_{dv}=n p_{dv}$ for target share $p_{dv}$.\n\n### Numerical age example\n\nSuppose a pool has 100 candidates and the build must select 20. The pool has 80\nYoung and 20 Old candidates, while the desired age margin is 60% Young and 40%\nOld. With equal initial weights, each candidate initially has expected inclusion\nprobability 0.2, so the expected sample is:\n\n| Age | Current expected count | Target count | Update factor |\n|---|---:|---:|---:|\n| Young | 16 | 12 | $12/16=0.75$ |\n| Old | 4 | 8 | $8/4=2.00$ |\n\nAll Young weights are multiplied by 0.75 and all Old weights by 2.00. This does\nnot yet select anyone; it changes their relative inclusion probabilities.",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "cd \"E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\" && grep -nEi \"why|rationale|chosen|choice|balance|coverage|trade|design\" persona/post_process/coreset_1m/coreset_dataset_card.md | head && sed -n \"95,130p\" persona/post_process/coreset_1m/coreset_dataset_card.md",
+          "description": "Search dataset card for 60/40 rationale"
+        }
+      }
+    },
+    {
+      "step_id": 122,
+      "timestamp": "2026-08-10T19:38:12.840Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 134751,
+        "completion_tokens": 2587,
+        "cached_tokens": 134749,
+        "extra": {
+          "cache_creation_input_tokens": 916,
+          "cache_read_input_tokens": 134749,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 916,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2587,
+              "cache_read_input_tokens": 134749,
+              "cache_creation_input_tokens": 916,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 916
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 123,
+      "timestamp": "2026-08-10T19:38:12.851Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 134751,
+        "completion_tokens": 2587,
+        "cached_tokens": 134749,
+        "extra": {
+          "cache_creation_input_tokens": 916,
+          "cache_read_input_tokens": 134749,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 916,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2587,
+              "cache_read_input_tokens": 134749,
+              "cache_creation_input_tokens": 916,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 916
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 124,
+      "timestamp": "2026-08-10T19:38:31.460Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_01KEUaAzh4Dppw3pJUKQrNRj",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01KEUaAzh4Dppw3pJUKQrNRj",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "old_string": "两个常见误算,顺手澄清:\n\n- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\n  只占语料的 0.03%。\n- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\n  合成行数量再大也挤不占人类名额。\n\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+            "new_string": "一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\n\n### 60/40 的分配根据什么定的？\n\n先说结论:**60 万/40 万是写死在代码里的设计常量,不是任何公式推导或\n数据量限制的结果**。`build_coreset.py` 的 `SOURCE_COUNTS` 表逐源写明\n配额(synthetic 400,000、wiki 323,438、amazon 97,915……),残差公式里的\n400,000 也是作为常数出现的。\n\n它**不是被数据量逼出来的**:数据卡(`coreset_dataset_card.md`)记录\nWiki 去重保留行有 **1,936,153 行**,单独就够凑出一个全人类的 100 万——\n所以 60/40 是主动的设计选择。main 分支没有一句\"为什么恰好是 60/40\"的\n推导,但记录了两侧各自的**功能角色**,可以看出这是在哪两个目标之间折中:\n\n- **人类侧(60 万)的价值是接地**:人类行是语料里唯一带文字描述、原文\n  证据和置信度的部分。五个小人源全量保送(≈27.7 万)构成人类侧底仓,\n  Wiki 校准抽 32.3 万补足 60 万。\n- **合成侧(40 万)的价值是配平**:残差公式的定义就是\"补人类覆盖不足的\n  格子\"。人类源系统性偏向名人(Wiki)、开发者(SO)、购物者(Amazon)和\n  欧美问卷人群,在四个校准维度上有固定缺口——儿童、南亚/非洲农村、\n  低收入档等人群在人类行里严重不足。40 万合成行就是用来把整体 100 万的\n  年龄/地区/性别/城乡边际拉回 UN 2024 目标的\"校准预算\"。\n- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01KEUaAzh4Dppw3pJUKQrNRj",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"oldString\": \"两个常见误算,顺手澄清:\\n\\n- **\\\"8.4B − 229 万 ≈ 8.2B\\\"?** 不对——229 万是 0.00229B(百万级),不是\\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\\n  只占语料的 0.03%。\\n- **\\\"1M 从 8.4B 里抽,岂不几乎全是合成的\\\"?** 若均匀随机抽确实如此\\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\\n  合成行数量再大也挤不占人类名额。\\n\\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\", \"newString\": \"一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\\n\\n### 60/40 的分配根据什么定的？\\n\\n先说结论:**60 万/40 万是写死在代码里的设计常量,不是任何公式推导或\\n数据量限制的结果**。`build_coreset.py` 的 `SOURCE_COUNTS` 表逐源写明\\n配额(synthetic 400,000、wiki 323,438、amazon 97,915……),残差公式里的\\n400,000 也是作为常数出现的。\\n\\n它**不是被数据量逼出来的**:数据卡(`coreset_dataset_card.md`)记录\\nWiki 去重保留行有 **1,936,153 行**,单独就够凑出一个全人类的 100 万——\\n所以 60/40 是主动的设计选择。main 分支没有一句\\\"为什么恰好是 60/40\\\"的\\n推导,但记录了两侧各自的**功能角色**,可以看出这是在哪两个目标之间折中:\\n\\n- **人类侧(60 万)的价值是接地**:人类行是语料里唯一带文字描述、原文\\n  证据和置信度的部分。五个小人源全量保送(≈27.7 万)构成人类侧底仓,\\n  Wiki 校准抽 32.3 万补足 60 万。\\n- **合成侧(40 万)的价值是配平**:残差公式的定义就是\\\"补人类覆盖不足的\\n  格子\\\"。人类源系统性偏向名人(Wiki)、开发者(SO)、购物者(Amazon)和\\n  欧美问卷人群,在四个校准维度上有固定缺口——儿童、南亚/非洲农村、\\n  低收入档等人群在人类行里严重不足。40 万合成行就是用来把整体 100 万的\\n  年龄/地区/性别/城乡边际拉回 UN 2024 目标的\\\"校准预算\\\"。\\n- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\\n  校准会出现更多\\\"负残差/不可行量\\\"(人类行超配了某些格子又不能删);\\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\\n  折中下仍然配不平的残余误差。\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 430, \"oldLines\": 19, \"newStart\": 430, \"newLines\": 35, \"lines\": [\"         (10 × 100K 行 Zstandard Parquet + manifest)\", \" ```\", \" \", \"-两个常见误算,顺手澄清:\", \"+一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\", \"+保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\", \" \", \"-- **\\\"8.4B − 229 万 ≈ 8.2B\\\"?** 不对——229 万是 0.00229B(百万级),不是\", \"-  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\", \"-  只占语料的 0.03%。\", \"-- **\\\"1M 从 8.4B 里抽,岂不几乎全是合成的\\\"?** 若均匀随机抽确实如此\", \"-  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\", \"-  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\", \"-  合成行数量再大也挤不占人类名额。\", \"+### 60/40 的分配根据什么定的？\", \" \", \"-另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\", \"-保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\", \"+先说结论:**60 万/40 万是写死在代码里的设计常量,不是任何公式推导或\", \"+数据量限制的结果**。`build_coreset.py` 的 `SOURCE_COUNTS` 表逐源写明\", \"+配额(synthetic 400,000、wiki 323,438、amazon 97,915……),残差公式里的\", \"+400,000 也是作为常数出现的。\", \" \", \"+它**不是被数据量逼出来的**:数据卡(`coreset_dataset_card.md`)记录\", \"+Wiki 去重保留行有 **1,936,153 行**,单独就够凑出一个全人类的 100 万——\", \"+所以 60/40 是主动的设计选择。main 分支没有一句\\\"为什么恰好是 60/40\\\"的\", \"+推导,但记录了两侧各自的**功能角色**,可以看出这是在哪两个目标之间折中:\", \"+\", \"+- **人类侧(60 万)的价值是接地**:人类行是语料里唯一带文字描述、原文\", \"+  证据和置信度的部分。五个小人源全量保送(≈27.7 万)构成人类侧底仓,\", \"+  Wiki 校准抽 32.3 万补足 60 万。\", \"+- **合成侧(40 万)的价值是配平**:残差公式的定义就是\\\"补人类覆盖不足的\", \"+  格子\\\"。人类源系统性偏向名人(Wiki)、开发者(SO)、购物者(Amazon)和\", \"+  欧美问卷人群,在四个校准维度上有固定缺口——儿童、南亚/非洲农村、\", \"+  低收入档等人群在人类行里严重不足。40 万合成行就是用来把整体 100 万的\", \"+  年龄/地区/性别/城乡边际拉回 UN 2024 目标的\\\"校准预算\\\"。\", \"+- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\", \"+  校准会出现更多\\\"负残差/不可行量\\\"(人类行超配了某些格子又不能删);\", \"+  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\", \"+  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\", \"+  折中下仍然配不平的残余误差。\", \"+\", \" ## 6. 到底有多少真实数据？凭什么说\\\"代表\\\"80 亿人？\", \" \", \" **真实数据的准确账目**:\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 134751,
+        "completion_tokens": 2587,
+        "cached_tokens": 134749,
+        "extra": {
+          "cache_creation_input_tokens": 916,
+          "cache_read_input_tokens": 134749,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 916,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2587,
+              "cache_read_input_tokens": 134749,
+              "cache_creation_input_tokens": 916,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 916
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "两个常见误算,顺手澄清:\n\n- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\n  只占语料的 0.03%。\n- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\n  合成行数量再大也挤不占人类名额。\n\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+            "newString": "一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\n\n### 60/40 的分配根据什么定的？\n\n先说结论:**60 万/40 万是写死在代码里的设计常量,不是任何公式推导或\n数据量限制的结果**。`build_coreset.py` 的 `SOURCE_COUNTS` 表逐源写明\n配额(synthetic 400,000、wiki 323,438、amazon 97,915……),残差公式里的\n400,000 也是作为常数出现的。\n\n它**不是被数据量逼出来的**:数据卡(`coreset_dataset_card.md`)记录\nWiki 去重保留行有 **1,936,153 行**,单独就够凑出一个全人类的 100 万——\n所以 60/40 是主动的设计选择。main 分支没有一句\"为什么恰好是 60/40\"的\n推导,但记录了两侧各自的**功能角色**,可以看出这是在哪两个目标之间折中:\n\n- **人类侧(60 万)的价值是接地**:人类行是语料里唯一带文字描述、原文\n  证据和置信度的部分。五个小人源全量保送(≈27.7 万)构成人类侧底仓,\n  Wiki 校准抽 32.3 万补足 60 万。\n- **合成侧(40 万)的价值是配平**:残差公式的定义就是\"补人类覆盖不足的\n  格子\"。人类源系统性偏向名人(Wiki)、开发者(SO)、购物者(Amazon)和\n  欧美问卷人群,在四个校准维度上有固定缺口——儿童、南亚/非洲农村、\n  低收入档等人群在人类行里严重不足。40 万合成行就是用来把整体 100 万的\n  年龄/地区/性别/城乡边际拉回 UN 2024 目标的\"校准预算\"。\n- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 430,
+                "oldLines": 19,
+                "newStart": 430,
+                "newLines": 35,
+                "lines": [
+                  "         (10 × 100K 行 Zstandard Parquet + manifest)",
+                  " ```",
+                  " ",
+                  "-两个常见误算,顺手澄清:",
+                  "+一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后",
+                  "+保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+                  " ",
+                  "-- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是",
+                  "-  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据",
+                  "-  只占语料的 0.03%。",
+                  "-- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此",
+                  "-  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是",
+                  "-  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),",
+                  "-  合成行数量再大也挤不占人类名额。",
+                  "+### 60/40 的分配根据什么定的？",
+                  " ",
+                  "-另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后",
+                  "-保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+                  "+先说结论:**60 万/40 万是写死在代码里的设计常量,不是任何公式推导或",
+                  "+数据量限制的结果**。`build_coreset.py` 的 `SOURCE_COUNTS` 表逐源写明",
+                  "+配额(synthetic 400,000、wiki 323,438、amazon 97,915……),残差公式里的",
+                  "+400,000 也是作为常数出现的。",
+                  " ",
+                  "+它**不是被数据量逼出来的**:数据卡(`coreset_dataset_card.md`)记录",
+                  "+Wiki 去重保留行有 **1,936,153 行**,单独就够凑出一个全人类的 100 万——",
+                  "+所以 60/40 是主动的设计选择。main 分支没有一句\"为什么恰好是 60/40\"的",
+                  "+推导,但记录了两侧各自的**功能角色**,可以看出这是在哪两个目标之间折中:",
+                  "+",
+                  "+- **人类侧(60 万)的价值是接地**:人类行是语料里唯一带文字描述、原文",
+                  "+  证据和置信度的部分。五个小人源全量保送(≈27.7 万)构成人类侧底仓,",
+                  "+  Wiki 校准抽 32.3 万补足 60 万。",
+                  "+- **合成侧(40 万)的价值是配平**:残差公式的定义就是\"补人类覆盖不足的",
+                  "+  格子\"。人类源系统性偏向名人(Wiki)、开发者(SO)、购物者(Amazon)和",
+                  "+  欧美问卷人群,在四个校准维度上有固定缺口——儿童、南亚/非洲农村、",
+                  "+  低收入档等人群在人类行里严重不足。40 万合成行就是用来把整体 100 万的",
+                  "+  年龄/地区/性别/城乡边际拉回 UN 2024 目标的\"校准预算\"。",
+                  "+- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,",
+                  "+  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);",
+                  "+  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾",
+                  "+  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个",
+                  "+  折中下仍然配不平的残余误差。",
+                  "+",
+                  " ## 6. 到底有多少真实数据？凭什么说\"代表\"80 亿人？",
+                  " ",
+                  " **真实数据的准确账目**:"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01KEUaAzh4Dppw3pJUKQrNRj",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "两个常见误算,顺手澄清:\n\n- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\n  只占语料的 0.03%。\n- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\n  合成行数量再大也挤不占人类名额。\n\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+            "newString": "一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\n\n### 60/40 的分配根据什么定的？\n\n先说结论:**60 万/40 万是写死在代码里的设计常量,不是任何公式推导或\n数据量限制的结果**。`build_coreset.py` 的 `SOURCE_COUNTS` 表逐源写明\n配额(synthetic 400,000、wiki 323,438、amazon 97,915……),残差公式里的\n400,000 也是作为常数出现的。\n\n它**不是被数据量逼出来的**:数据卡(`coreset_dataset_card.md`)记录\nWiki 去重保留行有 **1,936,153 行**,单独就够凑出一个全人类的 100 万——\n所以 60/40 是主动的设计选择。main 分支没有一句\"为什么恰好是 60/40\"的\n推导,但记录了两侧各自的**功能角色**,可以看出这是在哪两个目标之间折中:\n\n- **人类侧(60 万)的价值是接地**:人类行是语料里唯一带文字描述、原文\n  证据和置信度的部分。五个小人源全量保送(≈27.7 万)构成人类侧底仓,\n  Wiki 校准抽 32.3 万补足 60 万。\n- **合成侧(40 万)的价值是配平**:残差公式的定义就是\"补人类覆盖不足的\n  格子\"。人类源系统性偏向名人(Wiki)、开发者(SO)、购物者(Amazon)和\n  欧美问卷人群,在四个校准维度上有固定缺口——儿童、南亚/非洲农村、\n  低收入档等人群在人类行里严重不足。40 万合成行就是用来把整体 100 万的\n  年龄/地区/性别/城乡边际拉回 UN 2024 目标的\"校准预算\"。\n- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 430,
+                "oldLines": 19,
+                "newStart": 430,
+                "newLines": 35,
+                "lines": [
+                  "         (10 × 100K 行 Zstandard Parquet + manifest)",
+                  " ```",
+                  " ",
+                  "-两个常见误算,顺手澄清:",
+                  "+一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后",
+                  "+保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+                  " ",
+                  "-- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是",
+                  "-  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据",
+                  "-  只占语料的 0.03%。",
+                  "-- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此",
+                  "-  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是",
+                  "-  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),",
+                  "-  合成行数量再大也挤不占人类名额。",
+                  "+### 60/40 的分配根据什么定的？",
+                  " ",
+                  "-另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后",
+                  "-保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+                  "+先说结论:**60 万/40 万是写死在代码里的设计常量,不是任何公式推导或",
+                  "+数据量限制的结果**。`build_coreset.py` 的 `SOURCE_COUNTS` 表逐源写明",
+                  "+配额(synthetic 400,000、wiki 323,438、amazon 97,915……),残差公式里的",
+                  "+400,000 也是作为常数出现的。",
+                  " ",
+                  "+它**不是被数据量逼出来的**:数据卡(`coreset_dataset_card.md`)记录",
+                  "+Wiki 去重保留行有 **1,936,153 行**,单独就够凑出一个全人类的 100 万——",
+                  "+所以 60/40 是主动的设计选择。main 分支没有一句\"为什么恰好是 60/40\"的",
+                  "+推导,但记录了两侧各自的**功能角色**,可以看出这是在哪两个目标之间折中:",
+                  "+",
+                  "+- **人类侧(60 万)的价值是接地**:人类行是语料里唯一带文字描述、原文",
+                  "+  证据和置信度的部分。五个小人源全量保送(≈27.7 万)构成人类侧底仓,",
+                  "+  Wiki 校准抽 32.3 万补足 60 万。",
+                  "+- **合成侧(40 万)的价值是配平**:残差公式的定义就是\"补人类覆盖不足的",
+                  "+  格子\"。人类源系统性偏向名人(Wiki)、开发者(SO)、购物者(Amazon)和",
+                  "+  欧美问卷人群,在四个校准维度上有固定缺口——儿童、南亚/非洲农村、",
+                  "+  低收入档等人群在人类行里严重不足。40 万合成行就是用来把整体 100 万的",
+                  "+  年龄/地区/性别/城乡边际拉回 UN 2024 目标的\"校准预算\"。",
+                  "+- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,",
+                  "+  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);",
+                  "+  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾",
+                  "+  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个",
+                  "+  折中下仍然配不平的残余误差。",
+                  "+",
+                  " ## 6. 到底有多少真实数据？凭什么说\"代表\"80 亿人？",
+                  " ",
+                  " **真实数据的准确账目**:"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01KEUaAzh4Dppw3pJUKQrNRj",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "old_string": "两个常见误算,顺手澄清:\n\n- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\n  只占语料的 0.03%。\n- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\n  合成行数量再大也挤不占人类名额。\n\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+          "new_string": "一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\n\n### 60/40 的分配根据什么定的？\n\n先说结论:**60 万/40 万是写死在代码里的设计常量,不是任何公式推导或\n数据量限制的结果**。`build_coreset.py` 的 `SOURCE_COUNTS` 表逐源写明\n配额(synthetic 400,000、wiki 323,438、amazon 97,915……),残差公式里的\n400,000 也是作为常数出现的。\n\n它**不是被数据量逼出来的**:数据卡(`coreset_dataset_card.md`)记录\nWiki 去重保留行有 **1,936,153 行**,单独就够凑出一个全人类的 100 万——\n所以 60/40 是主动的设计选择。main 分支没有一句\"为什么恰好是 60/40\"的\n推导,但记录了两侧各自的**功能角色**,可以看出这是在哪两个目标之间折中:\n\n- **人类侧(60 万)的价值是接地**:人类行是语料里唯一带文字描述、原文\n  证据和置信度的部分。五个小人源全量保送(≈27.7 万)构成人类侧底仓,\n  Wiki 校准抽 32.3 万补足 60 万。\n- **合成侧(40 万)的价值是配平**:残差公式的定义就是\"补人类覆盖不足的\n  格子\"。人类源系统性偏向名人(Wiki)、开发者(SO)、购物者(Amazon)和\n  欧美问卷人群,在四个校准维度上有固定缺口——儿童、南亚/非洲农村、\n  低收入档等人群在人类行里严重不足。40 万合成行就是用来把整体 100 万的\n  年龄/地区/性别/城乡边际拉回 UN 2024 目标的\"校准预算\"。\n- **隐含的权衡**:人类占比再高,接地价值上升,但人口结构离全球目标更远,\n  校准会出现更多\"负残差/不可行量\"(人类行超配了某些格子又不能删);\n  合成占比再高,结构更容易配平,但有血有肉的行更少。60/40 是这对矛盾\n  的折中点,具体数值是工程决定,审计文件(`audit.json`)如实记录了这个\n  折中下仍然配不平的残余误差。"
+        }
+      }
+    },
+    {
+      "step_id": 125,
+      "timestamp": "2026-08-10T19:38:52.943Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 135667,
+        "completion_tokens": 591,
+        "cached_tokens": 135665,
+        "extra": {
+          "cache_creation_input_tokens": 2667,
+          "cache_read_input_tokens": 135665,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2667,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 591,
+              "cache_read_input_tokens": 135665,
+              "cache_creation_input_tokens": 2667,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2667
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 126,
+      "timestamp": "2026-08-10T19:38:53.066Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "已完成两处修改:\n\n**删掉了\"两个常见误算\"小节**(保留了紧随其后的\"229 万是去重输入\"措辞精度说明,它不属于该小节)。\n\n**新增\"60/40 的分配根据什么定的?\"小节**,内容基于 main 分支可查证的事实:\n\n- **结论先行**:60/40 是写死在 `build_coreset.py` `SOURCE_COUNTS` 里的设计常量(synthetic 400,000、wiki 323,438……),残差公式里的 400,000 也是常数——不是公式推导出来的。\n- **不是数据量所迫**:数据卡记载 Wiki 去重保留行有 1,936,153 行,单独就够凑出全人类的 100 万,所以 60/40 是主动选择。\n- **main 分支没有记载\"为什么恰好 60/40\"的推导**,但记录了两侧的功能角色,能看出折中逻辑:人类侧 60 万提供接地价值(唯一带描述/证据/置信度的行,五小源全量 ≈27.7 万打底 + Wiki 校准补足);合成侧 40 万是\"校准预算\",专门补人类源(名人/开发者/购物者/欧美问卷)在儿童、南亚/非洲农村、低收入等格子上的系统缺口。\n- **隐含权衡**:人类占比越高越接地但越配不平(负残差/不可行量增多),合成占比越高越易配平但骨架行更多;60/40 是折中点,配不平的残余误差在 `audit.json` 里如实公开。",
+      "metrics": {
+        "prompt_tokens": 135667,
+        "completion_tokens": 591,
+        "cached_tokens": 135665,
+        "extra": {
+          "cache_creation_input_tokens": 2667,
+          "cache_read_input_tokens": 135665,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2667,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 591,
+              "cache_read_input_tokens": 135665,
+              "cache_creation_input_tokens": 2667,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2667
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 9086971,
-    "total_completion_tokens": 135618,
-    "total_cached_tokens": 9086780,
-    "total_steps": 113,
+    "total_prompt_tokens": 10688066,
+    "total_completion_tokens": 147283,
+    "total_cached_tokens": 10687851,
+    "total_steps": 126,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 266824,
-      "total_cache_read_input_tokens": 9086780
+      "total_cache_creation_input_tokens": 279483,
+      "total_cache_read_input_tokens": 10687851
     }
   }
 }
