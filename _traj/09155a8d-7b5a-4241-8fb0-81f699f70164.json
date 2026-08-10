@@ -8324,19 +8324,468 @@
         "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 109,
+      "timestamp": "2026-08-10T19:34:20.685Z",
+      "source": "user",
+      "message": "用这个描述更新numbers.md第5节",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 110,
+      "timestamp": "2026-08-10T19:34:25.819Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Read toolu_011oC6Uec4AbLJnSATVrH7ga",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_011oC6Uec4AbLJnSATVrH7ga",
+          "function_name": "Read",
+          "arguments": {
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "offset": 385,
+            "limit": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_011oC6Uec4AbLJnSATVrH7ga",
+            "content": "385\t   把相关行权重调低,欠配了就调高\"(乘一个 目标÷现状 的比值),按\n386\t   年龄 → 地区 → 性别 → 城乡轮流修,最多循环 200 轮——因为修后一个维度\n387\t   会轻微弄乱前一个,要来回熨平。这和\"按配额反复调整抽样比例\"是一回事。\n388\t4. **权重变名额**:公式 `π = 1 − e^(−t·w)` 把权重换算成每行的入选概率,\n389\t   其中 t 是一个待解常数,调到\"所有行的入选概率之和恰好等于 100 万\"为止。\n390\t   e 的负指数只是保证概率落在 0 和 1 之间且随权重单调上升的换算函数。\n391\t5. **确定性抽签**:每行算 `签号 = −log(U) ÷ w`,U 是由种子和行号算出的\n392\t   伪随机数,w 是权重。**权重越大,签号越倾向于小**;取签号最小的 100 万行。\n393\t   因为 U 由种子唯一决定,同一种子(20260720)永远抽出同一批人,且与数据\n394\t   排列顺序无关——这就是\"确定性、可复现\"的含义。\n395\t\n396\t缺失值从不填补;每个维度的目标比例 vs 实际达成、误差、不可行量,全部写进\n397\t`audit.json` 公开。\n398\t\n399\t## 5. \"8B\" 与 \"1M\" 的关系\n400\t\n401\t```text\n402\t原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n403\t        │\n404\t        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n405\t        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n406\t        ▼\n407\tPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n408\t        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\n409\t        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n410\t        │\n411\t        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n412\t        ▼\n413\tPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n414\t        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /\n\n[metadata] {\"type\": \"text\", \"file\": {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"content\": \"   把相关行权重调低,欠配了就调高\\\"(乘一个 目标÷现状 的比值),按\\n   年龄 → 地区 → 性别 → 城乡轮流修,最多循环 200 轮——因为修后一个维度\\n   会轻微弄乱前一个,要来回熨平。这和\\\"按配额反复调整抽样比例\\\"是一回事。\\n4. **权重变名额**:公式 `π = 1 − e^(−t·w)` 把权重换算成每行的入选概率,\\n   其中 t 是一个待解常数,调到\\\"所有行的入选概率之和恰好等于 100 万\\\"为止。\\n   e 的负指数只是保证概率落在 0 和 1 之间且随权重单调上升的换算函数。\\n5. **确定性抽签**:每行算 `签号 = −log(U) ÷ w`,U 是由种子和行号算出的\\n   伪随机数,w 是权重。**权重越大,签号越倾向于小**;取签号最小的 100 万行。\\n   因为 U 由种子唯一决定,同一种子(20260720)永远抽出同一批人,且与数据\\n   排列顺序无关——这就是\\\"确定性、可复现\\\"的含义。\\n\\n缺失值从不填补;每个维度的目标比例 vs 实际达成、误差、不可行量,全部写进\\n`audit.json` 公开。\\n\\n## 5. \\\"8B\\\" 与 \\\"1M\\\" 的关系\\n\\n```text\\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\\n        │\\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\\n        ▼\\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \\\"8B\\\"\\n        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\\n        │\\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\\n        ▼\\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \\\"1M\\\"\\n        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /\", \"numLines\": 30, \"startLine\": 385, \"totalLines\": 517}}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 127989,
+        "completion_tokens": 139,
+        "cached_tokens": 127988,
+        "extra": {
+          "cache_creation_input_tokens": 147,
+          "cache_read_input_tokens": 127988,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 147,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 1,
+              "output_tokens": 139,
+              "cache_read_input_tokens": 127988,
+              "cache_creation_input_tokens": 147,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 147
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Read",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "type": "text",
+            "file": {
+              "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+              "content": "   把相关行权重调低,欠配了就调高\"(乘一个 目标÷现状 的比值),按\n   年龄 → 地区 → 性别 → 城乡轮流修,最多循环 200 轮——因为修后一个维度\n   会轻微弄乱前一个,要来回熨平。这和\"按配额反复调整抽样比例\"是一回事。\n4. **权重变名额**:公式 `π = 1 − e^(−t·w)` 把权重换算成每行的入选概率,\n   其中 t 是一个待解常数,调到\"所有行的入选概率之和恰好等于 100 万\"为止。\n   e 的负指数只是保证概率落在 0 和 1 之间且随权重单调上升的换算函数。\n5. **确定性抽签**:每行算 `签号 = −log(U) ÷ w`,U 是由种子和行号算出的\n   伪随机数,w 是权重。**权重越大,签号越倾向于小**;取签号最小的 100 万行。\n   因为 U 由种子唯一决定,同一种子(20260720)永远抽出同一批人,且与数据\n   排列顺序无关——这就是\"确定性、可复现\"的含义。\n\n缺失值从不填补;每个维度的目标比例 vs 实际达成、误差、不可行量,全部写进\n`audit.json` 公开。\n\n## 5. \"8B\" 与 \"1M\" 的关系\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /",
+              "numLines": 30,
+              "startLine": 385,
+              "totalLines": 517
+            }
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_011oC6Uec4AbLJnSATVrH7ga",
+            "type": "tool_result",
+            "content": "385\t   把相关行权重调低,欠配了就调高\"(乘一个 目标÷现状 的比值),按\n386\t   年龄 → 地区 → 性别 → 城乡轮流修,最多循环 200 轮——因为修后一个维度\n387\t   会轻微弄乱前一个,要来回熨平。这和\"按配额反复调整抽样比例\"是一回事。\n388\t4. **权重变名额**:公式 `π = 1 − e^(−t·w)` 把权重换算成每行的入选概率,\n389\t   其中 t 是一个待解常数,调到\"所有行的入选概率之和恰好等于 100 万\"为止。\n390\t   e 的负指数只是保证概率落在 0 和 1 之间且随权重单调上升的换算函数。\n391\t5. **确定性抽签**:每行算 `签号 = −log(U) ÷ w`,U 是由种子和行号算出的\n392\t   伪随机数,w 是权重。**权重越大,签号越倾向于小**;取签号最小的 100 万行。\n393\t   因为 U 由种子唯一决定,同一种子(20260720)永远抽出同一批人,且与数据\n394\t   排列顺序无关——这就是\"确定性、可复现\"的含义。\n395\t\n396\t缺失值从不填补;每个维度的目标比例 vs 实际达成、误差、不可行量,全部写进\n397\t`audit.json` 公开。\n398\t\n399\t## 5. \"8B\" 与 \"1M\" 的关系\n400\t\n401\t```text\n402\t原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n403\t        │\n404\t        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n405\t        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n406\t        ▼\n407\tPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n408\t        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\n409\t        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n410\t        │\n411\t        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n412\t        ▼\n413\tPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n414\t        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "type": "text",
+            "file": {
+              "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+              "content": "   把相关行权重调低,欠配了就调高\"(乘一个 目标÷现状 的比值),按\n   年龄 → 地区 → 性别 → 城乡轮流修,最多循环 200 轮——因为修后一个维度\n   会轻微弄乱前一个,要来回熨平。这和\"按配额反复调整抽样比例\"是一回事。\n4. **权重变名额**:公式 `π = 1 − e^(−t·w)` 把权重换算成每行的入选概率,\n   其中 t 是一个待解常数,调到\"所有行的入选概率之和恰好等于 100 万\"为止。\n   e 的负指数只是保证概率落在 0 和 1 之间且随权重单调上升的换算函数。\n5. **确定性抽签**:每行算 `签号 = −log(U) ÷ w`,U 是由种子和行号算出的\n   伪随机数,w 是权重。**权重越大,签号越倾向于小**;取签号最小的 100 万行。\n   因为 U 由种子唯一决定,同一种子(20260720)永远抽出同一批人,且与数据\n   排列顺序无关——这就是\"确定性、可复现\"的含义。\n\n缺失值从不填补;每个维度的目标比例 vs 实际达成、误差、不可行量,全部写进\n`audit.json` 公开。\n\n## 5. \"8B\" 与 \"1M\" 的关系\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /",
+              "numLines": 30,
+              "startLine": 385,
+              "totalLines": 517
+            }
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_011oC6Uec4AbLJnSATVrH7ga",
+            "type": "tool_result",
+            "content": "385\t   把相关行权重调低,欠配了就调高\"(乘一个 目标÷现状 的比值),按\n386\t   年龄 → 地区 → 性别 → 城乡轮流修,最多循环 200 轮——因为修后一个维度\n387\t   会轻微弄乱前一个,要来回熨平。这和\"按配额反复调整抽样比例\"是一回事。\n388\t4. **权重变名额**:公式 `π = 1 − e^(−t·w)` 把权重换算成每行的入选概率,\n389\t   其中 t 是一个待解常数,调到\"所有行的入选概率之和恰好等于 100 万\"为止。\n390\t   e 的负指数只是保证概率落在 0 和 1 之间且随权重单调上升的换算函数。\n391\t5. **确定性抽签**:每行算 `签号 = −log(U) ÷ w`,U 是由种子和行号算出的\n392\t   伪随机数,w 是权重。**权重越大,签号越倾向于小**;取签号最小的 100 万行。\n393\t   因为 U 由种子唯一决定,同一种子(20260720)永远抽出同一批人,且与数据\n394\t   排列顺序无关——这就是\"确定性、可复现\"的含义。\n395\t\n396\t缺失值从不填补;每个维度的目标比例 vs 实际达成、误差、不可行量,全部写进\n397\t`audit.json` 公开。\n398\t\n399\t## 5. \"8B\" 与 \"1M\" 的关系\n400\t\n401\t```text\n402\t原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n403\t        │\n404\t        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n405\t        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n406\t        ▼\n407\tPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n408\t        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\n409\t        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n410\t        │\n411\t        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n412\t        ▼\n413\tPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n414\t        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /"
+          }
+        },
+        "raw_arguments": {
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "offset": 385,
+          "limit": 30
+        }
+      }
+    },
+    {
+      "step_id": 111,
+      "timestamp": "2026-08-10T19:34:48.419Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_018HX8fyeYnDYS17wi5MSVJj",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_018HX8fyeYnDYS17wi5MSVJj",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "old_string": "## 5. \"8B\" 与 \"1M\" 的关系\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508)\n      + 40 万合成\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\n        (10 × 100K 行 Zstandard Parquet + manifest)\n```",
+            "new_string": "## 5. \"8B\" 与 \"1M\" 的关系\n\n一句话版本:**10B 合成记录经质量过滤和去重后,用确定性抽签精确截断到\n\"8.4B − 人类去重保留数\"(人类约 229 万,故合成部分 ≈ 8.398B,仍约等于\n8.4B),两者合并成 8.4B 的 Persona8B;1M coreset 从中分两场配额抽取——\n人类保留行里定向抽 60 万(五个小源全量 + Wiki 校准抽 32.3 万),合成行里\n按残差配平抽 40 万,60 + 40 = 100 万,种子固定可复现。**\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类去重保留数\n        │                ≈ 8.398B (优先级抽签精确凑数, §4.4)\n        │    注意数量级: 229 万 = 0.00229B, 减掉它总量仍 ≈ 8.4B\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        │  ── 两场分开的配额赛,合成行抢不走人类行的名额 ──\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 ← 只在 ~229 万人类保留行内竞争:\n                   五个小源全量保送 (SO 113,120 / Amazon 97,915 /\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508 ≈ 27.7 万)\n                   + Wiki 按全球人口目标校准抽 323,438\n      + 40 万合成 ← 只在 ≈8.398B 合成保留行内竞争,\n                   按残差公式定向补人类覆盖不足的格子 (§4.5 步骤 2)\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\n        (10 × 100K 行 Zstandard Parquet + manifest)\n```\n\n两个常见误算,顺手澄清:\n\n- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\n  只占语料的 0.03%。\n- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\n  合成行数量再大也挤不占人类名额。\n\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_018HX8fyeYnDYS17wi5MSVJj",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\numbers.md\", \"oldString\": \"## 5. \\\"8B\\\" 与 \\\"1M\\\" 的关系\\n\\n```text\\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\\n        │\\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\\n        ▼\\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \\\"8B\\\"\\n        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\\n        │\\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\\n        ▼\\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \\\"1M\\\"\\n        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /\\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508)\\n      + 40 万合成\\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\\n        (10 × 100K 行 Zstandard Parquet + manifest)\\n```\", \"newString\": \"## 5. \\\"8B\\\" 与 \\\"1M\\\" 的关系\\n\\n一句话版本:**10B 合成记录经质量过滤和去重后,用确定性抽签精确截断到\\n\\\"8.4B − 人类去重保留数\\\"(人类约 229 万,故合成部分 ≈ 8.398B,仍约等于\\n8.4B),两者合并成 8.4B 的 Persona8B;1M coreset 从中分两场配额抽取——\\n人类保留行里定向抽 60 万(五个小源全量 + Wiki 校准抽 32.3 万),合成行里\\n按残差配平抽 40 万,60 + 40 = 100 万,种子固定可复现。**\\n\\n```text\\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\\n        │\\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\\n        ▼\\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \\\"8B\\\"\\n        │    合成保留数 = 8,400,000,000 − 人类去重保留数\\n        │                ≈ 8.398B (优先级抽签精确凑数, §4.4)\\n        │    注意数量级: 229 万 = 0.00229B, 减掉它总量仍 ≈ 8.4B\\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\\n        │\\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\\n        │  ── 两场分开的配额赛,合成行抢不走人类行的名额 ──\\n        ▼\\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \\\"1M\\\"\\n        60 万人类 ← 只在 ~229 万人类保留行内竞争:\\n                   五个小源全量保送 (SO 113,120 / Amazon 97,915 /\\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508 ≈ 27.7 万)\\n                   + Wiki 按全球人口目标校准抽 323,438\\n      + 40 万合成 ← 只在 ≈8.398B 合成保留行内竞争,\\n                   按残差公式定向补人类覆盖不足的格子 (§4.5 步骤 2)\\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\\n        (10 × 100K 行 Zstandard Parquet + manifest)\\n```\\n\\n两个常见误算,顺手澄清:\\n\\n- **\\\"8.4B − 229 万 ≈ 8.2B\\\"?** 不对——229 万是 0.00229B(百万级),不是\\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\\n  只占语料的 0.03%。\\n- **\\\"1M 从 8.4B 里抽,岂不几乎全是合成的\\\"?** 若均匀随机抽确实如此\\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\\n  合成行数量再大也挤不占人类名额。\\n\\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 398, \"oldLines\": 6, \"newStart\": 398, \"newLines\": 12, \"lines\": [\" \", \" ## 5. \\\"8B\\\" 与 \\\"1M\\\" 的关系\", \" \", \"+一句话版本:**10B 合成记录经质量过滤和去重后,用确定性抽签精确截断到\", \"+\\\"8.4B − 人类去重保留数\\\"(人类约 229 万,故合成部分 ≈ 8.398B,仍约等于\", \"+8.4B),两者合并成 8.4B 的 Persona8B;1M coreset 从中分两场配额抽取——\", \"+人类保留行里定向抽 60 万(五个小源全量 + Wiki 校准抽 32.3 万),合成行里\", \"+按残差配平抽 40 万,60 + 40 = 100 万,种子固定可复现。**\", \"+\", \" ```text\", \" 原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\", \"         │\"]}, {\"oldStart\": 405, \"oldLines\": 19, \"newStart\": 411, \"newLines\": 38, \"lines\": [\"         │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\", \"         ▼\", \" Persona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \\\"8B\\\"\", \"-        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\", \"+        │    合成保留数 = 8,400,000,000 − 人类去重保留数\", \"+        │                ≈ 8.398B (优先级抽签精确凑数, §4.4)\", \"+        │    注意数量级: 229 万 = 0.00229B, 减掉它总量仍 ≈ 8.4B\", \"         │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\", \"         │\", \"         │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\", \"+        │  ── 两场分开的配额赛,合成行抢不走人类行的名额 ──\", \"         ▼\", \" Persona 1M = 100 万行公开 coreset            ← 文档中的 \\\"1M\\\"\", \"-        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /\", \"-                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508)\", \"-      + 40 万合成\", \"+        60 万人类 ← 只在 ~229 万人类保留行内竞争:\", \"+                   五个小源全量保送 (SO 113,120 / Amazon 97,915 /\", \"+                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508 ≈ 27.7 万)\", \"+                   + Wiki 按全球人口目标校准抽 323,438\", \"+      + 40 万合成 ← 只在 ≈8.398B 合成保留行内竞争,\", \"+                   按残差公式定向补人类覆盖不足的格子 (§4.5 步骤 2)\", \"         HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\", \"         (10 × 100K 行 Zstandard Parquet + manifest)\", \" ```\", \" \", \"+两个常见误算,顺手澄清:\", \"+\", \"+- **\\\"8.4B − 229 万 ≈ 8.2B\\\"?** 不对——229 万是 0.00229B(百万级),不是\", \"+  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\", \"+  只占语料的 0.03%。\", \"+- **\\\"1M 从 8.4B 里抽,岂不几乎全是合成的\\\"?** 若均匀随机抽确实如此\", \"+  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\", \"+  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\", \"+  合成行数量再大也挤不占人类名额。\", \"+\", \"+另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\", \"+保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。\", \"+\", \" ## 6. 到底有多少真实数据？凭什么说\\\"代表\\\"80 亿人？\", \" \", \" **真实数据的准确账目**:\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 128137,
+        "completion_tokens": 1864,
+        "cached_tokens": 128135,
+        "extra": {
+          "cache_creation_input_tokens": 1033,
+          "cache_read_input_tokens": 128135,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1033,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1864,
+              "cache_read_input_tokens": 128135,
+              "cache_creation_input_tokens": 1033,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1033
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "## 5. \"8B\" 与 \"1M\" 的关系\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508)\n      + 40 万合成\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\n        (10 × 100K 行 Zstandard Parquet + manifest)\n```",
+            "newString": "## 5. \"8B\" 与 \"1M\" 的关系\n\n一句话版本:**10B 合成记录经质量过滤和去重后,用确定性抽签精确截断到\n\"8.4B − 人类去重保留数\"(人类约 229 万,故合成部分 ≈ 8.398B,仍约等于\n8.4B),两者合并成 8.4B 的 Persona8B;1M coreset 从中分两场配额抽取——\n人类保留行里定向抽 60 万(五个小源全量 + Wiki 校准抽 32.3 万),合成行里\n按残差配平抽 40 万,60 + 40 = 100 万,种子固定可复现。**\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类去重保留数\n        │                ≈ 8.398B (优先级抽签精确凑数, §4.4)\n        │    注意数量级: 229 万 = 0.00229B, 减掉它总量仍 ≈ 8.4B\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        │  ── 两场分开的配额赛,合成行抢不走人类行的名额 ──\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 ← 只在 ~229 万人类保留行内竞争:\n                   五个小源全量保送 (SO 113,120 / Amazon 97,915 /\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508 ≈ 27.7 万)\n                   + Wiki 按全球人口目标校准抽 323,438\n      + 40 万合成 ← 只在 ≈8.398B 合成保留行内竞争,\n                   按残差公式定向补人类覆盖不足的格子 (§4.5 步骤 2)\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\n        (10 × 100K 行 Zstandard Parquet + manifest)\n```\n\n两个常见误算,顺手澄清:\n\n- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\n  只占语料的 0.03%。\n- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\n  合成行数量再大也挤不占人类名额。\n\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 398,
+                "oldLines": 6,
+                "newStart": 398,
+                "newLines": 12,
+                "lines": [
+                  " ",
+                  " ## 5. \"8B\" 与 \"1M\" 的关系",
+                  " ",
+                  "+一句话版本:**10B 合成记录经质量过滤和去重后,用确定性抽签精确截断到",
+                  "+\"8.4B − 人类去重保留数\"(人类约 229 万,故合成部分 ≈ 8.398B,仍约等于",
+                  "+8.4B),两者合并成 8.4B 的 Persona8B;1M coreset 从中分两场配额抽取——",
+                  "+人类保留行里定向抽 60 万(五个小源全量 + Wiki 校准抽 32.3 万),合成行里",
+                  "+按残差配平抽 40 万,60 + 40 = 100 万,种子固定可复现。**",
+                  "+",
+                  " ```text",
+                  " 原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行",
+                  "         │"
+                ]
+              },
+              {
+                "oldStart": 405,
+                "oldLines": 19,
+                "newStart": 411,
+                "newLines": 38,
+                "lines": [
+                  "         │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)",
+                  "         ▼",
+                  " Persona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"",
+                  "-        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)",
+                  "+        │    合成保留数 = 8,400,000,000 − 人类去重保留数",
+                  "+        │                ≈ 8.398B (优先级抽签精确凑数, §4.4)",
+                  "+        │    注意数量级: 229 万 = 0.00229B, 减掉它总量仍 ≈ 8.4B",
+                  "         │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)",
+                  "         │",
+                  "         │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720",
+                  "+        │  ── 两场分开的配额赛,合成行抢不走人类行的名额 ──",
+                  "         ▼",
+                  " Persona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"",
+                  "-        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /",
+                  "-                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508)",
+                  "-      + 40 万合成",
+                  "+        60 万人类 ← 只在 ~229 万人类保留行内竞争:",
+                  "+                   五个小源全量保送 (SO 113,120 / Amazon 97,915 /",
+                  "+                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508 ≈ 27.7 万)",
+                  "+                   + Wiki 按全球人口目标校准抽 323,438",
+                  "+      + 40 万合成 ← 只在 ≈8.398B 合成保留行内竞争,",
+                  "+                   按残差公式定向补人类覆盖不足的格子 (§4.5 步骤 2)",
+                  "         HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release",
+                  "         (10 × 100K 行 Zstandard Parquet + manifest)",
+                  " ```",
+                  " ",
+                  "+两个常见误算,顺手澄清:",
+                  "+",
+                  "+- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是",
+                  "+  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据",
+                  "+  只占语料的 0.03%。",
+                  "+- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此",
+                  "+  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是",
+                  "+  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),",
+                  "+  合成行数量再大也挤不占人类名额。",
+                  "+",
+                  "+另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后",
+                  "+保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+                  "+",
+                  " ## 6. 到底有多少真实数据？凭什么说\"代表\"80 亿人？",
+                  " ",
+                  " **真实数据的准确账目**:"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_018HX8fyeYnDYS17wi5MSVJj",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+            "oldString": "## 5. \"8B\" 与 \"1M\" 的关系\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508)\n      + 40 万合成\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\n        (10 × 100K 行 Zstandard Parquet + manifest)\n```",
+            "newString": "## 5. \"8B\" 与 \"1M\" 的关系\n\n一句话版本:**10B 合成记录经质量过滤和去重后,用确定性抽签精确截断到\n\"8.4B − 人类去重保留数\"(人类约 229 万,故合成部分 ≈ 8.398B,仍约等于\n8.4B),两者合并成 8.4B 的 Persona8B;1M coreset 从中分两场配额抽取——\n人类保留行里定向抽 60 万(五个小源全量 + Wiki 校准抽 32.3 万),合成行里\n按残差配平抽 40 万,60 + 40 = 100 万,种子固定可复现。**\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类去重保留数\n        │                ≈ 8.398B (优先级抽签精确凑数, §4.4)\n        │    注意数量级: 229 万 = 0.00229B, 减掉它总量仍 ≈ 8.4B\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        │  ── 两场分开的配额赛,合成行抢不走人类行的名额 ──\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 ← 只在 ~229 万人类保留行内竞争:\n                   五个小源全量保送 (SO 113,120 / Amazon 97,915 /\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508 ≈ 27.7 万)\n                   + Wiki 按全球人口目标校准抽 323,438\n      + 40 万合成 ← 只在 ≈8.398B 合成保留行内竞争,\n                   按残差公式定向补人类覆盖不足的格子 (§4.5 步骤 2)\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\n        (10 × 100K 行 Zstandard Parquet + manifest)\n```\n\n两个常见误算,顺手澄清:\n\n- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\n  只占语料的 0.03%。\n- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\n  合成行数量再大也挤不占人类名额。\n\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 398,
+                "oldLines": 6,
+                "newStart": 398,
+                "newLines": 12,
+                "lines": [
+                  " ",
+                  " ## 5. \"8B\" 与 \"1M\" 的关系",
+                  " ",
+                  "+一句话版本:**10B 合成记录经质量过滤和去重后,用确定性抽签精确截断到",
+                  "+\"8.4B − 人类去重保留数\"(人类约 229 万,故合成部分 ≈ 8.398B,仍约等于",
+                  "+8.4B),两者合并成 8.4B 的 Persona8B;1M coreset 从中分两场配额抽取——",
+                  "+人类保留行里定向抽 60 万(五个小源全量 + Wiki 校准抽 32.3 万),合成行里",
+                  "+按残差配平抽 40 万,60 + 40 = 100 万,种子固定可复现。**",
+                  "+",
+                  " ```text",
+                  " 原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行",
+                  "         │"
+                ]
+              },
+              {
+                "oldStart": 405,
+                "oldLines": 19,
+                "newStart": 411,
+                "newLines": 38,
+                "lines": [
+                  "         │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)",
+                  "         ▼",
+                  " Persona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"",
+                  "-        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)",
+                  "+        │    合成保留数 = 8,400,000,000 − 人类去重保留数",
+                  "+        │                ≈ 8.398B (优先级抽签精确凑数, §4.4)",
+                  "+        │    注意数量级: 229 万 = 0.00229B, 减掉它总量仍 ≈ 8.4B",
+                  "         │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)",
+                  "         │",
+                  "         │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720",
+                  "+        │  ── 两场分开的配额赛,合成行抢不走人类行的名额 ──",
+                  "         ▼",
+                  " Persona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"",
+                  "-        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /",
+                  "-                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508)",
+                  "-      + 40 万合成",
+                  "+        60 万人类 ← 只在 ~229 万人类保留行内竞争:",
+                  "+                   五个小源全量保送 (SO 113,120 / Amazon 97,915 /",
+                  "+                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508 ≈ 27.7 万)",
+                  "+                   + Wiki 按全球人口目标校准抽 323,438",
+                  "+      + 40 万合成 ← 只在 ≈8.398B 合成保留行内竞争,",
+                  "+                   按残差公式定向补人类覆盖不足的格子 (§4.5 步骤 2)",
+                  "         HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release",
+                  "         (10 × 100K 行 Zstandard Parquet + manifest)",
+                  " ```",
+                  " ",
+                  "+两个常见误算,顺手澄清:",
+                  "+",
+                  "+- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是",
+                  "+  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据",
+                  "+  只占语料的 0.03%。",
+                  "+- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此",
+                  "+  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是",
+                  "+  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),",
+                  "+  合成行数量再大也挤不占人类名额。",
+                  "+",
+                  "+另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后",
+                  "+保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。",
+                  "+",
+                  " ## 6. 到底有多少真实数据？凭什么说\"代表\"80 亿人？",
+                  " ",
+                  " **真实数据的准确账目**:"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_018HX8fyeYnDYS17wi5MSVJj",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\numbers.md",
+          "old_string": "## 5. \"8B\" 与 \"1M\" 的关系\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类保留数,优先级抽签精确凑数 (§4.4)\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 (Wiki 323,438 / SO 113,120 / Amazon 97,915 /\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508)\n      + 40 万合成\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\n        (10 × 100K 行 Zstandard Parquet + manifest)\n```",
+          "new_string": "## 5. \"8B\" 与 \"1M\" 的关系\n\n一句话版本:**10B 合成记录经质量过滤和去重后,用确定性抽签精确截断到\n\"8.4B − 人类去重保留数\"(人类约 229 万,故合成部分 ≈ 8.398B,仍约等于\n8.4B),两者合并成 8.4B 的 Persona8B;1M coreset 从中分两场配额抽取——\n人类保留行里定向抽 60 万(五个小源全量 + Wiki 校准抽 32.3 万),合成行里\n按残差配平抽 40 万,60 + 40 = 100 万,种子固定可复现。**\n\n```text\n原始来源:  ~229 万人类行  +  100 亿(10B) Full-DAG 合成行\n        │\n        │  质量过滤: 矛盾规则 → 拒绝位图 (§4.1)\n        │  去重:    人类 MinHash (§4.2) ; 合成投影桶 (§4.3)\n        ▼\nPersona8B ≈ 84 亿(8.4B) 发布语料            ← 仓库标题的 \"8B\"\n        │    合成保留数 = 8,400,000,000 − 人类去重保留数\n        │                ≈ 8.398B (优先级抽签精确凑数, §4.4)\n        │    注意数量级: 229 万 = 0.00229B, 减掉它总量仍 ≈ 8.4B\n        │    HF: MatrAIx/Persona8B (2026-07-20 快照,自我标注为 partial release)\n        │\n        │  按 2024 全球人口边际目标校准抽样 (§4.5), 种子 20260720\n        │  ── 两场分开的配额赛,合成行抢不走人类行的名额 ──\n        ▼\nPersona 1M = 100 万行公开 coreset            ← 文档中的 \"1M\"\n        60 万人类 ← 只在 ~229 万人类保留行内竞争:\n                   五个小源全量保送 (SO 113,120 / Amazon 97,915 /\n                   GSS+WVS 63,532 / PRISM 1,487 / Survey 508 ≈ 27.7 万)\n                   + Wiki 按全球人口目标校准抽 323,438\n      + 40 万合成 ← 只在 ≈8.398B 合成保留行内竞争,\n                   按残差公式定向补人类覆盖不足的格子 (§4.5 步骤 2)\n        HF: MatrAIx2026/MatrAIx_Persona_1M_Public_Release\n        (10 × 100K 行 Zstandard Parquet + manifest)\n```\n\n两个常见误算,顺手澄清:\n\n- **\"8.4B − 229 万 ≈ 8.2B\"?** 不对——229 万是 0.00229B(百万级),不是\n  0.229B(亿级);减掉后合成部分 ≈ 8.398B,总量仍约等于 8.4B。人类数据\n  只占语料的 0.03%。\n- **\"1M 从 8.4B 里抽,岂不几乎全是合成的\"?** 若均匀随机抽确实如此\n  (期望只含约 273 行人类数据),但 1M 用的是分层配额:60/40 的构成是\n  设计钦定的,人类行和合成行在各自池子里分开竞争(§4.5 步骤 1–2),\n  合成行数量再大也挤不占人类名额。\n\n另外一处措辞精度:229 万是去重的**输入**(人类抽取产物总行数),去重后\n保留数略小于它;main 分支只记录了公式,未记录保留数的精确值。"
+        }
+      }
+    },
+    {
+      "step_id": 112,
+      "timestamp": "2026-08-10T19:35:07.683Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 129170,
+        "completion_tokens": 426,
+        "cached_tokens": 129168,
+        "extra": {
+          "cache_creation_input_tokens": 1944,
+          "cache_read_input_tokens": 129168,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1944,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 426,
+              "cache_read_input_tokens": 129168,
+              "cache_creation_input_tokens": 1944,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1944
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 113,
+      "timestamp": "2026-08-10T19:35:07.817Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "已更新 §5。改动内容:\n\n- 开头新增你确认的\"一句话版本\":10B → 过滤去重 → 精确截断到 8.4B − 人类去重保留数(≈ 8.398B,仍约 8.4B)→ 合并成 Persona8B → 两场配额抽取(人类 60 万 + 合成 40 万)= 1M。\n- 流程图里补了数量级提示(229 万 = 0.00229B)和\"两场分开的配额赛,合成行抢不走人类行的名额\"的标注,60 万一侧写明\"五个小源全量保送 ≈ 27.7 万 + Wiki 校准抽 323,438\",40 万一侧写明\"只在 ≈8.398B 合成保留行内按残差配平\"。\n- 新增\"两个常见误算\"小节,把这轮对话里澄清的两个坑固化进文档:8.4B − 229 万 ≈ 8.2B 的数量级错误,以及\"1M 岂不几乎全是合成\"的均匀抽样误解(含期望仅 273 行人类数据的对比数字)。\n- 结尾注明措辞精度:229 万是去重输入,保留数略小,main 分支只记录公式未记录精确值。",
+      "metrics": {
+        "prompt_tokens": 129170,
+        "completion_tokens": 426,
+        "cached_tokens": 129168,
+        "extra": {
+          "cache_creation_input_tokens": 1944,
+          "cache_read_input_tokens": 129168,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1944,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 426,
+              "cache_read_input_tokens": 129168,
+              "cache_creation_input_tokens": 1944,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1944
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 8572505,
-    "total_completion_tokens": 132763,
-    "total_cached_tokens": 8572321,
-    "total_steps": 108,
+    "total_prompt_tokens": 9086971,
+    "total_completion_tokens": 135618,
+    "total_cached_tokens": 9086780,
+    "total_steps": 113,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 261756,
-      "total_cache_read_input_tokens": 8572321
+      "total_cache_creation_input_tokens": 266824,
+      "total_cache_read_input_tokens": 9086780
     }
   }
 }
