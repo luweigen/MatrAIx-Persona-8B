@@ -490,7 +490,104 @@ persona 维度是从每个试次的 `persona_meta.json` → persona YAML 反查�
 
 ---
 
-## 8. 可复现性
+## 8. persona 池代表什么人群
+
+上面各节讲的都是机制。这一节讲结论能推广到多远 —— 也是读者最容易过度解读输出的地方。
+人群规模运行的默认池是 Persona 1M coreset，它由 **60 万源自真人的行 + 40 万 Full-DAG 合成行**
+组成（`persona/post_process/coreset_1m/build_coreset.py:28`）。这两半的含义不一样。
+
+### 合成部分是残差，不是独立采样
+
+它的目标分布**不是**全局目标分布。`residual_targets()`（`build_coreset.py:177`）
+对每个维度 `d` 和取值 `v` 计算：
+
+```
+r_dv = p_dv · (H_d + 400,000) − h_dv
+```
+
+—— 也就是真人行相对全局目标留下的缺口。数据卡片给了一个反直觉的例子：
+全局目标是 60/40，但合成目标算出来是 47.5/52.5，正因为真人部分在 `A` 上已经超额了。
+
+所以"合成部分代表什么"这个问题，等价于"真人数据源漏掉了谁"。
+真人数据源是维基百科名人（323,438）、Amazon 评论者（97,915）、Stack Overflow 受访者（113,120）、
+GSS（63,532，仅美国）、PRISM（1,487）和一份 508 行的问卷 ——
+全部偏向成年、在线、英语世界与北半球富裕国家。对照 `coreset_1m/targets.json` 里的全球锚点：
+
+| 目标维度 | 全球占比 | 真人源覆盖 |
+|---|---|---|
+| 南亚 | 25.2% | 极低 |
+| 东亚 | 19.4% | 极低 |
+| 撒哈拉以南非洲 | 16.9% | 极低 |
+| 北美 | 4.8% | 严重超额 |
+| 18 岁以下（8.3 + 13.0 + 8.3） | 29.6% | 近乎为零 |
+| 农村 + 游牧 | 36.0% | 极低 |
+
+DAG 自身的生成先验还加了一个教育锚点
+（`metadata.persona8b_alignment.new_highest_education_prior`）：无正规教育 16.5% +
+小学 24.5% = **41% 的人类最高学历不超过小学**。这个群体在 Stack Overflow 和维基百科里
+按其构成方式就不可能出现。
+
+因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——
+恰恰是任何源自网络的语料都触及不到的部分。
+
+### 这种"代表"只有 4 个维度，且只在边缘分布上成立
+
+硬校准只覆盖 `age_bracket`、`region`、`gender_identity` 和 `urbanicity`，此外再无其他。
+后两个的 `weight: 0.5`、`quality: "medium"`，而且它们的尾部是先验而非测量值：
+联合国只锚定 Woman/Man，所以 0.7% 的非二元 / 自述 / 不愿透露尾部是 schema 先验；
+世界银行只锚定城乡比例，所以密集城区 / 郊区 / 小镇的三分也是 schema 先验。
+
+其余 1,286 个维度**完全没有人口学锚定**。它们的取值全部来自 DAG 的条件结构。
+
+### 而这套条件结构大部分是人写的，不是估计出来的
+
+`persona/synthesis/graph/full_dag.json` 中被标注的 5,984 条成对 CPD 边
+（`metadata.pairwise_evidence_annotation`）：
+
+| 证据等级 | 边数 | 占比 |
+|---|---:|---:|
+| `schema_semantic_prior` | 5,254 | 87.8% |
+| `manual_structural_prior` | 406 | 6.8% |
+| `weak_heuristic` | 167 | 2.8% |
+| `raw_direct` | 153 | 2.6% |
+| `raw_projected` | 4 | 0.1% |
+
+**有数据支撑的只有 157 条（2.6%）**；`raw_backed_edge_count` 是 107。
+另有 1,815 条边被标为 `review_priority: high`。图里的两张 `source_calibration_tables`
+都是 Glottolog 的*语言分类学覆盖度*表，不是人口占比 —— 数据卡片明确说明刻意没有用 CLDR
+硬校准语言，理由是"metadata is not population prevalence"。
+
+图自己的 metadata 对此是诚实的：`interpretation` 称它为 "typed mixed relationship graph"，
+`modeling_principle` 是"不要限制关系图本身；只通过权重、收缩和修复/精化过程限制数值贡献"。
+
+**边缘分布上，合成部分锚定了真实世界；联合分布上，它是一个合理性模型。**
+一位 25–34 岁的南亚农村女性会以大致正确的频率出现，但她的
+价值观 × 媒体消费 × 风险偏好这个*组合*是由语义先验推演的，
+不是从对该群体的实测数据中学到的。
+
+### 校准是单向的
+
+残差被裁剪到非负（`clipped = max(0.0, ...)`）。真人部分已经超过目标的地方 ——
+北美、25–44 岁、本科及以上 —— 合成行没法做减法。这部分质量记为 `audit.json` 里的
+infeasibility，但最终的 100 万在这些格子上仍然偏高。校准能补，永远不能削。
+
+### 读结果时这意味着什么
+
+- 依赖**单个被校准维度**（年龄、地区、性别、城乡）的结论，合成部分是支持的 ——
+  它本来就是为修正这些而构建的。
+- 依赖**跨维度相关性**的结论 —— 第 7 节的 `groupByPersonaDimensions` 交叉表、
+  "价格敏感的农村用户是否比城市用户评分更低" —— 在合成行上测的是 DAG 作者对这种相关性的信念，
+  不是人群的实际行为。这类问题应该用 `--sources` 把 cohort 限定在真人来源上，
+  接受采样偏斜：至少每一行背后都有一条真实记录。
+
+如果你要引用这些数字，有一处不一致需要知道：
+`pairwise_evidence_annotation.edge_count` 写的是 6,830，而 `evidence_level_counts`
+加总只有 5,984 —— 标注流程看起来跑在了更早的图快照上。上表的占比用的是 5,984，
+这是唯一自洽的分母；写进论文前请重跑一次 `annotate_pairwise_evidence_levels.py`。
+
+---
+
+## 9. 可复现性
 
 哪些东西把一次运行钉住了：
 
@@ -510,7 +607,7 @@ persona 维度是从每个试次的 `persona_meta.json` → persona YAML 反查�
 
 ---
 
-## 9. 文件索引
+## 10. 文件索引
 
 | 关注点 | 文件 |
 |---|---|
@@ -530,3 +627,6 @@ persona 维度是从每个试次的 `persona_meta.json` → persona YAML 反查�
 | 自评 schema | `packages/playground/src/playground/user_sim/self_report_contract.py` |
 | 聚合与统计 | `application/playground/backend/service/job_aggregation.py` |
 | 报告 CLI | `application/scripts/report_job.py` |
+| coreset 构建、残差目标 | `persona/post_process/coreset_1m/build_coreset.py` |
+| 全局边缘分布锚点 | `persona/post_process/coreset_1m/targets.json` |
+| 合成图与边的证据等级 | `persona/synthesis/graph/full_dag.json` |

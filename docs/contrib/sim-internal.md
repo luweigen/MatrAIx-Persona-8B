@@ -510,7 +510,117 @@ inputs and only re-calls the LLM for what actually moved. Failures degrade to
 
 ---
 
-## 8. Reproducibility
+## 8. What the persona pool represents
+
+Everything above is mechanism. This section is about how far the results generalize, and
+it is the one place where a reader can over-read the output. The default pool for
+population-scale runs is the Persona 1M coreset, which is **600,000 human-grounded rows +
+400,000 Full-DAG synthetic rows** (`persona/post_process/coreset_1m/build_coreset.py:28`).
+Those two halves mean different things.
+
+### The synthetic block is a residual, not an independent sample
+
+Its target distribution is **not** the global target. `residual_targets()`
+(`build_coreset.py:177`) computes, per dimension `d` and value `v`:
+
+```
+r_dv = p_dv · (H_d + 400,000) − h_dv
+```
+
+— the deficit the human-grounded rows leave against the global target. The dataset card
+works a case where the global target is 60/40 but the synthetic target comes out 47.5/52.5,
+precisely because the human component already overshot `A`.
+
+So "what does the synthetic block represent" reduces to "who do the human sources miss".
+The human sources are Wikipedia notable people (323,438), Amazon reviewers (97,915),
+Stack Overflow respondents (113,120), GSS (63,532, US-only), PRISM (1,487), and a
+508-row survey — adult, online, Anglophone- and Global-North-skewed throughout. Against
+the global anchors in `coreset_1m/targets.json`:
+
+| Target dimension | Global share | Human-source coverage |
+|---|---|---|
+| South Asia | 25.2% | very low |
+| East Asia | 19.4% | very low |
+| Sub-Saharan Africa | 16.9% | very low |
+| North America | 4.8% | heavily over-represented |
+| Under 18 (8.3 + 13.0 + 8.3) | 29.6% | ~none |
+| Rural + nomadic | 36.0% | very low |
+
+The DAG's own generation prior adds an education anchor
+(`metadata.persona8b_alignment.new_highest_education_prior`): 16.5% no formal schooling +
+24.5% primary = **41% of humanity at or below primary education**. That group is absent
+from Stack Overflow and Wikipedia by construction.
+
+The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,
+low-formal-education majority of the world — exactly the part no web-derived corpus reaches.
+
+### The representation is 4-dimensional and marginal only
+
+Hard calibration covers `age_bracket`, `region`, `gender_identity`, and `urbanicity` —
+nothing else. The last two carry `weight: 0.5` and `quality: "medium"`, and their tails are
+priors rather than measurements: the UN anchors only Woman/Man, so the 0.7% non-binary /
+self-described / prefer-not-to-say tail is a schema prior; the World Bank anchors only the
+urban/rural split, so the dense-urban / suburban / small-town three-way split is a schema
+prior.
+
+The remaining 1,286 dimensions have **no demographic anchor at all**. Their values come
+entirely from the DAG's conditional structure.
+
+### That conditional structure is mostly authored, not estimated
+
+Of the 5,984 annotated pairwise CPD edges in `persona/synthesis/graph/full_dag.json`
+(`metadata.pairwise_evidence_annotation`):
+
+| Evidence level | Edges | Share |
+|---|---:|---:|
+| `schema_semantic_prior` | 5,254 | 87.8% |
+| `manual_structural_prior` | 406 | 6.8% |
+| `weak_heuristic` | 167 | 2.8% |
+| `raw_direct` | 153 | 2.6% |
+| `raw_projected` | 4 | 0.1% |
+
+**157 edges (2.6%) are data-backed**; `raw_backed_edge_count` is 107. Another 1,815 edges
+are flagged `review_priority: high`. The two `source_calibration_tables` in the graph are
+both Glottolog *language-taxonomy coverage* tables, not population prevalence — the dataset
+card is explicit that CLDR was deliberately not used to hard-calibrate language because
+"metadata is not population prevalence".
+
+The graph's own metadata is honest about this: `interpretation` calls it a "typed mixed
+relationship graph", and `modeling_principle` is "do not restrict the relationship graph
+itself; restrict only numerical contribution through weights, shrinkage, and
+repair/refinement procedures".
+
+**Marginally the synthetic block is anchored to the real world; jointly it is a
+plausibility model.** A 25–34 rural South Asian woman appears at roughly the right
+frequency, but her values × media-consumption × risk-appetite *combination* is inferred
+from semantic priors, not learned from measurements of that group.
+
+### Calibration is one-directional
+
+Residuals are clipped at zero (`clipped = max(0.0, ...)`). Where the human component
+already exceeds a target — North America, 25–44, bachelor's-and-above — synthetic rows
+cannot subtract. That mass is recorded as infeasibility in `audit.json`, but the final 1M
+stays skewed high in those cells. Calibration can fill, never trim.
+
+### What this means when reading results
+
+- Conclusions resting on a **single calibrated dimension** (age, region, gender, urbanicity)
+  are supported by the synthetic block — that is what it was built to fix.
+- Conclusions resting on **cross-dimension correlation** — §7's `groupByPersonaDimensions`
+  cross-tabs, "do cost-sensitive rural users rate this lower than urban ones" — measure the
+  DAG authors' beliefs about that correlation on synthetic rows, not the population's
+  behavior. For those, restrict the cohort with `--sources` to human-grounded pools and
+  accept the sampling skew: every row then has a real record behind it.
+
+One inconsistency worth knowing if you cite these numbers:
+`pairwise_evidence_annotation.edge_count` says 6,830 while `evidence_level_counts` sums to
+5,984 — the annotation pass appears to have run on an earlier graph snapshot. The shares
+above use 5,984, the only self-consistent denominator; re-run
+`annotate_pairwise_evidence_levels.py` before quoting them in a paper.
+
+---
+
+## 9. Reproducibility
 
 What pins a run:
 
@@ -531,7 +641,7 @@ string.
 
 ---
 
-## 9. File index
+## 10. File index
 
 | Concern | File |
 |---|---|
@@ -551,3 +661,6 @@ string.
 | Self-report schema | `packages/playground/src/playground/user_sim/self_report_contract.py` |
 | Aggregation and statistics | `application/playground/backend/service/job_aggregation.py` |
 | Reporting CLI | `application/scripts/report_job.py` |
+| Coreset build, residual targets | `persona/post_process/coreset_1m/build_coreset.py` |
+| Global marginal anchors | `persona/post_process/coreset_1m/targets.json` |
+| Synthesis graph and edge evidence | `persona/synthesis/graph/full_dag.json` |
