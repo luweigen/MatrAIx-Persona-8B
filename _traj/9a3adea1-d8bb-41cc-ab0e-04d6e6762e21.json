@@ -27026,19 +27026,665 @@
         "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 373,
+      "timestamp": "2026-08-10T14:07:58.624Z",
+      "source": "user",
+      "message": "写入sim-internal.md",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 374,
+      "timestamp": "2026-08-10T14:08:27.382Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 280357,
+        "completion_tokens": 3642,
+        "cached_tokens": 280355,
+        "extra": {
+          "cache_creation_input_tokens": 11,
+          "cache_read_input_tokens": 280355,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 11,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 3642,
+              "cache_read_input_tokens": 280355,
+              "cache_creation_input_tokens": 11,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 11
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 375,
+      "timestamp": "2026-08-10T14:08:29.542Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "写入 §8 \"合成部分是残差\"小节——作为新的四级小节，放在该节结论段（\"因此那 40 万合成行承载的是…\"）之后、\"这种'代表'只有 4 个维度\"之前。只写文档里尚未有的内容（重加权不可行的论证、场景×作用表、交换条件、配比未留档），已有内容用交叉引用：",
+      "metrics": {
+        "prompt_tokens": 280357,
+        "completion_tokens": 3642,
+        "cached_tokens": 280355,
+        "extra": {
+          "cache_creation_input_tokens": 11,
+          "cache_read_input_tokens": 280355,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 11,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 3642,
+              "cache_read_input_tokens": 280355,
+              "cache_creation_input_tokens": 11,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 11
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 376,
+      "timestamp": "2026-08-10T14:08:38.440Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_019NM95Nv8J99MaYfP9DbfCz",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_019NM95Nv8J99MaYfP9DbfCz",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md",
+            "old_string": "因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\n恰恰是任何源自网络的语料都触及不到的部分。",
+            "new_string": "因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\n恰恰是任何源自网络的语料都触及不到的部分。\n\n#### 为什么必须生成，以及什么时候起作用\n\n缺口无法靠重加权真人行解决：缺失的格子里没有数据可以放大 —— 5–12 岁全池只有\n11 条真人行，怎么加权也造不出 13% 的全球占比。凡是真人源为零或近零的人群，只能\n生成。所以这 40 万行不是又一份独立样本，而是一块形状恰好等于残差的补丁。\n\n各类使用场景下它分别扮演什么角色：\n\n| 场景 | 合成行的作用 |\n|---|---|\n| 按单个校准维度（年龄 / region / 性别 / 城乡）分组读结论 | 核心作用 —— 把边缘构成拉到大致正确，聚合结果不再只代表英语世界的成年网民 |\n| 目标人群在真人源中为零或近零：未成年、全球南方农村、41% 小学及以下学历 | 唯一覆盖来源 —— 针对这些人群的仿真跑的必然全是合成行 |\n| 需要全维度填充的 persona | 合成行 1,290 维全部非空（真人行大量 null，urbanicity 只有三分之一有值），适合处处要有值的 probe / confounder 设计 |\n| 跨维相关性问题（\"价格敏感的农村用户是否评分更低\"） | 不起作用甚至有害 —— 测的是 DAG 先验（见下文），应 `--sources` 限定真人源 |\n| 真人已超额的格子（北美、25–44、本科以上） | 无能为力 —— 残差只能填不能减（见\"校准是单向的\"） |\n\n一句话概括交换条件：**合成行买到的是边缘分布上的人口学正确，付出的是联合结构上的\n先验虚构。** 另外一个边界：60/40 的配比是 `build_coreset.py:27` 写死的常数，仓库\n文档只记录了机制（残差校准）和效果（`audit.json` 的 target vs achieved），\n\"为什么恰好是 40 万\"没有留档。"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_019NM95Nv8J99MaYfP9DbfCz",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\zh\\\\contrib\\\\sim-internal.md\", \"oldString\": \"因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\\n恰恰是任何源自网络的语料都触及不到的部分。\", \"newString\": \"因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\\n恰恰是任何源自网络的语料都触及不到的部分。\\n\\n#### 为什么必须生成，以及什么时候起作用\\n\\n缺口无法靠重加权真人行解决：缺失的格子里没有数据可以放大 —— 5–12 岁全池只有\\n11 条真人行，怎么加权也造不出 13% 的全球占比。凡是真人源为零或近零的人群，只能\\n生成。所以这 40 万行不是又一份独立样本，而是一块形状恰好等于残差的补丁。\\n\\n各类使用场景下它分别扮演什么角色：\\n\\n| 场景 | 合成行的作用 |\\n|---|---|\\n| 按单个校准维度（年龄 / region / 性别 / 城乡）分组读结论 | 核心作用 —— 把边缘构成拉到大致正确，聚合结果不再只代表英语世界的成年网民 |\\n| 目标人群在真人源中为零或近零：未成年、全球南方农村、41% 小学及以下学历 | 唯一覆盖来源 —— 针对这些人群的仿真跑的必然全是合成行 |\\n| 需要全维度填充的 persona | 合成行 1,290 维全部非空（真人行大量 null，urbanicity 只有三分之一有值），适合处处要有值的 probe / confounder 设计 |\\n| 跨维相关性问题（\\\"价格敏感的农村用户是否评分更低\\\"） | 不起作用甚至有害 —— 测的是 DAG 先验（见下文），应 `--sources` 限定真人源 |\\n| 真人已超额的格子（北美、25–44、本科以上） | 无能为力 —— 残差只能填不能减（见\\\"校准是单向的\\\"） |\\n\\n一句话概括交换条件：**合成行买到的是边缘分布上的人口学正确，付出的是联合结构上的\\n先验虚构。** 另外一个边界：60/40 的配比是 `build_coreset.py:27` 写死的常数，仓库\\n文档只记录了机制（残差校准）和效果（`audit.json` 的 target vs achieved），\\n\\\"为什么恰好是 40 万\\\"没有留档。\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 572, \"oldLines\": 6, \"newStart\": 572, \"newLines\": 27, \"lines\": [\" 因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\", \" 恰恰是任何源自网络的语料都触及不到的部分。\", \" \", \"+#### 为什么必须生成，以及什么时候起作用\", \"+\", \"+缺口无法靠重加权真人行解决：缺失的格子里没有数据可以放大 —— 5–12 岁全池只有\", \"+11 条真人行，怎么加权也造不出 13% 的全球占比。凡是真人源为零或近零的人群，只能\", \"+生成。所以这 40 万行不是又一份独立样本，而是一块形状恰好等于残差的补丁。\", \"+\", \"+各类使用场景下它分别扮演什么角色：\", \"+\", \"+| 场景 | 合成行的作用 |\", \"+|---|---|\", \"+| 按单个校准维度（年龄 / region / 性别 / 城乡）分组读结论 | 核心作用 —— 把边缘构成拉到大致正确，聚合结果不再只代表英语世界的成年网民 |\", \"+| 目标人群在真人源中为零或近零：未成年、全球南方农村、41% 小学及以下学历 | 唯一覆盖来源 —— 针对这些人群的仿真跑的必然全是合成行 |\", \"+| 需要全维度填充的 persona | 合成行 1,290 维全部非空（真人行大量 null，urbanicity 只有三分之一有值），适合处处要有值的 probe / confounder 设计 |\", \"+| 跨维相关性问题（\\\"价格敏感的农村用户是否评分更低\\\"） | 不起作用甚至有害 —— 测的是 DAG 先验（见下文），应 `--sources` 限定真人源 |\", \"+| 真人已超额的格子（北美、25–44、本科以上） | 无能为力 —— 残差只能填不能减（见\\\"校准是单向的\\\"） |\", \"+\", \"+一句话概括交换条件：**合成行买到的是边缘分布上的人口学正确，付出的是联合结构上的\", \"+先验虚构。** 另外一个边界：60/40 的配比是 `build_coreset.py:27` 写死的常数，仓库\", \"+文档只记录了机制（残差校准）和效果（`audit.json` 的 target vs achieved），\", \"+\\\"为什么恰好是 40 万\\\"没有留档。\", \"+\", \" #### 这种\\\"代表\\\"只有 4 个维度，且只在边缘分布上成立\", \" \", \" 硬校准只覆盖 `age_bracket`、`region`、`gender_identity` 和 `urbanicity`，此外再无其他。\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 280357,
+        "completion_tokens": 3642,
+        "cached_tokens": 280355,
+        "extra": {
+          "cache_creation_input_tokens": 11,
+          "cache_read_input_tokens": 280355,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 11,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 3642,
+              "cache_read_input_tokens": 280355,
+              "cache_creation_input_tokens": 11,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 11
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md",
+            "oldString": "因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\n恰恰是任何源自网络的语料都触及不到的部分。",
+            "newString": "因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\n恰恰是任何源自网络的语料都触及不到的部分。\n\n#### 为什么必须生成，以及什么时候起作用\n\n缺口无法靠重加权真人行解决：缺失的格子里没有数据可以放大 —— 5–12 岁全池只有\n11 条真人行，怎么加权也造不出 13% 的全球占比。凡是真人源为零或近零的人群，只能\n生成。所以这 40 万行不是又一份独立样本，而是一块形状恰好等于残差的补丁。\n\n各类使用场景下它分别扮演什么角色：\n\n| 场景 | 合成行的作用 |\n|---|---|\n| 按单个校准维度（年龄 / region / 性别 / 城乡）分组读结论 | 核心作用 —— 把边缘构成拉到大致正确，聚合结果不再只代表英语世界的成年网民 |\n| 目标人群在真人源中为零或近零：未成年、全球南方农村、41% 小学及以下学历 | 唯一覆盖来源 —— 针对这些人群的仿真跑的必然全是合成行 |\n| 需要全维度填充的 persona | 合成行 1,290 维全部非空（真人行大量 null，urbanicity 只有三分之一有值），适合处处要有值的 probe / confounder 设计 |\n| 跨维相关性问题（\"价格敏感的农村用户是否评分更低\"） | 不起作用甚至有害 —— 测的是 DAG 先验（见下文），应 `--sources` 限定真人源 |\n| 真人已超额的格子（北美、25–44、本科以上） | 无能为力 —— 残差只能填不能减（见\"校准是单向的\"） |\n\n一句话概括交换条件：**合成行买到的是边缘分布上的人口学正确，付出的是联合结构上的\n先验虚构。** 另外一个边界：60/40 的配比是 `build_coreset.py:27` 写死的常数，仓库\n文档只记录了机制（残差校准）和效果（`audit.json` 的 target vs achieved），\n\"为什么恰好是 40 万\"没有留档。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 572,
+                "oldLines": 6,
+                "newStart": 572,
+                "newLines": 27,
+                "lines": [
+                  " 因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——",
+                  " 恰恰是任何源自网络的语料都触及不到的部分。",
+                  " ",
+                  "+#### 为什么必须生成，以及什么时候起作用",
+                  "+",
+                  "+缺口无法靠重加权真人行解决：缺失的格子里没有数据可以放大 —— 5–12 岁全池只有",
+                  "+11 条真人行，怎么加权也造不出 13% 的全球占比。凡是真人源为零或近零的人群，只能",
+                  "+生成。所以这 40 万行不是又一份独立样本，而是一块形状恰好等于残差的补丁。",
+                  "+",
+                  "+各类使用场景下它分别扮演什么角色：",
+                  "+",
+                  "+| 场景 | 合成行的作用 |",
+                  "+|---|---|",
+                  "+| 按单个校准维度（年龄 / region / 性别 / 城乡）分组读结论 | 核心作用 —— 把边缘构成拉到大致正确，聚合结果不再只代表英语世界的成年网民 |",
+                  "+| 目标人群在真人源中为零或近零：未成年、全球南方农村、41% 小学及以下学历 | 唯一覆盖来源 —— 针对这些人群的仿真跑的必然全是合成行 |",
+                  "+| 需要全维度填充的 persona | 合成行 1,290 维全部非空（真人行大量 null，urbanicity 只有三分之一有值），适合处处要有值的 probe / confounder 设计 |",
+                  "+| 跨维相关性问题（\"价格敏感的农村用户是否评分更低\"） | 不起作用甚至有害 —— 测的是 DAG 先验（见下文），应 `--sources` 限定真人源 |",
+                  "+| 真人已超额的格子（北美、25–44、本科以上） | 无能为力 —— 残差只能填不能减（见\"校准是单向的\"） |",
+                  "+",
+                  "+一句话概括交换条件：**合成行买到的是边缘分布上的人口学正确，付出的是联合结构上的",
+                  "+先验虚构。** 另外一个边界：60/40 的配比是 `build_coreset.py:27` 写死的常数，仓库",
+                  "+文档只记录了机制（残差校准）和效果（`audit.json` 的 target vs achieved），",
+                  "+\"为什么恰好是 40 万\"没有留档。",
+                  "+",
+                  " #### 这种\"代表\"只有 4 个维度，且只在边缘分布上成立",
+                  " ",
+                  " 硬校准只覆盖 `age_bracket`、`region`、`gender_identity` 和 `urbanicity`，此外再无其他。"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_019NM95Nv8J99MaYfP9DbfCz",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md",
+            "oldString": "因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\n恰恰是任何源自网络的语料都触及不到的部分。",
+            "newString": "因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\n恰恰是任何源自网络的语料都触及不到的部分。\n\n#### 为什么必须生成，以及什么时候起作用\n\n缺口无法靠重加权真人行解决：缺失的格子里没有数据可以放大 —— 5–12 岁全池只有\n11 条真人行，怎么加权也造不出 13% 的全球占比。凡是真人源为零或近零的人群，只能\n生成。所以这 40 万行不是又一份独立样本，而是一块形状恰好等于残差的补丁。\n\n各类使用场景下它分别扮演什么角色：\n\n| 场景 | 合成行的作用 |\n|---|---|\n| 按单个校准维度（年龄 / region / 性别 / 城乡）分组读结论 | 核心作用 —— 把边缘构成拉到大致正确，聚合结果不再只代表英语世界的成年网民 |\n| 目标人群在真人源中为零或近零：未成年、全球南方农村、41% 小学及以下学历 | 唯一覆盖来源 —— 针对这些人群的仿真跑的必然全是合成行 |\n| 需要全维度填充的 persona | 合成行 1,290 维全部非空（真人行大量 null，urbanicity 只有三分之一有值），适合处处要有值的 probe / confounder 设计 |\n| 跨维相关性问题（\"价格敏感的农村用户是否评分更低\"） | 不起作用甚至有害 —— 测的是 DAG 先验（见下文），应 `--sources` 限定真人源 |\n| 真人已超额的格子（北美、25–44、本科以上） | 无能为力 —— 残差只能填不能减（见\"校准是单向的\"） |\n\n一句话概括交换条件：**合成行买到的是边缘分布上的人口学正确，付出的是联合结构上的\n先验虚构。** 另外一个边界：60/40 的配比是 `build_coreset.py:27` 写死的常数，仓库\n文档只记录了机制（残差校准）和效果（`audit.json` 的 target vs achieved），\n\"为什么恰好是 40 万\"没有留档。",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 572,
+                "oldLines": 6,
+                "newStart": 572,
+                "newLines": 27,
+                "lines": [
+                  " 因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——",
+                  " 恰恰是任何源自网络的语料都触及不到的部分。",
+                  " ",
+                  "+#### 为什么必须生成，以及什么时候起作用",
+                  "+",
+                  "+缺口无法靠重加权真人行解决：缺失的格子里没有数据可以放大 —— 5–12 岁全池只有",
+                  "+11 条真人行，怎么加权也造不出 13% 的全球占比。凡是真人源为零或近零的人群，只能",
+                  "+生成。所以这 40 万行不是又一份独立样本，而是一块形状恰好等于残差的补丁。",
+                  "+",
+                  "+各类使用场景下它分别扮演什么角色：",
+                  "+",
+                  "+| 场景 | 合成行的作用 |",
+                  "+|---|---|",
+                  "+| 按单个校准维度（年龄 / region / 性别 / 城乡）分组读结论 | 核心作用 —— 把边缘构成拉到大致正确，聚合结果不再只代表英语世界的成年网民 |",
+                  "+| 目标人群在真人源中为零或近零：未成年、全球南方农村、41% 小学及以下学历 | 唯一覆盖来源 —— 针对这些人群的仿真跑的必然全是合成行 |",
+                  "+| 需要全维度填充的 persona | 合成行 1,290 维全部非空（真人行大量 null，urbanicity 只有三分之一有值），适合处处要有值的 probe / confounder 设计 |",
+                  "+| 跨维相关性问题（\"价格敏感的农村用户是否评分更低\"） | 不起作用甚至有害 —— 测的是 DAG 先验（见下文），应 `--sources` 限定真人源 |",
+                  "+| 真人已超额的格子（北美、25–44、本科以上） | 无能为力 —— 残差只能填不能减（见\"校准是单向的\"） |",
+                  "+",
+                  "+一句话概括交换条件：**合成行买到的是边缘分布上的人口学正确，付出的是联合结构上的",
+                  "+先验虚构。** 另外一个边界：60/40 的配比是 `build_coreset.py:27` 写死的常数，仓库",
+                  "+文档只记录了机制（残差校准）和效果（`audit.json` 的 target vs achieved），",
+                  "+\"为什么恰好是 40 万\"没有留档。",
+                  "+",
+                  " #### 这种\"代表\"只有 4 个维度，且只在边缘分布上成立",
+                  " ",
+                  " 硬校准只覆盖 `age_bracket`、`region`、`gender_identity` 和 `urbanicity`，此外再无其他。"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_019NM95Nv8J99MaYfP9DbfCz",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\zh\\contrib\\sim-internal.md",
+          "old_string": "因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\n恰恰是任何源自网络的语料都触及不到的部分。",
+          "new_string": "因此那 40 万合成行承载的是全世界非西方、非在线、未成年、农村、低正规教育的多数人口 ——\n恰恰是任何源自网络的语料都触及不到的部分。\n\n#### 为什么必须生成，以及什么时候起作用\n\n缺口无法靠重加权真人行解决：缺失的格子里没有数据可以放大 —— 5–12 岁全池只有\n11 条真人行，怎么加权也造不出 13% 的全球占比。凡是真人源为零或近零的人群，只能\n生成。所以这 40 万行不是又一份独立样本，而是一块形状恰好等于残差的补丁。\n\n各类使用场景下它分别扮演什么角色：\n\n| 场景 | 合成行的作用 |\n|---|---|\n| 按单个校准维度（年龄 / region / 性别 / 城乡）分组读结论 | 核心作用 —— 把边缘构成拉到大致正确，聚合结果不再只代表英语世界的成年网民 |\n| 目标人群在真人源中为零或近零：未成年、全球南方农村、41% 小学及以下学历 | 唯一覆盖来源 —— 针对这些人群的仿真跑的必然全是合成行 |\n| 需要全维度填充的 persona | 合成行 1,290 维全部非空（真人行大量 null，urbanicity 只有三分之一有值），适合处处要有值的 probe / confounder 设计 |\n| 跨维相关性问题（\"价格敏感的农村用户是否评分更低\"） | 不起作用甚至有害 —— 测的是 DAG 先验（见下文），应 `--sources` 限定真人源 |\n| 真人已超额的格子（北美、25–44、本科以上） | 无能为力 —— 残差只能填不能减（见\"校准是单向的\"） |\n\n一句话概括交换条件：**合成行买到的是边缘分布上的人口学正确，付出的是联合结构上的\n先验虚构。** 另外一个边界：60/40 的配比是 `build_coreset.py:27` 写死的常数，仓库\n文档只记录了机制（残差校准）和效果（`audit.json` 的 target vs achieved），\n\"为什么恰好是 40 万\"没有留档。"
+        }
+      }
+    },
+    {
+      "step_id": 377,
+      "timestamp": "2026-08-10T14:08:48.618Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Edit toolu_01PnCQUpZq1tLzKuME9HchpQ",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01PnCQUpZq1tLzKuME9HchpQ",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md",
+            "old_string": "The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.",
+            "new_string": "The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.\n\n#### Why generation is necessary, and when the block earns its keep\n\nThe gap cannot be closed by reweighting human rows: the missing cells hold no data to\namplify — the whole pool has 11 human rows aged 5–12, and no weighting scheme turns that\ninto a 13% global share. Any group the human sources cover at or near zero can only be\ngenerated. The 400k are therefore not another independent sample but a patch shaped\nexactly like the residual.\n\nWhat the block does across usage scenarios:\n\n| Scenario | Role of the synthetic block |\n|---|---|\n| Reading conclusions grouped by a single calibrated dimension (age / region / gender / urbanicity) | Its core job — pulls the marginal composition roughly right, so aggregates no longer represent only adult Anglophone internet users |\n| Target group at or near zero in the human sources: minors, rural Global South, the 41% at or below primary education | The only coverage there is — simulations aimed at these groups necessarily run entirely on synthetic rows |\n| Personas needing every dimension filled | Synthetic rows have all 1,290 dims non-null (human rows are heavily null; urbanicity is known for only a third), suiting probe / confounder designs that need values everywhere |\n| Cross-dimension correlation questions (\"do cost-sensitive rural users rate this lower?\") | No help, possibly harm — it measures DAG priors (below); restrict with `--sources` to human pools |\n| Cells the humans already overshoot (North America, 25–44, bachelor's-and-above) | Powerless — residuals fill, never trim (see \"Calibration is one-directional\") |\n\nThe trade in one sentence: **the synthetic block buys demographic correctness in the\nmarginals at the price of prior-driven fiction in the joint structure.** One more\nboundary: the 60/40 split is a hard-coded constant (`build_coreset.py:27`); the repo\ndocuments the mechanism (residual calibration) and the effect (`audit.json` target vs\nachieved), but no rationale for why exactly 400k is on record."
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01PnCQUpZq1tLzKuME9HchpQ",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\Simulation\\\\data\\\\MatrAIx-Persona-8B\\\\docs\\\\contrib\\\\sim-internal.md\", \"oldString\": \"The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.\", \"newString\": \"The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.\\n\\n#### Why generation is necessary, and when the block earns its keep\\n\\nThe gap cannot be closed by reweighting human rows: the missing cells hold no data to\\namplify — the whole pool has 11 human rows aged 5–12, and no weighting scheme turns that\\ninto a 13% global share. Any group the human sources cover at or near zero can only be\\ngenerated. The 400k are therefore not another independent sample but a patch shaped\\nexactly like the residual.\\n\\nWhat the block does across usage scenarios:\\n\\n| Scenario | Role of the synthetic block |\\n|---|---|\\n| Reading conclusions grouped by a single calibrated dimension (age / region / gender / urbanicity) | Its core job — pulls the marginal composition roughly right, so aggregates no longer represent only adult Anglophone internet users |\\n| Target group at or near zero in the human sources: minors, rural Global South, the 41% at or below primary education | The only coverage there is — simulations aimed at these groups necessarily run entirely on synthetic rows |\\n| Personas needing every dimension filled | Synthetic rows have all 1,290 dims non-null (human rows are heavily null; urbanicity is known for only a third), suiting probe / confounder designs that need values everywhere |\\n| Cross-dimension correlation questions (\\\"do cost-sensitive rural users rate this lower?\\\") | No help, possibly harm — it measures DAG priors (below); restrict with `--sources` to human pools |\\n| Cells the humans already overshoot (North America, 25–44, bachelor's-and-above) | Powerless — residuals fill, never trim (see \\\"Calibration is one-directional\\\") |\\n\\nThe trade in one sentence: **the synthetic block buys demographic correctness in the\\nmarginals at the price of prior-driven fiction in the joint structure.** One more\\nboundary: the 60/40 split is a hard-coded constant (`build_coreset.py:27`); the repo\\ndocuments the mechanism (residual calibration) and the effect (`audit.json` target vs\\nachieved), but no rationale for why exactly 400k is on record.\", \"originalFile\": null, \"structuredPatch\": [{\"oldStart\": 601, \"oldLines\": 6, \"newStart\": 601, \"newLines\": 30, \"lines\": [\" The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\", \" low-formal-education majority of the world — exactly the part no web-derived corpus reaches.\", \" \", \"+#### Why generation is necessary, and when the block earns its keep\", \"+\", \"+The gap cannot be closed by reweighting human rows: the missing cells hold no data to\", \"+amplify — the whole pool has 11 human rows aged 5–12, and no weighting scheme turns that\", \"+into a 13% global share. Any group the human sources cover at or near zero can only be\", \"+generated. The 400k are therefore not another independent sample but a patch shaped\", \"+exactly like the residual.\", \"+\", \"+What the block does across usage scenarios:\", \"+\", \"+| Scenario | Role of the synthetic block |\", \"+|---|---|\", \"+| Reading conclusions grouped by a single calibrated dimension (age / region / gender / urbanicity) | Its core job — pulls the marginal composition roughly right, so aggregates no longer represent only adult Anglophone internet users |\", \"+| Target group at or near zero in the human sources: minors, rural Global South, the 41% at or below primary education | The only coverage there is — simulations aimed at these groups necessarily run entirely on synthetic rows |\", \"+| Personas needing every dimension filled | Synthetic rows have all 1,290 dims non-null (human rows are heavily null; urbanicity is known for only a third), suiting probe / confounder designs that need values everywhere |\", \"+| Cross-dimension correlation questions (\\\"do cost-sensitive rural users rate this lower?\\\") | No help, possibly harm — it measures DAG priors (below); restrict with `--sources` to human pools |\", \"+| Cells the humans already overshoot (North America, 25–44, bachelor's-and-above) | Powerless — residuals fill, never trim (see \\\"Calibration is one-directional\\\") |\", \"+\", \"+The trade in one sentence: **the synthetic block buys demographic correctness in the\", \"+marginals at the price of prior-driven fiction in the joint structure.** One more\", \"+boundary: the 60/40 split is a hard-coded constant (`build_coreset.py:27`); the repo\", \"+documents the mechanism (residual calibration) and the effect (`audit.json` target vs\", \"+achieved), but no rationale for why exactly 400k is on record.\", \"+\", \" #### The representation is 4-dimensional and marginal only\", \" \", \" Hard calibration covers `age_bracket`, `region`, `gender_identity`, and `urbanicity` —\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 280357,
+        "completion_tokens": 3642,
+        "cached_tokens": 280355,
+        "extra": {
+          "cache_creation_input_tokens": 11,
+          "cache_read_input_tokens": 280355,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 11,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 3642,
+              "cache_read_input_tokens": 280355,
+              "cache_creation_input_tokens": 11,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 11
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md",
+            "oldString": "The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.",
+            "newString": "The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.\n\n#### Why generation is necessary, and when the block earns its keep\n\nThe gap cannot be closed by reweighting human rows: the missing cells hold no data to\namplify — the whole pool has 11 human rows aged 5–12, and no weighting scheme turns that\ninto a 13% global share. Any group the human sources cover at or near zero can only be\ngenerated. The 400k are therefore not another independent sample but a patch shaped\nexactly like the residual.\n\nWhat the block does across usage scenarios:\n\n| Scenario | Role of the synthetic block |\n|---|---|\n| Reading conclusions grouped by a single calibrated dimension (age / region / gender / urbanicity) | Its core job — pulls the marginal composition roughly right, so aggregates no longer represent only adult Anglophone internet users |\n| Target group at or near zero in the human sources: minors, rural Global South, the 41% at or below primary education | The only coverage there is — simulations aimed at these groups necessarily run entirely on synthetic rows |\n| Personas needing every dimension filled | Synthetic rows have all 1,290 dims non-null (human rows are heavily null; urbanicity is known for only a third), suiting probe / confounder designs that need values everywhere |\n| Cross-dimension correlation questions (\"do cost-sensitive rural users rate this lower?\") | No help, possibly harm — it measures DAG priors (below); restrict with `--sources` to human pools |\n| Cells the humans already overshoot (North America, 25–44, bachelor's-and-above) | Powerless — residuals fill, never trim (see \"Calibration is one-directional\") |\n\nThe trade in one sentence: **the synthetic block buys demographic correctness in the\nmarginals at the price of prior-driven fiction in the joint structure.** One more\nboundary: the 60/40 split is a hard-coded constant (`build_coreset.py:27`); the repo\ndocuments the mechanism (residual calibration) and the effect (`audit.json` target vs\nachieved), but no rationale for why exactly 400k is on record.",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 601,
+                "oldLines": 6,
+                "newStart": 601,
+                "newLines": 30,
+                "lines": [
+                  " The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,",
+                  " low-formal-education majority of the world — exactly the part no web-derived corpus reaches.",
+                  " ",
+                  "+#### Why generation is necessary, and when the block earns its keep",
+                  "+",
+                  "+The gap cannot be closed by reweighting human rows: the missing cells hold no data to",
+                  "+amplify — the whole pool has 11 human rows aged 5–12, and no weighting scheme turns that",
+                  "+into a 13% global share. Any group the human sources cover at or near zero can only be",
+                  "+generated. The 400k are therefore not another independent sample but a patch shaped",
+                  "+exactly like the residual.",
+                  "+",
+                  "+What the block does across usage scenarios:",
+                  "+",
+                  "+| Scenario | Role of the synthetic block |",
+                  "+|---|---|",
+                  "+| Reading conclusions grouped by a single calibrated dimension (age / region / gender / urbanicity) | Its core job — pulls the marginal composition roughly right, so aggregates no longer represent only adult Anglophone internet users |",
+                  "+| Target group at or near zero in the human sources: minors, rural Global South, the 41% at or below primary education | The only coverage there is — simulations aimed at these groups necessarily run entirely on synthetic rows |",
+                  "+| Personas needing every dimension filled | Synthetic rows have all 1,290 dims non-null (human rows are heavily null; urbanicity is known for only a third), suiting probe / confounder designs that need values everywhere |",
+                  "+| Cross-dimension correlation questions (\"do cost-sensitive rural users rate this lower?\") | No help, possibly harm — it measures DAG priors (below); restrict with `--sources` to human pools |",
+                  "+| Cells the humans already overshoot (North America, 25–44, bachelor's-and-above) | Powerless — residuals fill, never trim (see \"Calibration is one-directional\") |",
+                  "+",
+                  "+The trade in one sentence: **the synthetic block buys demographic correctness in the",
+                  "+marginals at the price of prior-driven fiction in the joint structure.** One more",
+                  "+boundary: the 60/40 split is a hard-coded constant (`build_coreset.py:27`); the repo",
+                  "+documents the mechanism (residual calibration) and the effect (`audit.json` target vs",
+                  "+achieved), but no rationale for why exactly 400k is on record.",
+                  "+",
+                  " #### The representation is 4-dimensional and marginal only",
+                  " ",
+                  " Hard calibration covers `age_bracket`, `region`, `gender_identity`, and `urbanicity` —"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01PnCQUpZq1tLzKuME9HchpQ",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md",
+            "oldString": "The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.",
+            "newString": "The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.\n\n#### Why generation is necessary, and when the block earns its keep\n\nThe gap cannot be closed by reweighting human rows: the missing cells hold no data to\namplify — the whole pool has 11 human rows aged 5–12, and no weighting scheme turns that\ninto a 13% global share. Any group the human sources cover at or near zero can only be\ngenerated. The 400k are therefore not another independent sample but a patch shaped\nexactly like the residual.\n\nWhat the block does across usage scenarios:\n\n| Scenario | Role of the synthetic block |\n|---|---|\n| Reading conclusions grouped by a single calibrated dimension (age / region / gender / urbanicity) | Its core job — pulls the marginal composition roughly right, so aggregates no longer represent only adult Anglophone internet users |\n| Target group at or near zero in the human sources: minors, rural Global South, the 41% at or below primary education | The only coverage there is — simulations aimed at these groups necessarily run entirely on synthetic rows |\n| Personas needing every dimension filled | Synthetic rows have all 1,290 dims non-null (human rows are heavily null; urbanicity is known for only a third), suiting probe / confounder designs that need values everywhere |\n| Cross-dimension correlation questions (\"do cost-sensitive rural users rate this lower?\") | No help, possibly harm — it measures DAG priors (below); restrict with `--sources` to human pools |\n| Cells the humans already overshoot (North America, 25–44, bachelor's-and-above) | Powerless — residuals fill, never trim (see \"Calibration is one-directional\") |\n\nThe trade in one sentence: **the synthetic block buys demographic correctness in the\nmarginals at the price of prior-driven fiction in the joint structure.** One more\nboundary: the 60/40 split is a hard-coded constant (`build_coreset.py:27`); the repo\ndocuments the mechanism (residual calibration) and the effect (`audit.json` target vs\nachieved), but no rationale for why exactly 400k is on record.",
+            "originalFile": null,
+            "structuredPatch": [
+              {
+                "oldStart": 601,
+                "oldLines": 6,
+                "newStart": 601,
+                "newLines": 30,
+                "lines": [
+                  " The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,",
+                  " low-formal-education majority of the world — exactly the part no web-derived corpus reaches.",
+                  " ",
+                  "+#### Why generation is necessary, and when the block earns its keep",
+                  "+",
+                  "+The gap cannot be closed by reweighting human rows: the missing cells hold no data to",
+                  "+amplify — the whole pool has 11 human rows aged 5–12, and no weighting scheme turns that",
+                  "+into a 13% global share. Any group the human sources cover at or near zero can only be",
+                  "+generated. The 400k are therefore not another independent sample but a patch shaped",
+                  "+exactly like the residual.",
+                  "+",
+                  "+What the block does across usage scenarios:",
+                  "+",
+                  "+| Scenario | Role of the synthetic block |",
+                  "+|---|---|",
+                  "+| Reading conclusions grouped by a single calibrated dimension (age / region / gender / urbanicity) | Its core job — pulls the marginal composition roughly right, so aggregates no longer represent only adult Anglophone internet users |",
+                  "+| Target group at or near zero in the human sources: minors, rural Global South, the 41% at or below primary education | The only coverage there is — simulations aimed at these groups necessarily run entirely on synthetic rows |",
+                  "+| Personas needing every dimension filled | Synthetic rows have all 1,290 dims non-null (human rows are heavily null; urbanicity is known for only a third), suiting probe / confounder designs that need values everywhere |",
+                  "+| Cross-dimension correlation questions (\"do cost-sensitive rural users rate this lower?\") | No help, possibly harm — it measures DAG priors (below); restrict with `--sources` to human pools |",
+                  "+| Cells the humans already overshoot (North America, 25–44, bachelor's-and-above) | Powerless — residuals fill, never trim (see \"Calibration is one-directional\") |",
+                  "+",
+                  "+The trade in one sentence: **the synthetic block buys demographic correctness in the",
+                  "+marginals at the price of prior-driven fiction in the joint structure.** One more",
+                  "+boundary: the 60/40 split is a hard-coded constant (`build_coreset.py:27`); the repo",
+                  "+documents the mechanism (residual calibration) and the effect (`audit.json` target vs",
+                  "+achieved), but no rationale for why exactly 400k is on record.",
+                  "+",
+                  " #### The representation is 4-dimensional and marginal only",
+                  " ",
+                  " Hard calibration covers `age_bracket`, `region`, `gender_identity`, and `urbanicity` —"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01PnCQUpZq1tLzKuME9HchpQ",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B\\docs\\contrib\\sim-internal.md",
+          "old_string": "The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.",
+          "new_string": "The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,\nlow-formal-education majority of the world — exactly the part no web-derived corpus reaches.\n\n#### Why generation is necessary, and when the block earns its keep\n\nThe gap cannot be closed by reweighting human rows: the missing cells hold no data to\namplify — the whole pool has 11 human rows aged 5–12, and no weighting scheme turns that\ninto a 13% global share. Any group the human sources cover at or near zero can only be\ngenerated. The 400k are therefore not another independent sample but a patch shaped\nexactly like the residual.\n\nWhat the block does across usage scenarios:\n\n| Scenario | Role of the synthetic block |\n|---|---|\n| Reading conclusions grouped by a single calibrated dimension (age / region / gender / urbanicity) | Its core job — pulls the marginal composition roughly right, so aggregates no longer represent only adult Anglophone internet users |\n| Target group at or near zero in the human sources: minors, rural Global South, the 41% at or below primary education | The only coverage there is — simulations aimed at these groups necessarily run entirely on synthetic rows |\n| Personas needing every dimension filled | Synthetic rows have all 1,290 dims non-null (human rows are heavily null; urbanicity is known for only a third), suiting probe / confounder designs that need values everywhere |\n| Cross-dimension correlation questions (\"do cost-sensitive rural users rate this lower?\") | No help, possibly harm — it measures DAG priors (below); restrict with `--sources` to human pools |\n| Cells the humans already overshoot (North America, 25–44, bachelor's-and-above) | Powerless — residuals fill, never trim (see \"Calibration is one-directional\") |\n\nThe trade in one sentence: **the synthetic block buys demographic correctness in the\nmarginals at the price of prior-driven fiction in the joint structure.** One more\nboundary: the 60/40 split is a hard-coded constant (`build_coreset.py:27`); the repo\ndocuments the mechanism (residual calibration) and the effect (`audit.json` target vs\nachieved), but no rationale for why exactly 400k is on record."
+        }
+      }
+    },
+    {
+      "step_id": 378,
+      "timestamp": "2026-08-10T14:08:51.735Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 280368,
+        "completion_tokens": 172,
+        "cached_tokens": 280366,
+        "extra": {
+          "cache_creation_input_tokens": 3845,
+          "cache_read_input_tokens": 280366,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3845,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 172,
+              "cache_read_input_tokens": 280366,
+              "cache_creation_input_tokens": 3845,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3845
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 379,
+      "timestamp": "2026-08-10T14:08:52.661Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "Executed Bash toolu_01BcXD9MNW3Z2Xxs9bYRCrDj",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01BcXD9MNW3Z2Xxs9bYRCrDj",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "grep -n \"^#### \\|^### \\|^## \" docs/contrib/zh/contrib/sim-internal.md | sed -n '/## 8/,/## 9/p'",
+            "description": "Verify §8 hierarchy after insertion"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01BcXD9MNW3Z2Xxs9bYRCrDj",
+            "content": "493:## 8. persona 池代表什么人群\n499:### 真人源是谁、覆盖了谁\n552:### 合成部分是残差，不是独立采样\n575:#### 为什么必须生成，以及什么时候起作用\n596:#### 这种\"代表\"只有 4 个维度，且只在边缘分布上成立\n605:#### 而这套条件结构大部分是人写的，不是估计出来的\n631:#### 校准是单向的\n637:#### 读结果时这意味着什么\n651:### 这 1,290 个维度本身是怎么来的\n677:### 四种任务类型各消费了源数据的哪些部分\n728:## 9. 可复现性\n\n[stdout]\n493:## 8. persona 池代表什么人群\n499:### 真人源是谁、覆盖了谁\n552:### 合成部分是残差，不是独立采样\n575:#### 为什么必须生成，以及什么时候起作用\n596:#### 这种\"代表\"只有 4 个维度，且只在边缘分布上成立\n605:#### 而这套条件结构大部分是人写的，不是估计出来的\n631:#### 校准是单向的\n637:#### 读结果时这意味着什么\n651:### 这 1,290 个维度本身是怎么来的\n677:### 四种任务类型各消费了源数据的哪些部分\n728:## 9. 可复现性\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 280368,
+        "completion_tokens": 172,
+        "cached_tokens": 280366,
+        "extra": {
+          "cache_creation_input_tokens": 3845,
+          "cache_read_input_tokens": 280366,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3845,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 172,
+              "cache_read_input_tokens": 280366,
+              "cache_creation_input_tokens": 3845,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3845
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "493:## 8. persona 池代表什么人群\n499:### 真人源是谁、覆盖了谁\n552:### 合成部分是残差，不是独立采样\n575:#### 为什么必须生成，以及什么时候起作用\n596:#### 这种\"代表\"只有 4 个维度，且只在边缘分布上成立\n605:#### 而这套条件结构大部分是人写的，不是估计出来的\n631:#### 校准是单向的\n637:#### 读结果时这意味着什么\n651:### 这 1,290 个维度本身是怎么来的\n677:### 四种任务类型各消费了源数据的哪些部分\n728:## 9. 可复现性",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01BcXD9MNW3Z2Xxs9bYRCrDj",
+            "type": "tool_result",
+            "content": "493:## 8. persona 池代表什么人群\n499:### 真人源是谁、覆盖了谁\n552:### 合成部分是残差，不是独立采样\n575:#### 为什么必须生成，以及什么时候起作用\n596:#### 这种\"代表\"只有 4 个维度，且只在边缘分布上成立\n605:#### 而这套条件结构大部分是人写的，不是估计出来的\n631:#### 校准是单向的\n637:#### 读结果时这意味着什么\n651:### 这 1,290 个维度本身是怎么来的\n677:### 四种任务类型各消费了源数据的哪些部分\n728:## 9. 可复现性",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "493:## 8. persona 池代表什么人群\n499:### 真人源是谁、覆盖了谁\n552:### 合成部分是残差，不是独立采样\n575:#### 为什么必须生成，以及什么时候起作用\n596:#### 这种\"代表\"只有 4 个维度，且只在边缘分布上成立\n605:#### 而这套条件结构大部分是人写的，不是估计出来的\n631:#### 校准是单向的\n637:#### 读结果时这意味着什么\n651:### 这 1,290 个维度本身是怎么来的\n677:### 四种任务类型各消费了源数据的哪些部分\n728:## 9. 可复现性",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01BcXD9MNW3Z2Xxs9bYRCrDj",
+            "type": "tool_result",
+            "content": "493:## 8. persona 池代表什么人群\n499:### 真人源是谁、覆盖了谁\n552:### 合成部分是残差，不是独立采样\n575:#### 为什么必须生成，以及什么时候起作用\n596:#### 这种\"代表\"只有 4 个维度，且只在边缘分布上成立\n605:#### 而这套条件结构大部分是人写的，不是估计出来的\n631:#### 校准是单向的\n637:#### 读结果时这意味着什么\n651:### 这 1,290 个维度本身是怎么来的\n677:### 四种任务类型各消费了源数据的哪些部分\n728:## 9. 可复现性",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "grep -n \"^#### \\|^### \\|^## \" docs/contrib/zh/contrib/sim-internal.md | sed -n '/## 8/,/## 9/p'",
+          "description": "Verify §8 hierarchy after insertion"
+        }
+      }
+    },
+    {
+      "step_id": 380,
+      "timestamp": "2026-08-10T14:09:19.448Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "已写入中英两版，作为\"合成部分是残差\"下的第一个四级小节：\n\n- 中文版：`#### 为什么必须生成，以及什么时候起作用`（575 行）\n- 英文版：`#### Why generation is necessary, and when the block earns its keep`\n\n位置在该节结论段（\"因此那 40 万合成行承载的是…\"）之后、\"这种'代表'只有 4 个维度\"之前——先讲完残差机制和它承载谁，紧接着回答\"为什么非生成不可、什么时候有用\"，再进入代表性的限定条件，叙述顺序是自然的。\n\n内容三部分，只写了文档尚未覆盖的：\n\n1. **为什么必须生成**：重加权走不通的论证——缺失格子里没有数据可放大（5–12 岁全池仅 11 条真人行，加权造不出 13% 全球占比），真人源为零或近零的人群只能生成；40 万行是\"形状恰好等于残差的补丁\"而非独立样本。\n2. **场景 × 作用表**：五行——单校准维度分组（核心作用）、真人源为零的人群（唯一覆盖）、需全维度填充的 probe/confounder 设计（合成行 1,290 维全非空）、跨维相关（不起作用甚至有害，回指下文 DAG 先验小节）、真人超额格子（无能为力，回指\"校准是单向的\"）。\n3. **交换条件与边界**：一句话总结\"买到边缘分布上的人口学正确，付出联合结构上的先验虚构\"；并如实记录 60/40 配比是 `build_coreset.py:27` 的硬编码常数，\"为什么恰好 40 万\"在仓库中没有留档。\n\n与既有小节的重叠做了最小化处理：表中涉及已有内容的两行用\"见下文\"/\"见'校准是单向的'\"交叉引用，不重复论述。",
+      "metrics": {
+        "prompt_tokens": 284213,
+        "completion_tokens": 640,
+        "cached_tokens": 284211,
+        "extra": {
+          "cache_creation_input_tokens": 400,
+          "cache_read_input_tokens": 284211,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 400,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 640,
+              "cache_read_input_tokens": 284211,
+              "cache_creation_input_tokens": 400,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 400
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 48293674,
-    "total_completion_tokens": 355240,
-    "total_cached_tokens": 48293027,
-    "total_steps": 372,
+    "total_prompt_tokens": 50260051,
+    "total_completion_tokens": 370792,
+    "total_cached_tokens": 50259390,
+    "total_steps": 380,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 1342926,
-      "total_cache_read_input_tokens": 48293027
+      "total_cache_creation_input_tokens": 1351060,
+      "total_cache_read_input_tokens": 50259390
     }
   }
 }

@@ -601,6 +601,30 @@ from Stack Overflow and Wikipedia by construction.
 The synthetic 400k therefore carries the non-Western, non-online, under-18, rural,
 low-formal-education majority of the world — exactly the part no web-derived corpus reaches.
 
+#### Why generation is necessary, and when the block earns its keep
+
+The gap cannot be closed by reweighting human rows: the missing cells hold no data to
+amplify — the whole pool has 11 human rows aged 5–12, and no weighting scheme turns that
+into a 13% global share. Any group the human sources cover at or near zero can only be
+generated. The 400k are therefore not another independent sample but a patch shaped
+exactly like the residual.
+
+What the block does across usage scenarios:
+
+| Scenario | Role of the synthetic block |
+|---|---|
+| Reading conclusions grouped by a single calibrated dimension (age / region / gender / urbanicity) | Its core job — pulls the marginal composition roughly right, so aggregates no longer represent only adult Anglophone internet users |
+| Target group at or near zero in the human sources: minors, rural Global South, the 41% at or below primary education | The only coverage there is — simulations aimed at these groups necessarily run entirely on synthetic rows |
+| Personas needing every dimension filled | Synthetic rows have all 1,290 dims non-null (human rows are heavily null; urbanicity is known for only a third), suiting probe / confounder designs that need values everywhere |
+| Cross-dimension correlation questions ("do cost-sensitive rural users rate this lower?") | No help, possibly harm — it measures DAG priors (below); restrict with `--sources` to human pools |
+| Cells the humans already overshoot (North America, 25–44, bachelor's-and-above) | Powerless — residuals fill, never trim (see "Calibration is one-directional") |
+
+The trade in one sentence: **the synthetic block buys demographic correctness in the
+marginals at the price of prior-driven fiction in the joint structure.** One more
+boundary: the 60/40 split is a hard-coded constant (`build_coreset.py:27`); the repo
+documents the mechanism (residual calibration) and the effect (`audit.json` target vs
+achieved), but no rationale for why exactly 400k is on record.
+
 #### The representation is 4-dimensional and marginal only
 
 Hard calibration covers `age_bracket`, `region`, `gender_identity`, and `urbanicity` —
