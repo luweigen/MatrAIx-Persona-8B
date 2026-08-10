@@ -8225,19 +8225,118 @@
         "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 106,
+      "timestamp": "2026-08-10T19:31:46.644Z",
+      "source": "user",
+      "message": "那这种说法就是准确的：10B合成记录，抽取(8.4B-人类数据229万去重保留数)约等于8.2B，8.2B里面再抽40万，加上人类去重保留量里抽60万，最后40+60=100万",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 107,
+      "timestamp": "2026-08-10T19:31:55.869Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 126897,
+        "completion_tokens": 1009,
+        "cached_tokens": 126895,
+        "extra": {
+          "cache_creation_input_tokens": 84,
+          "cache_read_input_tokens": 126895,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 84,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1009,
+              "cache_read_input_tokens": 126895,
+              "cache_creation_input_tokens": 84,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 84
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 108,
+      "timestamp": "2026-08-10T19:32:04.687Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "几乎准确,只有一处数量级算错了:**8.4B − 229 万 ≈ 8.4B,不是 8.2B**。\n\n229 万 = 0.00229B。你大概把它当成了 0.229B(2.29 亿):\n\n```text\n8.4B − 2.29M = 8,400,000,000 − 2,290,000 ≈ 8.3977B ≈ 仍是 8.4B\n(若是 8.4B − 0.229B 才会得到 ≈ 8.17B ≈ 8.2B)\n```\n\n人类数据在 8.4B 里只占 0.03%,减掉它对总量几乎没有影响——这也正是上一问的由来:合成部分不是\"8.2B\",而是约 8.398B。\n\n另一个小的措辞精度:229 万是**去重的输入**(人类抽取产物总行数),去重后的保留数会略小于它,main 分支文档只给了公式 `合成保留数 = 8,400,000,000 − 人类去重保留数`,没有记录保留数的精确值。\n\n所以准确的说法是:\n\n> 10B 合成记录经质量过滤和去重后,用确定性抽签精确截断到 **8.4B − 人类去重保留数(约 229 万,故合成部分 ≈ 8.398B,仍约等于 8.4B)**,两者合并成 8.4B 的 Persona8B。1M coreset 从中分两场配额抽取:**人类保留行里定向抽 60 万**(五个小源全量 + Wiki 校准抽 32.3 万),**合成行里按残差配平抽 40 万**,60 + 40 = 100 万,种子固定可复现。",
+      "metrics": {
+        "prompt_tokens": 126897,
+        "completion_tokens": 1009,
+        "cached_tokens": 126895,
+        "extra": {
+          "cache_creation_input_tokens": 84,
+          "cache_read_input_tokens": 126895,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 84,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1009,
+              "cache_read_input_tokens": 126895,
+              "cache_creation_input_tokens": 84,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 84
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 8318711,
-    "total_completion_tokens": 130745,
-    "total_cached_tokens": 8318531,
-    "total_steps": 105,
+    "total_prompt_tokens": 8572505,
+    "total_completion_tokens": 132763,
+    "total_cached_tokens": 8572321,
+    "total_steps": 108,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 261588,
-      "total_cache_read_input_tokens": 8318531
+      "total_cache_creation_input_tokens": 261756,
+      "total_cache_read_input_tokens": 8572321
     }
   }
 }
