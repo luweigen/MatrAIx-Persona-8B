@@ -496,19 +496,8 @@ persona 维度是从每个试次的 `persona_meta.json` → persona YAML 反查�
 人群规模运行的默认池是 Persona 1M coreset，它由 **60 万源自真人的行 + 40 万 Full-DAG 合成行**
 组成（`persona/post_process/coreset_1m/build_coreset.py:28`）。这两半的含义不一样。
 
-### 合成部分是残差，不是独立采样
+### 真人源是谁、覆盖了谁
 
-它的目标分布**不是**全局目标分布。`residual_targets()`（`build_coreset.py:177`）
-对每个维度 `d` 和取值 `v` 计算：
-
-```
-r_dv = p_dv · (H_d + 400,000) − h_dv
-```
-
-—— 也就是真人行相对全局目标留下的缺口。数据卡片给了一个反直觉的例子：
-全局目标是 60/40，但合成目标算出来是 47.5/52.5，正因为真人部分在 `A` 上已经超额了。
-
-所以"合成部分代表什么"这个问题，等价于"真人数据源漏掉了谁"。
 真人数据源是维基百科名人（323,438）、Amazon 评论者（97,915）、Stack Overflow 受访者（113,120）、
 GSS（63,532，仅美国）、PRISM（1,487）和一份 508 行的问卷 ——
 全部偏向成年、在线、英语世界与北半球富裕国家。对照 `coreset_1m/targets.json` 里的全球锚点：
@@ -559,6 +548,21 @@ truthy 声明计为主国籍。共出现 1,189 个取值，是因为 Wikidata �
 release 里唯一的"居住国"信号是 GSS 块（63,532 行，按构成全部为美国居民）。如何用
 这两者构造国家定向 cohort、以及让 `country` 成为一等维度需要改哪些代码，见
 `docs/contrib/zh/contrib/country-targeted-simulation.md`。
+
+### 合成部分是残差，不是独立采样
+
+它的目标分布**不是**全局目标分布。`residual_targets()`（`build_coreset.py:177`）
+对每个维度 `d` 和取值 `v` 计算：
+
+```
+r_dv = p_dv · (H_d + 400,000) − h_dv
+```
+
+—— 也就是真人行相对全局目标留下的缺口。数据卡片给了一个反直觉的例子：
+全局目标是 60/40，但合成目标算出来是 47.5/52.5，正因为真人部分在 `A` 上已经超额了。
+
+所以"合成部分代表什么"这个问题，等价于"真人数据源漏掉了谁" ——
+也就是上一小节表格里覆盖率低的那些人群。
 
 DAG 自身的生成先验还加了一个教育锚点
 （`metadata.persona8b_alignment.new_highest_education_prior`）：无正规教育 16.5% +

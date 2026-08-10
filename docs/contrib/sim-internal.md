@@ -518,20 +518,8 @@ population-scale runs is the Persona 1M coreset, which is **600,000 human-ground
 400,000 Full-DAG synthetic rows** (`persona/post_process/coreset_1m/build_coreset.py:28`).
 Those two halves mean different things.
 
-### The synthetic block is a residual, not an independent sample
+### Who the human sources are, and who they cover
 
-Its target distribution is **not** the global target. `residual_targets()`
-(`build_coreset.py:177`) computes, per dimension `d` and value `v`:
-
-```
-r_dv = p_dv · (H_d + 400,000) − h_dv
-```
-
-— the deficit the human-grounded rows leave against the global target. The dataset card
-works a case where the global target is 60/40 but the synthetic target comes out 47.5/52.5,
-precisely because the human component already overshot `A`.
-
-So "what does the synthetic block represent" reduces to "who do the human sources miss".
 The human sources are Wikipedia notable people (323,438), Amazon reviewers (97,915),
 Stack Overflow respondents (113,120), GSS (63,532, US-only), PRISM (1,487), and a
 508-row survey — adult, online, Anglophone- and Global-North-skewed throughout. Against
@@ -588,6 +576,22 @@ residence of a population; the GSS block (63,532 rows, US residents by construct
 the only country-of-residence signal in the release. How to build country-targeted
 cohorts from either — and what it would take to make `country` a first-class dimension —
 is analyzed in `docs/contrib/zh/contrib/country-targeted-simulation.md`.
+
+### The synthetic block is a residual, not an independent sample
+
+Its target distribution is **not** the global target. `residual_targets()`
+(`build_coreset.py:177`) computes, per dimension `d` and value `v`:
+
+```
+r_dv = p_dv · (H_d + 400,000) − h_dv
+```
+
+— the deficit the human-grounded rows leave against the global target. The dataset card
+works a case where the global target is 60/40 but the synthetic target comes out 47.5/52.5,
+precisely because the human component already overshot `A`.
+
+So "what does the synthetic block represent" reduces to "who do the human sources miss" —
+the low-coverage groups in the previous subsection's table.
 
 The DAG's own generation prior adds an education anchor
 (`metadata.persona8b_alignment.new_highest_education_prior`): 16.5% no formal schooling +
