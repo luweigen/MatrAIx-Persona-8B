@@ -693,6 +693,46 @@ artifacts (raw pool, adjudication records) are deliberately excluded from the re
 (`persona/curation/attribute_pool/OUTPUTS.md`), so the exact 9,935 → 1,290 reduction can
 only be reproduced by re-running the scripts, not verified from checked-in files.
 
+### What each task type actually consumes from the source data
+
+The four task types (`survey` / `chatbot` / `web` / `os-app`, §2's profile table) all
+draw on the same two data planes. What each source's raw data contributed **upstream**,
+at extraction time:
+
+| Source | Raw data | Information used | Becomes |
+|---|---|---|---|
+| wiki | Wikipedia bio prose + Wikidata claims | biographical statements (LLM extraction with evidence quotes); P21/P27/P569 → gender / region / age | identity, career, interest dims; quotes land in `grounding` |
+| amazon | per-reviewer review histories | review texts, LLM-inferred (`amazon_review_persona_inference_v1`, `prompt_variant` in `metadata_json`) | consumer preference / behavior dims |
+| stackoverflow | SO 2023 survey answers | tech stack, experience, education responses, crosswalked to schema values | `dev_*` / `prog_*` / `tool_*`, education dims |
+| gss | GSS survey responses (US) | demographics, religion, health, trust, socioeconomic answers (`metadata_json.observed`) | observed demographic / attitude dims |
+| prism | PRISM alignment survey | observed demographics | demographic dims |
+| real_human_survey | 355-row questionnaire | direct answers | dims |
+| synthetic | none (Full-DAG sample) | — | all dims from the DAG's conditionals |
+
+At **trial time** the funnel narrows sharply: only the decoded `dimensions` travel into
+the persona YAML (`materialize_cohort`, `persona_1m_pool.py:662`) and from there through
+§4's narrative pipeline. Three release columns never reach any surface — `descriptions`,
+`grounding`, and `metadata_json` are provenance/audit only (no reference to them exists
+under `packages/playground/` or `environment/agents/`). The `source` column is used for
+cohort filtering (`--sources`) and analytics cards but is not rendered into the prompt,
+and §4's `_EXCLUDE_PREFIXES` additionally drops source-dump dims (`nemotron_`, `wiki_`,
+…) from the narrative. Since `populated_attribute_count` varies by source, which pool a
+cohort draws from decides how much of the narrative is actually filled in.
+
+What each surface then does with those two planes:
+
+| Task type | Persona information consumed | Purpose | Task-side raw data | Purpose |
+|---|---|---|---|---|
+| survey | full dimension narrative → system prompt of one structured-output call | condition every questionnaire answer on identity | `input/questionnaire.yaml`, `input/context.md` | the questions; product/scenario context |
+| chatbot | narrative → user-simulator system prompt; rendered **again** for the post-hoc self-report | drive goals, tone, patience, vocabulary of the simulated user; then let the same identity grade the experience | `input/chatbot.yaml` / `protocol.md` (SUT sidecar), `input/self_report_schema.yaml` | configure the system under test; define the self-report contract |
+| web | narrative → agent identity channel (per §3's roster) | steer choices and browsing behavior during the task | `instruction.md` + target site, `input/self_report_schema.yaml` | the goal; outcome capture |
+| os-app | narrative → `_identity_prompt` / single channel | app-interaction behavior and the final decision | `instruction.md` + app environment, `input/self_report_schema.yaml` | the goal; outcome capture |
+
+Downstream of all four, the same persona dimensions are read once more by §7's
+aggregation — `groupByPersonaDimensions` cross-tabs and `reporting.json` directives —
+which is where source-derived identity turns into population-style findings, subject to
+every caveat above.
+
 ---
 
 ## 9. Reproducibility

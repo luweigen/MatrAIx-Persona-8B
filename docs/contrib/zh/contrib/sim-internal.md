@@ -653,6 +653,43 @@ schema "不应直接复制 DeepPersona、SCOPE、Nemotron 或任何单一数据�
 有意排除在仓库外（`persona/curation/attribute_pool/OUTPUTS.md`），所以
 9,935 → 1,290 的精确收敛过程只能靠重跑脚本复现，无法从已入库文件中核对。
 
+### 四种任务类型各消费了源数据的哪些部分
+
+四种任务类型（`survey` / `chatbot` / `web` / `os-app`，见第 2 节的 profile 表）
+吃的都是同样的两个数据面。各源的原始数据在**上游提取阶段**贡献了什么：
+
+| 源 | 原始数据 | 用到的信息 | 变成什么 |
+|---|---|---|---|
+| wiki | 维基百科传记正文 + Wikidata 声明 | 传记陈述（LLM 抽取，带证据引文）；P21/P27/P569 → 性别 / region / 年龄 | 身份、职业、兴趣维度；引文落入 `grounding` |
+| amazon | 每个评论者的评论历史 | 评论文本，LLM 推断（`amazon_review_persona_inference_v1`，`metadata_json` 里有 `prompt_variant`） | 消费偏好 / 行为维度 |
+| stackoverflow | SO 2023 调查答卷 | 技术栈、经验、教育等答案，crosswalk 到 schema 取值 | `dev_*` / `prog_*` / `tool_*`、教育维度 |
+| gss | GSS 调查答卷（美国） | 人口统计、宗教、健康、信任、社会经济答案（`metadata_json.observed`） | 观测到的人口统计 / 态度维度 |
+| prism | PRISM 对齐调查 | 观测到的人口统计 | 人口统计维度 |
+| real_human_survey | 355 行问卷 | 直接作答 | 维度 |
+| synthetic | 无（Full-DAG 采样） | — | 全部维度来自 DAG 条件结构 |
+
+到了**试次运行时**，漏斗急剧收窄：只有解码后的 `dimensions` 进入 persona YAML
+（`materialize_cohort`，`persona_1m_pool.py:662`），再经第 4 节的叙事流水线注入。
+release 的三列从不抵达任何 surface —— `descriptions`、`grounding`、`metadata_json`
+只作溯源/审计用（`packages/playground/` 和 `environment/agents/` 下没有任何引用）。
+`source` 列用于 cohort 过滤（`--sources`）和分析卡片，但不渲染进提示词；第 4 节的
+`_EXCLUDE_PREFIXES` 还会把源转储维度（`nemotron_`、`wiki_` 等）从叙事中剔除。
+由于 `populated_attribute_count` 因源而异，cohort 从哪个池抽取，直接决定叙事里
+实际填充了多少内容。
+
+各 surface 拿这两个数据面做什么：
+
+| 任务类型 | 消费的 persona 信息 | 目的 | 任务侧原始数据 | 目的 |
+|---|---|---|---|---|
+| survey | 完整维度叙事 → 单次结构化输出调用的 system prompt | 让每个问卷回答都以身份为条件 | `input/questionnaire.yaml`、`input/context.md` | 题目本身；产品/场景背景 |
+| chatbot | 叙事 → 用户模拟器 system prompt；事后自评时**再渲染一次** | 驱动模拟用户的目标、语气、耐心、词汇；再让同一身份给体验打分 | `input/chatbot.yaml` / `protocol.md`（被测系统 sidecar）、`input/self_report_schema.yaml` | 配置被测系统；定义自评契约 |
+| web | 叙事 → agent 身份通道（按第 3 节的名录） | 影响任务过程中的选择与浏览行为 | `instruction.md` + 目标站点、`input/self_report_schema.yaml` | 任务目标；结果采集 |
+| os-app | 叙事 → `_identity_prompt` / 单通道 | 应用交互行为与最终决策 | `instruction.md` + 应用环境、`input/self_report_schema.yaml` | 任务目标；结果采集 |
+
+四种类型的下游，同一批 persona 维度会被第 7 节的聚合再读一次 ——
+`groupByPersonaDimensions` 交叉表和 `reporting.json` 指令 ——
+源数据得来的身份就是在这里变成人群式结论的，前文的所有告诫在此都适用。
+
 ---
 
 ## 9. 可复现性
