@@ -28210,19 +28210,118 @@
         "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 390,
+      "timestamp": "2026-08-10T17:59:12.955Z",
+      "source": "user",
+      "message": "如何从60万条真实人类数据映射到8B？",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 391,
+      "timestamp": "2026-08-10T17:59:46.132Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 292331,
+        "completion_tokens": 2994,
+        "cached_tokens": 292329,
+        "extra": {
+          "cache_creation_input_tokens": 20,
+          "cache_read_input_tokens": 292329,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 20,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2994,
+              "cache_read_input_tokens": 292329,
+              "cache_creation_input_tokens": 20,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 20
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 392,
+      "timestamp": "2026-08-10T18:00:04.583Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "简短回答：**不存在从 60 万到 8B 的逐行映射——84 亿合成行不是真人行的扰动或复制，而是从 Full-DAG 全新采样出来的**。真人数据对 8B 的影响只通过四个很窄的通道传入：\n\n**1. Schema 层（间接）**。1,290 维分类空间本身部分蒸馏自这些人类数据集的 codebook（GSS、SO 调查、PRISM 等都在 §8 讲的 ~35 个源里）。真人数据定义了\"有哪些维度、每维哪些取值\"，即合成行存在的空间。\n\n**2. DAG 参数层（极窄）**。合成行由 `full_dag.json` 的条件概率做祖先采样生成。这张图 5,984 条标注边里只有 **157 条（2.6%）是 data-backed**（`raw_direct` 153 + `raw_projected` 4）——这部分才是从真实人类数据估计出来的条件关系；其余 87.8% 是 `schema_semantic_prior`，是作者写的。另有两张 `source_calibration_tables`（都是 Glottolog 语言分类覆盖表，非人口普查）。这是\"真人数据 → 合成行为何长这样\"的主要正式通道，而它窄得惊人——§8 的核心告诫（联合结构是先验虚构）就是这个事实的另一面。\n\n**3. 边缘锚点层（借道外部统计，不是那 60 万行）**。合成行在年龄/region/性别/城乡上贴近现实，靠的是 UN WPP 和世界银行的**总体统计数字**（`targets.json`、DAG 生成先验），不是从真人行学出来的分布。\n\n**4. 数量与配额层（真人行唯一直接\"决定\"8B 的地方）**。在 8.4B 物化时，真人产物去重后保留多少（human_dedup_kept，约 230 万的量级），合成保留目标就精确设为 `8,400,000,000 − human_dedup_kept`——真人行在这里只决定**合成行的行数**，不决定其内容。到 1M coreset 这一层才出现分布层面的耦合：`residual_targets()` 用真人行的实际计数 `h_dv` 反推合成目标分布（残差校准）——但这只作用于 100 万行的抽取，不作用于 8.4B 本身。\n\n所以准确的图景是：\n\n```\n真人 60 万（及其上游 ~230 万）\n   ├─(蒸馏)──▶ 1,290 维 schema ─────────┐\n   ├─(估计)──▶ DAG 的 2.6% data-backed 边 ├──▶ Full-DAG 采样 ──▶ 8.4B 合成行\n   UN/WB 统计 ─▶ 边缘先验锚点 ───────────┘         │\n   └─(计数)──▶ 合成保留数量 = 8.4B − human_kept ────┘\n   └─(计数 h_dv)──▶ 残差校准 ──▶ 仅影响 1M coreset 的 40 万合成行抽取\n```\n\n反过来说也成立：如果你希望 8B 里的合成行\"更像\"那 60 万真人——比如学到真实的跨维相关——现有管线没有这条路径；那需要把更多 DAG 边从 `schema_semantic_prior` 升级为从人类数据估计的 `raw_direct`，这正是 §8 指出 1,815 条边被标记 `review_priority: high` 等待做的事。",
+      "metrics": {
+        "prompt_tokens": 292331,
+        "completion_tokens": 2994,
+        "cached_tokens": 292329,
+        "extra": {
+          "cache_creation_input_tokens": 20,
+          "cache_read_input_tokens": 292329,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 20,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2994,
+              "cache_read_input_tokens": 292329,
+              "cache_creation_input_tokens": 20,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 20
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 51777706,
-    "total_completion_tokens": 377360,
-    "total_cached_tokens": 51777030,
-    "total_steps": 389,
+    "total_prompt_tokens": 52362368,
+    "total_completion_tokens": 383348,
+    "total_cached_tokens": 52361688,
+    "total_steps": 392,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 2136134,
-      "total_cache_read_input_tokens": 51777030
+      "total_cache_creation_input_tokens": 2136174,
+      "total_cache_read_input_tokens": 52361688
     }
   }
 }
