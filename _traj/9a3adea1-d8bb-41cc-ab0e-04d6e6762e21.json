@@ -26927,19 +26927,118 @@
         "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 370,
+      "timestamp": "2026-08-10T14:06:01.311Z",
+      "source": "user",
+      "message": "为什么要做40 万 Full-DAG 合成行？在什么情况下起什么作用？",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 371,
+      "timestamp": "2026-08-10T14:06:23.589Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 278052,
+        "completion_tokens": 2271,
+        "cached_tokens": 278050,
+        "extra": {
+          "cache_creation_input_tokens": 34,
+          "cache_read_input_tokens": 278050,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 34,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2271,
+              "cache_read_input_tokens": 278050,
+              "cache_creation_input_tokens": 34,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 34
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 372,
+      "timestamp": "2026-08-10T14:06:44.467Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "简短回答：**因为 60 万真人行严重偏斜，而缺的那部分人在任何网络语料里都不存在——合成行是用生成模型\"填缺口\"的唯一手段。** 具体展开：\n\n**为什么要做（§8 的数字直接给出了动机）**\n\n真人源全部来自网络可得数据（维基名人、Amazon、SO、GSS 等），实测覆盖率：南亚 0.32×、18 岁以下 0.02×、农村+游牧 0.19×，北美却 7.22×。如果 1M 池只有这 60 万行，\"人群规模仿真\"实际上是\"英语世界成年网民仿真\"。而且缺口无法用重加权解决——比如 5–12 岁全池只有 11 条真人行，怎么加权也造不出 13% 的全球占比。缺失的格子里**没有数据可以放大**，只能生成。\n\n`residual_targets()` 的设计精确体现了这个目的：合成行的目标分布不是全球分布，而是 `p_dv·(H_d+400k) − h_dv`——真人行留下的**残差**。40 万行不是独立的另一份样本，而是一块形状恰好补上缺口的补丁，让合并后的 1M 在四个校准维度的边缘分布上贴近 UN/世界银行锚点。\n\n**在什么情况下起什么作用**\n\n| 场景 | 合成行的作用 |\n|---|---|\n| 按单个校准维度（年龄/region/性别/城乡）分组读结论 | **核心作用**——把边缘构成拉到大致正确，聚合结果不再只代表北美网民；§8 原话：\"这正是它被造出来要解决的问题\" |\n| 目标人群在真人源中为零：未成年、全球南方农村、41% 小学及以下学历 | **唯一覆盖来源**——凡是针对这些人群的仿真，跑的必然全是合成行 |\n| 需要全维度填充的 persona | 合成行 1,290 维全部非空（真人行大量 null，urbanicity 只有 1/3 有值），叙事完整，适合需要处处有值的 probe/confounder 实验设计 |\n| 跨维相关性问题（\"价格敏感的农村用户是否评分更低\"） | **不起作用甚至有害**——合成行的联合结构 87.8% 是 schema 先验，测出来的是 DAG 作者的信念；这类问题应 `--sources` 限定真人源 |\n| 真人已超额的格子（北美、25–44、本科以上） | **无能为力**——残差裁剪到零只能填不能减，超额偏斜原样留在 1M 里 |\n\n一句话概括这个设计的交换条件：**合成行买到的是\"边缘分布上的人口学正确\"，付出的代价是\"联合结构上的先验虚构\"**。所以读结果的规则才会是：单维结论可以信合成行，跨维结论回到真人行。\n\n另外说明一点边界：60/40 这个具体配比是 `build_coreset.py:27` 里写死的常数，我在仓库文档里没有找到对\"为什么恰好是 40 万\"的论证——能看到的只是机制（残差校准）和效果（audit.json 里的 target vs achieved），配比本身的选择依据没有留档。",
+      "metrics": {
+        "prompt_tokens": 278052,
+        "completion_tokens": 2271,
+        "cached_tokens": 278050,
+        "extra": {
+          "cache_creation_input_tokens": 34,
+          "cache_read_input_tokens": 278050,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 34,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2271,
+              "cache_read_input_tokens": 278050,
+              "cache_creation_input_tokens": 34,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 34
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 47737570,
-    "total_completion_tokens": 350698,
-    "total_cached_tokens": 47736927,
-    "total_steps": 369,
+    "total_prompt_tokens": 48293674,
+    "total_completion_tokens": 355240,
+    "total_cached_tokens": 48293027,
+    "total_steps": 372,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 1342858,
-      "total_cache_read_input_tokens": 47736927
+      "total_cache_creation_input_tokens": 1342926,
+      "total_cache_read_input_tokens": 48293027
     }
   }
 }
