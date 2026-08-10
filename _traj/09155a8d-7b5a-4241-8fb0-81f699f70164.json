@@ -8027,19 +8027,118 @@
         "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 100,
+      "timestamp": "2026-08-10T19:25:00.841Z",
+      "source": "user",
+      "message": "10B合成记录，抽取(8.4B-人类去重保留数),这里面再抽40万，加上人类去重保留量里抽60万，40+60=100万？",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 101,
+      "timestamp": "2026-08-10T19:25:12.546Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 124471,
+        "completion_tokens": 1234,
+        "cached_tokens": 124469,
+        "extra": {
+          "cache_creation_input_tokens": 57,
+          "cache_read_input_tokens": 124469,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 57,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1234,
+              "cache_read_input_tokens": 124469,
+              "cache_creation_input_tokens": 57,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 57
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 102,
+      "timestamp": "2026-08-10T19:25:25.233Z",
+      "source": "agent",
+      "model_name": "claude-fable-5",
+      "message": "对,算术上正是这样,60 万 + 40 万 = 100 万。但有三个细节值得精确:\n\n**1. 两次\"抽\"发生在同一个池子(8.4B)之内。** 流程是:10B 合成经质量过滤 + 投影去重后,用优先级抽签精确截断到 `8,400,000,000 − 人类去重保留数`,与人类保留行合并成 8.4B 的 Persona8B;1M coreset 是**再从这 8.4B 里**抽的,不是回到 10B 原池抽。\n\n**2. 60 万人类行不是随机抽的。** 五个小人源是**全量保留**,只有 Wikipedia 是校准采样的,数字恰好凑整:\n\n```text\nWiki(校准采样)  323,438\nStack Overflow  113,120  ← 全量\nAmazon           97,915  ← 全量\nGSS/WVS          63,532  ← 全量\nPRISM             1,487  ← 全量\n真人问卷            508  ← 全量\n────────────────────────\n                600,000\n```\n\n即\"人类里抽 60 万\"实际是\"小人源全要(约 27.7 万)+ Wiki 按全球人口目标抽 32.3 万补齐\"。\n\n**3. 40 万合成行也不是随机抽的,而是\"补缺口\"。** 先算出每个校准维度取值上人类 60 万提供了多少,再按残差公式 `r = 目标比例 × 总量 − 人类已有量` 算出合成行需要补多少——比如人类源里南亚农村人口远低于真实世界占比,合成行就在这些格子上加权多抽。所以 40 万是**定向配平**的,目的是让 100 万整体的年龄/地区/性别/城乡边际对上 UN 2024 目标。\n\n一句话:你的等式对,但两个加数都是**确定性、带配额的抽样**(种子 20260720),不是简单随机抽——这正是文档里\"calibrated coreset\"(校准核心集)的含义。",
+      "metrics": {
+        "prompt_tokens": 124471,
+        "completion_tokens": 1234,
+        "cached_tokens": 124469,
+        "extra": {
+          "cache_creation_input_tokens": 57,
+          "cache_read_input_tokens": 124469,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 57,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1234,
+              "cache_read_input_tokens": 124469,
+              "cache_creation_input_tokens": 57,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 57
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\Simulation\\data\\MatrAIx-Persona-8B",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 7818245,
-    "total_completion_tokens": 126111,
-    "total_cached_tokens": 7818073,
-    "total_steps": 99,
+    "total_prompt_tokens": 8067187,
+    "total_completion_tokens": 128579,
+    "total_cached_tokens": 8067011,
+    "total_steps": 102,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 261370,
-      "total_cache_read_input_tokens": 7818073
+      "total_cache_creation_input_tokens": 261484,
+      "total_cache_read_input_tokens": 8067011
     }
   }
 }
