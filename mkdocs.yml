@@ -79,3 +79,4 @@ nav:
       - 扩展包: contrib/zh/packages.md
       - 仿真内部机制: contrib/zh/contrib/sim-internal.md
       - 国家定向仿真分析: contrib/zh/contrib/country-targeted-simulation.md
+      - 数字全景（数据来源·10B·8B·1M）: contrib/zh/contrib/numbers.md
