@@ -627,6 +627,32 @@ infeasibility，但最终的 100 万在这些格子上仍然偏高。校准能�
 加总只有 5,984 —— 标注流程看起来跑在了更早的图快照上。上表的占比用的是 5,984，
 这是唯一自洽的分母；写进论文前请重跑一次 `annotate_pairwise_evidence_levels.py`。
 
+### 这 1,290 个维度本身是怎么来的
+
+维度清单不是从任何单一数据集搬来的。先定的是理论架构
+（`persona/curation/attribute_pool/docs/persona_schema_theoretical_basis.md`，文中明说
+schema "不应直接复制 DeepPersona、SCOPE、Nemotron 或任何单一数据集"）：以 McAdams
+人格三层次为骨架 —— 稳定特质、特征性适应、叙事身份 —— 用验证过的测量工具
+（Big Five、HEXACO、Facet MAP、IPIP、Schwartz 价值观、道德基础）、社会科学调查
+（WVS、GSS、PrimeX）和人口统计锚定（ACS PUMS、Nemotron）填充，顶层预先声明了
+10 个类别。
+
+候选属性随后经过六步漏斗（`persona/curation/attribute_pool/scripts/`）：
+
+| 步骤 | 脚本 | 做什么 |
+|---|---|---|
+| 1 聚合 | `aggregate_candidate_pool.py` | 解析 ~35 个源（完整清单见 `persona/curation/existing_data/manifests/`）得到原始候选池；精选子集目标 9,935 条 |
+| 2 归一化 | `normalize_candidate_pool.py` | 规范名、顶层类别、测量层级、源家族、质量层级、许可风险、去重键 —— 只标注，不合并 |
+| 3 规则去重 | `dedup_and_categorize_candidate_pool.py` | 按源家族优先级折叠精确/近似重复（心理测量学 6 > 官方调查 5 > 研究数据集 4 > persona 数据集 3） |
+| 4–5 语义去重 | `embedding_llm_dedup_pipeline.py` | embedding 检索近邻对、LLM 裁决出确认合并清单和一张关系图 —— 即 Full-DAG 的前身 |
+| 6 终合并 | `build_final_merged_attributes.py` | 应用确认的合并；幸存者写成 `persona/schema/dimensions.json` |
+
+产出的 schema 是扁平的（`targetDimensions: 1290`；`category` 标签只用于 UI 分组），
+且每个维度都是分类值、最多 15 个取值 —— 这样两个维度可以打包进一个字节，构成
+645 字节的属性向量。一个可审计性上的注意点：中间产物（原始候选池、裁决记录）被
+有意排除在仓库外（`persona/curation/attribute_pool/OUTPUTS.md`），所以
+9,935 → 1,290 的精确收敛过程只能靠重跑脚本复现，无法从已入库文件中核对。
+
 ---
 
 ## 9. 可复现性
@@ -673,3 +699,4 @@ infeasibility，但最终的 100 万在这些格子上仍然偏高。校准能�
 | 全局边缘分布锚点 | `persona/post_process/coreset_1m/targets.json` |
 | 合成图与边的证据等级 | `persona/synthesis/graph/full_dag.json` |
 | wiki 国籍恢复 | `persona/curation/existing_data/scripts/recover_wiki_citizenship.py` → `release/derived/wiki_country.jsonl.gz` |
+| 1,290 维 schema 推导 | `persona/curation/attribute_pool/`（docs + 分步脚本）→ `persona/schema/dimensions.json` |

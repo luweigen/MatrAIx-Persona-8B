@@ -665,6 +665,34 @@ One inconsistency worth knowing if you cite these numbers:
 above use 5,984, the only self-consistent denominator; re-run
 `annotate_pairwise_evidence_levels.py` before quoting them in a paper.
 
+### Where the 1,290 dimensions themselves come from
+
+The dimension list is not lifted from any single dataset. The architecture was fixed
+first (`persona/curation/attribute_pool/docs/persona_schema_theoretical_basis.md`, which
+states outright that the schema "should not directly copy DeepPersona, SCOPE, Nemotron,
+or any single dataset"): McAdams' three levels of personality as the spine —
+dispositional traits, characteristic adaptations, narrative identity — filled in with
+validated instruments (Big Five, HEXACO, Facet MAP, IPIP, Schwartz values, moral
+foundations), social-science surveys (WVS, GSS, PrimeX), and population grounding
+(ACS PUMS, Nemotron), under ten pre-declared top-level categories.
+
+Candidates then ran a six-step funnel (`persona/curation/attribute_pool/scripts/`):
+
+| Step | Script | What it does |
+|---|---|---|
+| 1 aggregate | `aggregate_candidate_pool.py` | parse ~35 sources (full list in `persona/curation/existing_data/manifests/`) into a raw candidate pool; the curated subset targets 9,935 rows |
+| 2 normalize | `normalize_candidate_pool.py` | canonical name, top-level category, measurement level, source family, quality tier, license risk, dedup keys — annotate, never merge |
+| 3 rule dedup | `dedup_and_categorize_candidate_pool.py` | fold exact/near duplicates by source-family priority (psychometric 6 > official survey 5 > research dataset 4 > persona dataset 3) |
+| 4–5 semantic dedup | `embedding_llm_dedup_pipeline.py` | embedding-retrieved pairs adjudicated by an LLM into confirmed merges plus a relation graph — the precursor of the Full-DAG |
+| 6 final merge | `build_final_merged_attributes.py` | apply the confirmed merges; the survivors became `persona/schema/dimensions.json` |
+
+The emitted schema is flat (`targetDimensions: 1290`; the `category` tag is UI grouping
+only), and every dimension is categorical with at most 15 values so two dimensions pack
+per byte in the 645-byte attributes vector. One auditability caveat: the intermediate
+artifacts (raw pool, adjudication records) are deliberately excluded from the repo
+(`persona/curation/attribute_pool/OUTPUTS.md`), so the exact 9,935 → 1,290 reduction can
+only be reproduced by re-running the scripts, not verified from checked-in files.
+
 ---
 
 ## 9. Reproducibility
@@ -711,4 +739,5 @@ string.
 | Coreset build, residual targets | `persona/post_process/coreset_1m/build_coreset.py` |
 | Global marginal anchors | `persona/post_process/coreset_1m/targets.json` |
 | Wiki citizenship recovery | `persona/curation/existing_data/scripts/recover_wiki_citizenship.py` → `release/derived/wiki_country.jsonl.gz` |
+| 1,290-dim schema derivation | `persona/curation/attribute_pool/` (docs + step scripts) → `persona/schema/dimensions.json` |
 | Synthesis graph and edge evidence | `persona/synthesis/graph/full_dag.json` |
