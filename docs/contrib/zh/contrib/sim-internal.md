@@ -549,6 +549,8 @@ release 里唯一的"居住国"信号是 GSS 块（63,532 行，按构成全部�
 这两者构造国家定向 cohort、以及让 `country` 成为一等维度需要改哪些代码，见
 `docs/contrib/zh/contrib/country-targeted-simulation.md`。
 
+以下不准确，参见[numbers.md](numbers.md) ⁉️
+
 ### 合成部分是残差，不是独立采样
 
 它的目标分布**不是**全局目标分布。`residual_targets()`（`build_coreset.py:177`）
